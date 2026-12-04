@@ -67,11 +67,13 @@ Enforced by `clarityProblems` in `tools/build-bank.js`, with tests:
 
 ## The bank
 
-`node tools/build-bank.js` (about 5 seconds; it needs only Python 3's standard library) writes `puzzles/bank.js`: daily puzzles from Monday 2026-12-07 through 13 weeks, and 105 Unlimited questions, three from each of five more objects per theme. The handoff asked for four weeks and about 60; the extra matches the family standards (13 weeks of runway and at least 100 Unlimited puzzles) and costs nothing, since every puzzle is generated and checked. No object appears twice.
+`node tools/build-bank.js` (about 5 seconds; it needs only Python 3's standard library) writes `puzzles/bank.js`: daily puzzles from launch day through 13 full weeks, and 105 Unlimited questions, three from each of five more objects per theme. The handoff asked for four weeks and about 60; the extra matches the family standards (13 weeks of runway and at least 100 Unlimited puzzles) and costs nothing, since every puzzle is generated and checked. No object appears twice. The game launched on Friday 2026-12-04, so its first week is that Friday, Saturday and the Sunday capstone; full weeks follow from Monday 2026-12-07.
 
-**Week 1** is the handoff's seed week, ported from its prototype (`build_week1.py`, which used NumPy, SciPy and mpmath) with every assert kept. `test/fixtures/prototype-week1.json` holds the prototype's output, and a test checks that week 1 gives the same answers, and the same numbers wherever the computation is the same: Wednesday's 0.495050, Thursday's table, Friday's 0.19%, 18.0% and 22.8°, Sunday's 94 K. Tuesday draws its million numbers with Python's `random` module rather than NumPy's, so its digits differ (relative differences 1.4 × 10⁻⁵ and 2.9 × 10⁻¹⁴ rather than 2.1 × 10⁻⁵ and 9.2 × 10⁻¹⁵); the answers are the same.
+**The seed week** is the handoff's week 1, ported from its prototype (`build_week1.py`, which used NumPy, SciPy and mpmath) with every assert kept. `test/fixtures/prototype-week1.json` holds the prototype's output, and a test checks that the ported puzzles give the same answers, and the same numbers wherever the computation is the same: Wednesday's 0.495050, Thursday's table, Friday's 0.19%, 18.0% and 22.8°, Sunday's 94 K. Tuesday draws its million numbers with Python's `random` module rather than NumPy's, so its digits differ (relative differences 1.4 × 10⁻⁵ and 2.9 × 10⁻¹⁴ rather than 2.1 × 10⁻⁵ and 9.2 × 10⁻¹⁵); the answers are the same.
 
-Puzzle versions go up only when a puzzle's content changes, and `test/fixtures/bank-v1.json` pins the first edition, so later additions can never change a published puzzle. Unlimited has a level picker from Monday to the Sunday capstone, and Skills in Stats tracks each theme.
+Puzzle versions go up only when a puzzle's content changes, and `test/fixtures/bank-v1.json` pins the first edition, so later additions can never change a published puzzle. Its Friday to Sunday launched the game (2026-12-04 to 06), and its Monday to Thursday open the first full week (2026-12-07 to 10).
+
+Unlimited has a level picker from Monday to the Sunday capstone, and Skills in Stats tracks each theme.
 
 ## Preview
 
@@ -83,7 +85,7 @@ As for ScaleFables: `.github/workflows/publish.yml` tests, builds `dist/` with o
 
 ## Tests
 
-`npm test` (Node 20 or later and Python 3): the committed bank is what the builder makes, and the build reruns every assert; the first edition is unchanged; 13 weeks follow the ramp with a Sunday capstone each week and no repeated object; at least 100 Unlimited questions from every theme; the clarity rules, and that they catch what they should; well-formed answers with no duplicate choices; powers of ten 1000× apart; every numeric explanation says it was computed; daily code is at most 8 lines and tables at most 4 columns; week 1 matches the prototype; and the published site holds only puzzles through today. `test/numerics.test.js` checks the arithmetic underneath: float32 rounding, the exact pendulum period, and textbook orders of accuracy.
+`npm test` (Node 20 or later and Python 3): the committed bank is what the builder makes, and the build reruns every assert; the first edition is unchanged; a Friday-to-Sunday launch week and 13 weeks follow the ramp with a Sunday capstone each week, no gaps and no repeated object; at least 100 Unlimited questions from every theme; the clarity rules, and that they catch what they should; well-formed answers with no duplicate choices; powers of ten 1000× apart; every numeric explanation says it was computed; daily code is at most 8 lines and tables at most 4 columns; the seed week matches the prototype; and the published site holds only puzzles through today. `test/numerics.test.js` checks the arithmetic underneath: float32 rounding, the exact pendulum period, and textbook orders of accuracy.
 
 ## Icon
 
@@ -96,7 +98,7 @@ To switch to B, copy `tools/icon-option-b/icon.json` over `icon.json`, change `"
 
 ## Phases
 
-- **Phase 1 (this version):** the seven daily themes, 13 weeks of daily puzzles, and 105 Unlimited questions.
+- **Phase 1 (this version):** the seven daily themes, 13 weeks of daily puzzles after launch week, and 105 Unlimited questions.
 - **Phase 2:** evidence about practice, the research software science side ("Does this study actually show that code review reduces defects?"), each puzzle anchored to a real, citable study that Michael has read and approved; sustainability calls (fork or contribute upstream, dependency risk); uncertainty quantification basics; and reviewing AI-generated code for silent numerical errors.
 
 ## License

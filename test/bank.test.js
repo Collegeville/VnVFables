@@ -9,7 +9,7 @@ const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const Fables = require('../fables-core/fables.js');
-const { build, clarityProblems, FIRST_DAY } = require('../tools/build-bank.js');
+const { build, clarityProblems, FIRST_DAY, FIRST_MONDAY } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
 // A version is metadata, not content: pins of published puzzles leave it out.
@@ -35,12 +35,15 @@ test('the first edition never changes', () => {
   assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
 });
 
-test('13 weeks from Monday 2026-12-07 that climb, each day on its theme, with a Sunday capstone', () => {
+test('a Friday-to-Sunday launch week, then 13 weeks that climb, each day on its theme, with a Sunday capstone', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
   assert.equal(committed.firstDay, FIRST_DAY);
-  assert.equal(committed.daily[0].date, '2026-12-07');
-  assert.equal(Fables.weekday(committed.daily[0].date), 1, 'the first day is a Monday');
-  assert.equal(committed.daily.length, 13 * 7);
+  assert.equal(committed.daily[0].date, '2026-12-04');
+  assert.equal(Fables.weekday(committed.daily[0].date), 5, 'launch day is a Friday');
+  assert.equal(committed.daily[3].date, FIRST_MONDAY);
+  assert.equal(Fables.weekday(committed.daily[3].date), 1, 'full weeks start on a Monday');
+  assert.equal(committed.daily.length, 3 + 13 * 7);
+  committed.daily.forEach((d, i) => assert.equal(d.date, Fables.addDays(FIRST_DAY, i), `${d.id}: the days run without a gap`));
   // No object appears twice: every day's object and first question differ from every other day's.
   const objects = committed.daily.map((d) => JSON.stringify([d.parts[0].context, d.parts[0].prompt]));
   assert.equal(new Set(objects).size, objects.length, 'an object repeats');
@@ -119,7 +122,9 @@ test('daily code is at most 8 lines, every daily object fits a phone, and synthe
 
 test('week 1 gives the prototype’s answers, and its numbers wherever the computation is the same', () => {
   const proto = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'prototype-week1.json'), 'utf8')).puzzles;
-  const week = committed.daily.slice(0, 7);
+  // The seed week's Friday to Sunday launched the game; its Monday to Thursday open the first full week.
+  const d = committed.daily;
+  const week = [d[3], d[4], d[5], d[6], d[0], d[1], d[2]];
   proto.forEach((p, i) => {
     const day = week[i];
     assert.equal(Fables.weekday(day.date), [1, 2, 3, 4, 5, 6, 0][i], p.day);

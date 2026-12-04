@@ -3,522 +3,12 @@ window.VNVFABLES_BANK = {
  "game": "VnVFables",
  "seed": "vnvfables-v1",
  "generator": "build-bank.js v1",
- "firstDay": "2026-12-07",
+ "firstDay": "2026-12-04",
  "daily": [
   {
    "id": "vnv-d-0001",
    "serial": 1,
-   "date": "2026-12-07",
-   "level": 1,
-   "capstone": false,
-   "concepts": [
-    "vv"
-   ],
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w0:vv#0",
-   "parts": [
-    {
-     "id": "vnv-d-0001a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They ran the code on a problem with a known exact answer and compared. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification."
-    },
-    {
-     "id": "vnv-d-0001b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They heated a real rod in the lab and compared thermocouple readings to the simulation. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Comparing to measurements of the real world checks whether the equations describe the rod. That is validation."
-    },
-    {
-     "id": "vnv-d-0001c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They halved the grid spacing and checked that the error shrank as the method promises. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "A convergence study checks the code against the mathematics of its own method, with no lab data involved. That is verification.",
-     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0002",
-   "serial": 2,
-   "date": "2026-12-08",
-   "level": 2,
-   "capstone": false,
-   "concepts": [
-    "reproducibility"
-   ],
-   "difficulty": 2.34,
-   "difficultyInputs": {
-    "level": 2,
-    "questions": 3,
-    "size": 2
-   },
-   "seed": "vnvfables-v1:w0:reproducibility#0",
-   "parts": [
-    {
-     "id": "vnv-d-0002a",
-     "context": {
-      "kind": "code",
-      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
-      "lines": [
-       "serial   = sum(x)                      # one running total",
-       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, about how big is the relative difference between the two answers?",
-     "choices": [
-      {
-       "label": "10⁻²"
-      },
-      {
-       "label": "10⁻⁵"
-      },
-      {
-       "label": "10⁻⁸"
-      },
-      {
-       "label": "10⁻¹¹"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: serial 499611.56, threaded 499604.75, relative difference 1.4 × 10⁻⁵. Floating-point addition is not associative, so a different order gives a different rounding."
-    },
-    {
-     "id": "vnv-d-0002b",
-     "context": {
-      "kind": "code",
-      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
-      "lines": [
-       "serial   = sum(x)                      # one running total",
-       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "Same data, same two orders, in float64. About how big is the relative difference now?",
-     "choices": [
-      {
-       "label": "10⁻⁸"
-      },
-      {
-       "label": "10⁻¹¹"
-      },
-      {
-       "label": "10⁻¹⁴"
-      },
-      {
-       "label": "10⁻¹⁷"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: relative difference 2.9 × 10⁻¹⁴. Float64 shrinks the gap a lot, but the runs still disagree in the last digits."
-    },
-    {
-     "id": "vnv-d-0002c",
-     "context": {
-      "kind": "code",
-      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
-      "lines": [
-       "serial   = sum(x)                      # one running total",
-       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, which run is closer to the exact sum?",
-     "choices": [
-      {
-       "label": "The serial run"
-      },
-      {
-       "label": "The 4-thread run"
-      },
-      {
-       "label": "They are equally close"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed relative errors: serial 1.5 × 10⁻⁵, threaded 1.5 × 10⁻⁶. Four shorter running totals each lose less, so the run that “changed” is actually the better one.",
-     "moral": "Two runs that disagree are not proof of a bug, and the old answer is not automatically the right one."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0003",
-   "serial": 3,
-   "date": "2026-12-09",
-   "level": 3,
-   "capstone": false,
-   "concepts": [
-    "tests"
-   ],
-   "difficulty": 3.4,
-   "difficultyInputs": {
-    "level": 3,
-    "questions": 3,
-    "size": 5
-   },
-   "seed": "vnvfables-v1:w0:tests#0",
-   "parts": [
-    {
-     "id": "vnv-d-0003a",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
-       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "line",
-     "prompt": "Tap the line with the bug.",
-     "choices": [
-      {
-       "code": "x = np.linspace(a, b, n)"
-      },
-      {
-       "code": "h = (b - a) / n"
-      },
-      {
-       "code": "y = f(x)"
-      },
-      {
-       "code": "return h * (...)"
-      }
-     ],
-     "answer": 1,
-     "explanation": "n points make n − 1 intervals, so h should be (b − a) / (n − 1)."
-    },
-    {
-     "id": "vnv-d-0003b",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
-       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which test fails, and so catches the bug?",
-     "choices": [
-      {
-       "label": "A: f = 0"
-      },
-      {
-       "label": "B: f = x"
-      },
-      {
-       "label": "C: finite result"
-      },
-      {
-       "label": "D: f = 1, loose tolerance"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: test B returns 0.495050 instead of 0.5. Test A passes because any step size times zero is zero; test C only checks the answer is a number."
-    },
-    {
-     "id": "vnv-d-0003c",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
-       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Test D also exercises the bug. About how big is its absolute error?",
-     "choices": [
-      {
-       "label": "10⁻³"
-      },
-      {
-       "label": "10⁻⁶"
-      },
-      {
-       "label": "10⁻⁹"
-      },
-      {
-       "label": "10⁻¹²"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: 0.999001, an absolute error of 1.0 × 10⁻³. That is under the 10⁻² tolerance, so the test passes and hides the bug.",
-     "moral": "A test only catches what its inputs can reveal and its tolerance can see."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0004",
-   "serial": 4,
-   "date": "2026-12-10",
-   "level": 4,
-   "capstone": false,
-   "concepts": [
-    "order"
-   ],
-   "difficulty": 4.38,
-   "difficultyInputs": {
-    "level": 4,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w0:order#0",
-   "parts": [
-    {
-     "id": "vnv-d-0004a",
-     "context": {
-      "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "max abs error"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0354"
-        ],
-        [
-         "1/20",
-         "0.0170"
-        ],
-        [
-         "1/40",
-         "8.43 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "4.17 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Each time h is halved, the error shrinks by about what factor?",
-     "choices": [
-      {
-       "label": "1 (no change)"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "4"
-      },
-      {
-       "label": "8"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed ratios: 2.08, 2.02, 2.02."
-    },
-    {
-     "id": "vnv-d-0004b",
-     "context": {
-      "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "max abs error"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0354"
-        ],
-        [
-         "1/20",
-         "0.0170"
-        ],
-        [
-         "1/40",
-         "8.43 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "4.17 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "So the observed order of accuracy is about:",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 1.06, 1.01, 1.01."
-    },
-    {
-     "id": "vnv-d-0004c",
-     "context": {
-      "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "max abs error"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0354"
-        ],
-        [
-         "1/20",
-         "0.0170"
-        ],
-        [
-         "1/40",
-         "8.43 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "4.17 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Does the code pass verification of its second-order claim?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No, something in the code is wrong"
-      },
-      {
-       "label": "No, the manufactured solution was a bad choice"
-      }
-     ],
-     "answer": 1,
-     "explanation": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the source term was evaluated half a cell off. With the fix, the computed orders are 2.01, 2.00, 2.00.",
-     "moral": "Small errors are not enough. Watch how fast they shrink."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0005",
-   "serial": 5,
-   "date": "2026-12-11",
+   "date": "2026-12-04",
    "level": 5,
    "capstone": false,
    "concepts": [
@@ -530,10 +20,10 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w0:validation#0",
+   "seed": "vnvfables-v1:launch:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0005a",
+     "id": "vnv-d-0001a",
      "context": {
       "kind": "scenario",
       "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
@@ -555,7 +45,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: the model is short by 0.19%."
     },
     {
-     "id": "vnv-d-0005b",
+     "id": "vnv-d-0001b",
      "context": {
       "kind": "scenario",
       "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
@@ -583,7 +73,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: the model is short by 18.0%."
     },
     {
-     "id": "vnv-d-0005c",
+     "id": "vnv-d-0001c",
      "context": {
       "kind": "scenario",
       "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
@@ -615,9 +105,9 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0006",
-   "serial": 6,
-   "date": "2026-12-12",
+   "id": "vnv-d-0002",
+   "serial": 2,
+   "date": "2026-12-05",
    "level": 6,
    "capstone": false,
    "concepts": [
@@ -629,10 +119,10 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 3
    },
-   "seed": "vnvfables-v1:w0:provenance#0",
+   "seed": "vnvfables-v1:launch:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0006a",
+     "id": "vnv-d-0002a",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-03-12, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (lockfile numpy version, and whether the run script records its random seed). Assume the figure came from a clean checkout of one of these commits.",
@@ -684,7 +174,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 4e1a9c2 pins numpy 1.26.4, and c91e6a8 did not exist yet on 2026-03-12. Only b7d03f5 fits both the date and the version."
     },
     {
-     "id": "vnv-d-0006b",
+     "id": "vnv-d-0002b",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-03-12, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (lockfile numpy version, and whether the run script records its random seed). Assume the figure came from a clean checkout of one of these commits.",
@@ -736,7 +226,7 @@ window.VNVFABLES_BANK = {
      "explanation": "At b7d03f5 the script did not log its seed, so the 10,000 samples cannot be redrawn. You can rerun it and check the result is statistically consistent, but not identical."
     },
     {
-     "id": "vnv-d-0006c",
+     "id": "vnv-d-0002c",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-03-12, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (lockfile numpy version, and whether the run script records its random seed). Assume the figure came from a clean checkout of one of these commits.",
@@ -795,9 +285,9 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0007",
-   "serial": 7,
-   "date": "2026-12-13",
+   "id": "vnv-d-0003",
+   "serial": 3,
+   "date": "2026-12-06",
    "level": "capstone",
    "capstone": true,
    "concepts": [
@@ -809,10 +299,10 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w0:capstone#0",
+   "seed": "vnvfables-v1:launch:capstone#0",
    "parts": [
     {
-     "id": "vnv-d-0007a",
+     "id": "vnv-d-0003a",
      "context": {
       "kind": "table",
       "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
@@ -864,7 +354,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed orders: 1.02, 1.01, 1.00."
     },
     {
-     "id": "vnv-d-0007b",
+     "id": "vnv-d-0003b",
      "context": {
       "kind": "table",
       "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
@@ -910,7 +400,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: order 1 is exactly what forward Euler promises. Unlike Thursday’s solver, this code does what it claims."
     },
     {
-     "id": "vnv-d-0007c",
+     "id": "vnv-d-0003c",
      "context": {
       "kind": "table",
       "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
@@ -966,9 +456,9 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0008",
-   "serial": 8,
-   "date": "2026-12-14",
+   "id": "vnv-d-0004",
+   "serial": 4,
+   "date": "2026-12-07",
    "level": 1,
    "capstone": false,
    "concepts": [
@@ -980,55 +470,13 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w1:vv#0",
+   "seed": "vnvfables-v1:w0:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0008a",
+     "id": "vnv-d-0004a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They compared the simulation with temperatures measured on a real pack charging in the lab. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Comparing to measurements of the real world checks whether the equations describe it. That is validation."
-    },
-    {
-     "id": "vnv-d-0008b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They chose a smooth made-up solution, worked out the source term that produces it, and checked that the code returns it. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "This is a manufactured solution: an exact answer to the code’s own equations, so matching it checks the code, not the physics. That is verification."
-    },
-    {
-     "id": "vnv-d-0008c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are three checks they ran."
+      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -1043,16 +491,58 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification.",
-     "moral": "A code can be right and the model wrong, or the other way round: check both."
+     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification."
+    },
+    {
+     "id": "vnv-d-0004b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They heated a real rod in the lab and compared thermocouple readings to the simulation. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Comparing to measurements of the real world checks whether the equations describe the rod. That is validation."
+    },
+    {
+     "id": "vnv-d-0004c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They halved the grid spacing and checked that the error shrank as the method promises. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A convergence study checks the code against the mathematics of its own method, with no lab data involved. That is verification.",
+     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0009",
-   "serial": 9,
-   "date": "2026-12-15",
+   "id": "vnv-d-0005",
+   "serial": 5,
+   "date": "2026-12-08",
    "level": 2,
    "capstone": false,
    "concepts": [
@@ -1064,16 +554,16 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 2
    },
-   "seed": "vnvfables-v1:w1:reproducibility#0",
+   "seed": "vnvfables-v1:w0:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0009a",
+     "id": "vnv-d-0005a",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 3108) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
+      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
+       "serial   = sum(x)                      # one running total",
+       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
       ]
      },
      "maxAttempts": 2,
@@ -1083,90 +573,90 @@ window.VNVFABLES_BANK = {
      "prompt": "In float32, about how big is the relative difference between the two answers?",
      "choices": [
       {
-       "label": "10⁻¹⁴"
+       "label": "10⁻²"
       },
       {
-       "label": "10⁻¹¹"
+       "label": "10⁻⁵"
       },
       {
        "label": "10⁻⁸"
       },
       {
-       "label": "10⁻⁵"
+       "label": "10⁻¹¹"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: serial 250563.59, threaded 250559.75, relative difference 1.5 × 10⁻⁵. Floating-point addition is not associative: a different order rounds differently."
+     "answer": 1,
+     "explanation": "Computed: serial 499611.56, threaded 499604.75, relative difference 1.4 × 10⁻⁵. Floating-point addition is not associative, so a different order gives a different rounding."
     },
     {
-     "id": "vnv-d-0009b",
+     "id": "vnv-d-0005b",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 3108) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
+      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
+       "serial   = sum(x)                      # one running total",
+       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the two answers?",
+     "prompt": "Same data, same two orders, in float64. About how big is the relative difference now?",
      "choices": [
       {
-       "label": "10⁻¹⁸"
+       "label": "10⁻⁸"
       },
       {
-       "label": "10⁻¹⁵"
+       "label": "10⁻¹¹"
       },
       {
-       "label": "10⁻¹²"
+       "label": "10⁻¹⁴"
       },
       {
-       "label": "10⁻⁹"
+       "label": "10⁻¹⁷"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: relative difference 2.7 × 10⁻¹⁵. Float64 shrinks the gap, but the runs still disagree in the last digits."
+     "answer": 2,
+     "explanation": "Computed: relative difference 2.9 × 10⁻¹⁴. Float64 shrinks the gap a lot, but the runs still disagree in the last digits."
     },
     {
-     "id": "vnv-d-0009c",
+     "id": "vnv-d-0005c",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 3108) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
+      "title": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
+       "serial   = sum(x)                      # one running total",
+       "threaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float32",
-     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
+     "prompt": "In float32, which run is closer to the exact sum?",
      "choices": [
       {
        "label": "The serial run"
       },
       {
-       "label": "The 16-thread run"
+       "label": "The 4-thread run"
       },
       {
        "label": "They are equally close"
       }
      ],
      "answer": 1,
-     "explanation": "Computed relative errors: serial 1.6 × 10⁻⁵, threaded 1.7 × 10⁻⁷. Shorter running totals each lose less, so the run that changed is the better one.",
+     "explanation": "Computed relative errors: serial 1.5 × 10⁻⁵, threaded 1.5 × 10⁻⁶. Four shorter running totals each lose less, so the run that “changed” is actually the better one.",
      "moral": "Two runs that disagree are not proof of a bug, and the old answer is not automatically the right one."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0010",
-   "serial": 10,
-   "date": "2026-12-16",
+   "id": "vnv-d-0006",
+   "serial": 6,
+   "date": "2026-12-09",
    "level": 3,
    "capstone": false,
    "concepts": [
@@ -1178,10 +668,10 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 5
    },
-   "seed": "vnvfables-v1:w1:tests#0",
+   "seed": "vnvfables-v1:w0:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0010a",
+     "id": "vnv-d-0006a",
      "context": {
       "kind": "code",
       "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
@@ -1193,10 +683,10 @@ window.VNVFABLES_BANK = {
        "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²",
+       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
+       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
        "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within 10⁻²"
+       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
       ]
      },
      "maxAttempts": 2,
@@ -1214,14 +704,14 @@ window.VNVFABLES_BANK = {
        "code": "y = f(x)"
       },
       {
-       "code": "return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
+       "code": "return h * (...)"
       }
      ],
      "answer": 1,
-     "explanation": "n points make n − 1 intervals, so h should be (b − a) / (n − 1). Computed: with that line changed to “h = (b - a) / (n - 1)”, every test here passes."
+     "explanation": "n points make n − 1 intervals, so h should be (b − a) / (n − 1)."
     },
     {
-     "id": "vnv-d-0010b",
+     "id": "vnv-d-0006b",
      "context": {
       "kind": "code",
       "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
@@ -1233,10 +723,10 @@ window.VNVFABLES_BANK = {
        "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²",
+       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
+       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
        "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within 10⁻²"
+       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
       ]
      },
      "maxAttempts": 2,
@@ -1245,23 +735,23 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: f = x"
+       "label": "A: f = 0"
       },
       {
-       "label": "B: f = 1, loose tolerance"
+       "label": "B: f = x"
       },
       {
        "label": "C: finite result"
       },
       {
-       "label": "D: f = x, loose tolerance"
+       "label": "D: f = 1, loose tolerance"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: test A returns 0.47619 instead of 0.5. Tests B, C and D pass."
+     "answer": 1,
+     "explanation": "Computed: test B returns 0.495050 instead of 0.5. Test A passes because any step size times zero is zero; test C only checks the answer is a number."
     },
     {
-     "id": "vnv-d-0010c",
+     "id": "vnv-d-0006c",
      "context": {
       "kind": "code",
       "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
@@ -1273,41 +763,41 @@ window.VNVFABLES_BANK = {
        "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²",
+       "A. Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
+       "B. Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
        "C. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "D. Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within 10⁻²"
+       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
       ]
      },
      "maxAttempts": 2,
      "label": "Tests",
      "kind": "pick",
-     "prompt": "Test B also runs the buggy line, and passes. About how big is its absolute error?",
+     "prompt": "Test D also exercises the bug. About how big is its absolute error?",
      "choices": [
       {
-       "label": "10⁻⁹"
+       "label": "10⁻³"
       },
       {
        "label": "10⁻⁶"
       },
       {
-       "label": "10⁻³"
+       "label": "10⁻⁹"
       },
       {
-       "label": "10⁰"
+       "label": "10⁻¹²"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: 0.999001, an absolute error of 1.0 × 10⁻³. That is under its tolerance of 10⁻², so the test passes and hides the bug.",
+     "answer": 0,
+     "explanation": "Computed: 0.999001, an absolute error of 1.0 × 10⁻³. That is under the 10⁻² tolerance, so the test passes and hides the bug.",
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0011",
-   "serial": 11,
-   "date": "2026-12-17",
+   "id": "vnv-d-0007",
+   "serial": 7,
+   "date": "2026-12-10",
    "level": 4,
    "capstone": false,
    "concepts": [
@@ -1319,13 +809,13 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w1:order#0",
+   "seed": "vnvfables-v1:w0:order#0",
    "parts": [
     {
-     "id": "vnv-d-0011a",
+     "id": "vnv-d-0007a",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
       "table": {
        "head": [
         "h",
@@ -1334,19 +824,19 @@ window.VNVFABLES_BANK = {
        "rows": [
         [
          "1/10",
-         "0.167"
+         "0.0354"
         ],
         [
          "1/20",
-         "0.0911"
+         "0.0170"
         ],
         [
          "1/40",
-         "0.0477"
+         "8.43 × 10⁻³"
         ],
         [
          "1/80",
-         "0.0244"
+         "4.17 × 10⁻³"
         ]
        ]
       }
@@ -1370,13 +860,13 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed ratios: 1.83, 1.91, 1.95."
+     "explanation": "Computed ratios: 2.08, 2.02, 2.02."
     },
     {
-     "id": "vnv-d-0011b",
+     "id": "vnv-d-0007b",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
       "table": {
        "head": [
         "h",
@@ -1385,19 +875,995 @@ window.VNVFABLES_BANK = {
        "rows": [
         [
          "1/10",
-         "0.167"
+         "0.0354"
         ],
         [
          "1/20",
-         "0.0911"
+         "0.0170"
         ],
         [
          "1/40",
-         "0.0477"
+         "8.43 × 10⁻³"
         ],
         [
          "1/80",
-         "0.0244"
+         "4.17 × 10⁻³"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "So the observed order of accuracy is about:",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.06, 1.01, 1.01."
+    },
+    {
+     "id": "vnv-d-0007c",
+     "context": {
+      "kind": "table",
+      "title": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as the grid spacing h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "max abs error"
+       ],
+       "rows": [
+        [
+         "1/10",
+         "0.0354"
+        ],
+        [
+         "1/20",
+         "0.0170"
+        ],
+        [
+         "1/40",
+         "8.43 × 10⁻³"
+        ],
+        [
+         "1/80",
+         "4.17 × 10⁻³"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Does the code pass verification of its second-order claim?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No, something in the code is wrong"
+      },
+      {
+       "label": "No, the manufactured solution was a bad choice"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the source term was evaluated half a cell off. With the fix, the computed orders are 2.01, 2.00, 2.00.",
+     "moral": "Small errors are not enough. Watch how fast they shrink."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0008",
+   "serial": 8,
+   "date": "2026-12-11",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "validation"
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w0:validation#0",
+   "parts": [
+    {
+     "id": "vnv-d-0008a",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "yesno",
+     "prompt": "At t = 0.38 s after release, does the model match the measured speed to within 2%?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the model is off by 0.51%."
+    },
+    {
+     "id": "vnv-d-0008b",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "At t = 20 s after release, about how far off is the model, relative to the measured speed?",
+     "choices": [
+      {
+       "label": "5%"
+      },
+      {
+       "label": "50%"
+      },
+      {
+       "label": "500%"
+      },
+      {
+       "label": "5000%"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the model is off by 554%."
+    },
+    {
+     "id": "vnv-d-0008c",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "After about what time does the model miss by more than 2%?",
+     "choices": [
+      {
+       "label": "0.3 s"
+      },
+      {
+       "label": "0.75 s"
+      },
+      {
+       "label": "1.9 s"
+      },
+      {
+       "label": "3.8 s"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: the error reaches 2% at 0.751 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "moral": "Verification says the code is right; validation says where the model is."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0009",
+   "serial": 9,
+   "date": "2026-12-12",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "provenance"
+   ],
+   "difficulty": 6.36,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "vnvfables-v1:w0:provenance#1",
+   "parts": [
+    {
+     "id": "vnv-d-0009a",
+     "context": {
+      "kind": "table",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-08-05, Python 3.12.4. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "ece378c",
+         "2026-08-01",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "471695b",
+         "2026-08-08",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "a31fce3",
+         "2026-08-15",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which commit could have produced Table 2?",
+     "choices": [
+      {
+       "label": "ece378c"
+      },
+      {
+       "label": "471695b"
+      },
+      {
+       "label": "a31fce3"
+      },
+      {
+       "label": "None of these commits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same Python): 471695b did not exist yet on 2026-08-05; a31fce3 did not exist yet on 2026-08-05 and has Python 3.13.0. Only ece378c fits both."
+    },
+    {
+     "id": "vnv-d-0009b",
+     "context": {
+      "kind": "table",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-08-05, Python 3.12.4. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "ece378c",
+         "2026-08-01",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "471695b",
+         "2026-08-08",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "a31fce3",
+         "2026-08-15",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Can you regenerate Table 2 exactly, bit for bit?",
+     "choices": [
+      {
+       "label": "Yes: the commit and its environment are known"
+      },
+      {
+       "label": "No: the random seed was not recorded"
+      },
+      {
+       "label": "No: no commit matches, so what made it is unknown"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: at ece378c the random seed was not logged, so the 10,000 samples cannot be redrawn. A rerun can be checked for consistency, but not for identity."
+    },
+    {
+     "id": "vnv-d-0009c",
+     "context": {
+      "kind": "table",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-08-05, Python 3.12.4. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "ece378c",
+         "2026-08-01",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "471695b",
+         "2026-08-08",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "a31fce3",
+         "2026-08-15",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "What rules out commit 471695b?",
+     "choices": [
+      {
+       "label": "Its date"
+      },
+      {
+       "label": "Its Python version"
+      },
+      {
+       "label": "Both its date and its Python version"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed by the rule: 471695b is dated 2026-08-08 (the stamp says 2026-08-05) and has Python 3.12.4 (the stamp says 3.12.4).",
+     "moral": "If a result can’t say where it came from, you can’t check it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0010",
+   "serial": 10,
+   "date": "2026-12-13",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.38,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w0:capstone#0",
+   "parts": [
+    {
+     "id": "vnv-d-0010a",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 360 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.444"
+        ],
+        [
+         "1",
+         "0.223"
+        ],
+        [
+         "0.5",
+         "0.112"
+        ],
+        [
+         "0.25",
+         "0.0560"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed orders: 0.99, 1.00, 1.00."
+    },
+    {
+     "id": "vnv-d-0010b",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 360 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.444"
+        ],
+        [
+         "1",
+         "0.223"
+        ],
+        [
+         "0.5",
+         "0.112"
+        ],
+        [
+         "0.25",
+         "0.0560"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "yesno",
+     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: order 1, not 2. The fixed code shows 2.06, 2.03, 2.01."
+    },
+    {
+     "id": "vnv-d-0010c",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 360 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.444"
+        ],
+        [
+         "1",
+         "0.223"
+        ],
+        [
+         "0.5",
+         "0.112"
+        ],
+        [
+         "0.25",
+         "0.0560"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "At 60 s the production run (dt = 5 s) reads 301.90 K, but the lab measures 302.99 K. What is the most likely cause?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "The time step is too large"
+      },
+      {
+       "label": "The model is missing physics"
+      },
+      {
+       "label": "Roundoff error"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 303.10 K, within 0.11 K of the lab.",
+     "moral": "When verification fails, fix the code before you blame the model."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0011",
+   "serial": 11,
+   "date": "2026-12-14",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "vv"
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w1:vv#0",
+   "parts": [
+    {
+     "id": "vnv-d-0011a",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pick",
+     "prompt": "Which one of these checks is validation?",
+     "choices": [
+      {
+       "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
+      },
+      {
+       "label": "Checked whether the predictions fall inside the error bars of temperatures measured on a real pack charging in the lab"
+      },
+      {
+       "label": "Ran the code on a problem with a known exact answer and compared"
+      },
+      {
+       "label": "Chose a smooth made-up solution, worked out the source term that produces it, and checked that the code returns it"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That one is validation. The other three are verification."
+    },
+    {
+     "id": "vnv-d-0011b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code."
+    },
+    {
+     "id": "vnv-d-0011c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "Refining the grid no longer changes the answer, yet it still misses temperatures logged in real cars on hot days by far more than their error bars. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A converged answer that disagrees with reality means the equations themselves leave something out: a limit of the model.",
+     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0012",
+   "serial": 12,
+   "date": "2026-12-15",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "reproducibility"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "vnvfables-v1:w1:reproducibility#0",
+   "parts": [
+    {
+     "id": "vnv-d-0012a",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 0, 1)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, about how big is the relative difference between the roots from versions 0.9.1 and 1.0.0?",
+     "choices": [
+      {
+       "label": "10⁻¹³"
+      },
+      {
+       "label": "10⁻¹⁰"
+      },
+      {
+       "label": "10⁻⁷"
+      },
+      {
+       "label": "10⁻⁴"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: 0.9.1 gives 0.739085133215159, 1.0.0 gives 0.739085108041763; relative difference 3.4 × 10⁻⁸."
+    },
+    {
+     "id": "vnv-d-0012b",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 0, 1)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Is version 1.0.0’s answer wrong?",
+     "choices": [
+      {
+       "label": "No: each answer is within its own tolerance of the true root"
+      },
+      {
+       "label": "Yes: version 1.0.0 has a bug"
+      },
+      {
+       "label": "Yes: version 0.9.1 was wrong all along"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the true root is 0.739085133215161; 0.9.1 is off by 1.6 × 10⁻¹⁵ and 1.0.0 by 2.5 × 10⁻⁸, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+    },
+    {
+     "id": "vnv-d-0012c",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 0, 1)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "choices": [
+      {
+       "label": "Switch to float32"
+      },
+      {
+       "label": "Set a random seed"
+      },
+      {
+       "label": "Run on one thread"
+      },
+      {
+       "label": "Pin rootkit’s version in the lockfile"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: with 0.9.1 pinned, a rerun gives 0.739085133215159 again, digit for digit. The library changed, not the code.",
+     "moral": "An unpinned dependency can change your answer without changing your code."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0013",
+   "serial": 13,
+   "date": "2026-12-16",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "tests"
+   ],
+   "difficulty": 3.44,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 7
+   },
+   "seed": "vnvfables-v1:w1:tests#0",
+   "parts": [
+    {
+     "id": "vnv-d-0013a",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
+      ],
+      "tests": [
+       "A. [2, 4]: expect 2 within 10⁻⁹",
+       "B. 20,000 random numbers in [0, 1): expect 1/12 within 10⁻²",
+       "C. Check the result is not negative for [3, −1, 4, 1, 5]",
+       "D. [7, 7]: expect 0 within 10⁻¹²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "line",
+     "prompt": "Tap the line with the bug.",
+     "choices": [
+      {
+       "code": "n = len(xs)"
+      },
+      {
+       "code": "mean = sum(xs) / n"
+      },
+      {
+       "code": "ss = 0.0"
+      },
+      {
+       "code": "for x in xs:"
+      },
+      {
+       "code": "ss += (x - mean) ** 2"
+      },
+      {
+       "code": "return ss / n"
+      }
+     ],
+     "answer": 5,
+     "explanation": "The sample variance divides by n − 1, not n. Computed: with that line changed to “return ss / (n - 1)”, every test here passes."
+    },
+    {
+     "id": "vnv-d-0013b",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
+      ],
+      "tests": [
+       "A. [2, 4]: expect 2 within 10⁻⁹",
+       "B. 20,000 random numbers in [0, 1): expect 1/12 within 10⁻²",
+       "C. Check the result is not negative for [3, −1, 4, 1, 5]",
+       "D. [7, 7]: expect 0 within 10⁻¹²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which test fails, and so catches the bug?",
+     "choices": [
+      {
+       "label": "A: [2, 4]"
+      },
+      {
+       "label": "B: many random numbers, loose tolerance"
+      },
+      {
+       "label": "C: not negative"
+      },
+      {
+       "label": "D: [7, 7]"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: test A returns 1 instead of 2. Tests B, C and D pass."
+    },
+    {
+     "id": "vnv-d-0013c",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
+      ],
+      "tests": [
+       "A. [2, 4]: expect 2 within 10⁻⁹",
+       "B. 20,000 random numbers in [0, 1): expect 1/12 within 10⁻²",
+       "C. Check the result is not negative for [3, −1, 4, 1, 5]",
+       "D. [7, 7]: expect 0 within 10⁻¹²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Test B also runs the buggy line, and passes. About how big is its absolute error?",
+     "choices": [
+      {
+       "label": "10⁻⁸"
+      },
+      {
+       "label": "10⁻⁵"
+      },
+      {
+       "label": "10⁻²"
+      },
+      {
+       "label": "10¹"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: 0.083355, an absolute error of 2.1 × 10⁻⁵. That is under its tolerance of 10⁻², so the test passes and hides the bug.",
+     "moral": "A test only catches what its inputs can reveal and its tolerance can see."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0014",
+   "serial": 14,
+   "date": "2026-12-17",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "order"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w1:order#0",
+   "parts": [
+    {
+     "id": "vnv-d-0014a",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "8",
+         "0.235"
+        ],
+        [
+         "16",
+         "0.117"
+        ],
+        [
+         "32",
+         "0.0582"
+        ],
+        [
+         "64",
+         "0.0291"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Each time h is halved, the error shrinks by about what factor?",
+     "choices": [
+      {
+       "label": "1 (no change)"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed ratios: 2.01, 2.00, 2.00."
+    },
+    {
+     "id": "vnv-d-0014b",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "8",
+         "0.235"
+        ],
+        [
+         "16",
+         "0.117"
+        ],
+        [
+         "32",
+         "0.0582"
+        ],
+        [
+         "64",
+         "0.0291"
         ]
        ]
       }
@@ -1421,34 +1887,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 0.87, 0.93, 0.97."
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.01, 1.00, 1.00."
     },
     {
-     "id": "vnv-d-0011c",
+     "id": "vnv-d-0014c",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
       "table": {
        "head": [
-        "h",
-        "max abs error"
+        "n",
+        "abs error"
        ],
        "rows": [
         [
-         "1/10",
-         "0.167"
+         "8",
+         "0.235"
         ],
         [
-         "1/20",
-         "0.0911"
+         "16",
+         "0.117"
         ],
         [
-         "1/40",
-         "0.0477"
+         "32",
+         "0.0582"
         ],
         [
-         "1/80",
-         "0.0244"
+         "64",
+         "0.0291"
         ]
        ]
       }
@@ -1465,19 +1931,19 @@ window.VNVFABLES_BANK = {
        "label": "No, something in the code is wrong"
       },
       {
-       "label": "No, the manufactured solution was a bad choice"
+       "label": "No, the test problem was a bad choice"
       }
      ],
      "answer": 1,
-     "explanation": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the matrix was scaled with h = 1/(N + 1) instead of 1/N. With the fix, the computed orders are 2.01, 2.00, 2.00.",
+     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the two end points got weight 1 instead of 1/2. With the fix, the computed orders are 2.00, 2.00, 2.00.",
      "moral": "Small errors are not enough. Watch how fast they shrink."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0012",
-   "serial": 12,
+   "id": "vnv-d-0015",
+   "serial": 15,
    "date": "2026-12-18",
    "level": 5,
    "capstone": false,
@@ -1490,19 +1956,19 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w1:validation#1",
+   "seed": "vnvfables-v1:w1:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0012a",
+     "id": "vnv-d-0015a",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "Released from 64°, does the model match the measured period to within 2%?",
+     "prompt": "At t = 3.8 hours, does the model match the measured count to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -1511,21 +1977,24 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 8.4%."
+     "answer": 0,
+     "explanation": "Computed: the model is off by 0.36%."
     },
     {
-     "id": "vnv-d-0012b",
+     "id": "vnv-d-0015b",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Released from 90°, about how far off is the model, relative to the measured period?",
+     "prompt": "At t = 20 hours, about how far off is the model, relative to the measured count?",
      "choices": [
+      {
+       "label": "0.2%"
+      },
       {
        "label": "2%"
       },
@@ -1534,49 +2003,46 @@ window.VNVFABLES_BANK = {
       },
       {
        "label": "200%"
-      },
-      {
-       "label": "2000%"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 18.0%."
+     "answer": 3,
+     "explanation": "Computed: the model is off by 298%."
     },
     {
-     "id": "vnv-d-0012c",
+     "id": "vnv-d-0015c",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "6°"
+       "label": "1.5 hours"
       },
       {
-       "label": "13°"
+       "label": "3 hours"
       },
       {
-       "label": "32°"
+       "label": "7.6 hours"
       },
       {
-       "label": "161°"
+       "label": "38 hours"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "explanation": "Computed: the error reaches 2% at 7.61 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0013",
-   "serial": 13,
+   "id": "vnv-d-0016",
+   "serial": 16,
    "date": "2026-12-19",
    "level": 6,
    "capstone": false,
@@ -1592,7 +2058,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w1:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0013a",
+     "id": "vnv-d-0016a",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-05-16, numpy 2.0.1. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -1647,7 +2113,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 7117cd2 has numpy 1.26.4; f1b2b52 did not exist yet on 2026-05-16 and has numpy 2.1.3. Only 2361099 fits both."
     },
     {
-     "id": "vnv-d-0013b",
+     "id": "vnv-d-0016b",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-05-16, numpy 2.0.1. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -1699,7 +2165,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at 2361099 the thread count was logged; with the commit, environment and thread count known, a rerun repeats it exactly."
     },
     {
-     "id": "vnv-d-0013c",
+     "id": "vnv-d-0016c",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-05-16, numpy 2.0.1. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -1758,8 +2224,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0014",
-   "serial": 14,
+   "id": "vnv-d-0017",
+   "serial": 17,
    "date": "2026-12-20",
    "level": "capstone",
    "capstone": true,
@@ -1772,35 +2238,1000 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w1:capstone#0",
+   "seed": "vnvfables-v1:w1:capstone#1",
    "parts": [
     {
-     "id": "vnv-d-0014a",
+     "id": "vnv-d-0017a",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 1000 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
       "table": {
        "head": [
-        "dt (s)",
-        "abs error at 60 s (K)"
+        "h (s)",
+        "abs error at 2 s (rad)"
        ],
        "rows": [
         [
-         "4",
-         "10.43"
+         "0.08",
+         "5.19 × 10⁻⁵"
         ],
         [
-         "2",
-         "5.14"
+         "0.04",
+         "3.35 × 10⁻⁶"
         ],
+        [
+         "0.02",
+         "2.12 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "1.33 × 10⁻⁸"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed orders: 3.96, 3.98, 3.99."
+    },
+    {
+     "id": "vnv-d-0017b",
+     "context": {
+      "kind": "table",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "table": {
+       "head": [
+        "h (s)",
+        "abs error at 2 s (rad)"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "5.19 × 10⁻⁵"
+        ],
+        [
+         "0.04",
+         "3.35 × 10⁻⁶"
+        ],
+        [
+         "0.02",
+         "2.12 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "1.33 × 10⁻⁸"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "yesno",
+     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
+    },
+    {
+     "id": "vnv-d-0017c",
+     "context": {
+      "kind": "table",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "table": {
+       "head": [
+        "h (s)",
+        "abs error at 2 s (rad)"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "5.19 × 10⁻⁵"
+        ],
+        [
+         "0.04",
+         "3.35 × 10⁻⁶"
+        ],
+        [
+         "0.02",
+         "2.12 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "1.33 × 10⁻⁸"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.349 s. What is the most likely cause?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "The time step is too large"
+      },
+      {
+       "label": "The model is missing physics"
+      },
+      {
+       "label": "Roundoff error"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 18.0% short at 90°. The full equation has sin θ, not θ.",
+     "moral": "Verification can clear the code. Only validation can clear the model."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0018",
+   "serial": 18,
+   "date": "2026-12-21",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "vv"
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w2:vv#0",
+   "parts": [
+    {
+     "id": "vnv-d-0018a",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They compared the simulation with case counts from a controlled study in a boarding school. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Comparing to measurements of the real world checks whether the equations describe it. That is validation."
+    },
+    {
+     "id": "vnv-d-0018b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
+    },
+    {
+     "id": "vnv-d-0018c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They chose a smooth made-up solution, worked out the source term that produces it, and checked that the code returns it. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 0,
+     "explanation": "This is a manufactured solution: an exact answer to the code’s own equations, so matching it checks the code, not the physics. That is verification.",
+     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0019",
+   "serial": 19,
+   "date": "2026-12-22",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "reproducibility"
+   ],
+   "difficulty": 2.32,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "vnvfables-v1:w2:reproducibility#0",
+   "parts": [
+    {
+     "id": "vnv-d-0019a",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 7.153 and b = 5.349021741408384, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
+     "choices": [
+      {
+       "label": "10⁻¹¹"
+      },
+      {
+       "label": "10⁻⁸"
+      },
+      {
+       "label": "10⁻⁵"
+      },
+      {
+       "label": "10⁻²"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: plain 3.35900595836 × 10⁻⁵, fused 3.35900595830 × 10⁻⁵, exact 3.35900595830 × 10⁻⁵; relative difference 1.7 × 10⁻¹¹. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
+    },
+    {
+     "id": "vnv-d-0019b",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 7.153 and b = 5.349021741408384, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which build is closer to the exact discriminant?",
+     "choices": [
+      {
+       "label": "The plain build"
+      },
+      {
+       "label": "The FMA build"
+      },
+      {
+       "label": "They are equally close"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed relative errors: plain 1.7 × 10⁻¹¹, fused 0. The fused build skips the rounding of b*b."
+    },
+    {
+     "id": "vnv-d-0019c",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 7.153 and b = 5.349021741408384, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Is either build broken?",
+     "choices": [
+      {
+       "label": "No: both follow the rules, and the formula amplifies one rounding"
+      },
+      {
+       "label": "Yes: the plain build"
+      },
+      {
+       "label": "Yes: the FMA build"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 1.7 × 10⁻¹¹.",
+     "moral": "Compiler flags are part of the computation: record them with the result."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0020",
+   "serial": 20,
+   "date": "2026-12-23",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "tests"
+   ],
+   "difficulty": 3.38,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w2:tests#0",
+   "parts": [
+    {
+     "id": "vnv-d-0020a",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "lines": [
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
+      ],
+      "tests": [
+       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "B. f(x) = x² at x = 0: expect 0 within 10⁻⁹",
+       "C. f(x) = x at x = 3: expect 1 within 10⁻⁶",
+       "D. Check the result is a finite number for f(x) = eˣ at x = 1"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "line",
+     "prompt": "Tap the line with the bug.",
+     "choices": [
+      {
+       "code": "ahead = f(x + h)"
+      },
+      {
+       "code": "behind = f(x - h)"
+      },
+      {
+       "code": "return (ahead - behind) / h"
+      }
+     ],
+     "answer": 2,
+     "explanation": "The two points are 2h apart, so the difference must be divided by 2h. Computed: with that line changed to “return (ahead - behind) / (2 * h)”, every test here passes."
+    },
+    {
+     "id": "vnv-d-0020b",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "lines": [
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
+      ],
+      "tests": [
+       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "B. f(x) = x² at x = 0: expect 0 within 10⁻⁹",
+       "C. f(x) = x at x = 3: expect 1 within 10⁻⁶",
+       "D. Check the result is a finite number for f(x) = eˣ at x = 1"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which test fails, and so catches the bug?",
+     "choices": [
+      {
+       "label": "A: f = 7"
+      },
+      {
+       "label": "B: f = x² at 0"
+      },
+      {
+       "label": "C: f = x at 3"
+      },
+      {
+       "label": "D: finite result"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: test C returns 2 instead of 1. Tests A, B and D pass."
+    },
+    {
+     "id": "vnv-d-0020c",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "lines": [
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
+      ],
+      "tests": [
+       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "B. f(x) = x² at x = 0: expect 0 within 10⁻⁹",
+       "C. f(x) = x at x = 3: expect 1 within 10⁻⁶",
+       "D. Check the result is a finite number for f(x) = eˣ at x = 1"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which of these new tests would also catch the bug?",
+     "choices": [
+      {
+       "label": "f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶"
+      },
+      {
+       "label": "f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶"
+      },
+      {
+       "label": "f(x) = x³ at x = 0: expect 0 within 10⁻⁶"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: it returns 2 instead of 1; the other new tests pass.",
+     "moral": "A passing test proves only what it checked."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0021",
+   "serial": 21,
+   "date": "2026-12-24",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "order"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w2:order#0",
+   "parts": [
+    {
+     "id": "vnv-d-0021a",
+     "context": {
+      "kind": "table",
+      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "0.1",
+         "5.33 × 10⁻¹⁵"
+        ],
+        [
+         "0.05",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.025",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.0125",
+         "8.53 × 10⁻¹⁴"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "About how big is the largest absolute error in the table?",
+     "choices": [
+      {
+       "label": "10⁻¹³"
+      },
+      {
+       "label": "10⁻¹⁰"
+      },
+      {
+       "label": "10⁻⁷"
+      },
+      {
+       "label": "10⁻⁴"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the largest is 8.5 × 10⁻¹⁴, roundoff level."
+    },
+    {
+     "id": "vnv-d-0021b",
+     "context": {
+      "kind": "table",
+      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "0.1",
+         "5.33 × 10⁻¹⁵"
+        ],
+        [
+         "0.05",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.025",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.0125",
+         "8.53 × 10⁻¹⁴"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Can this study measure the order of accuracy?",
+     "choices": [
+      {
+       "label": "Yes: halving h barely changes the error, so the order is about 0"
+      },
+      {
+       "label": "No: the errors are already at roundoff, so their ratios mean nothing"
+      },
+      {
+       "label": "Yes: the errors are tiny, so the order is high"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: every error is below 1.0 × 10⁻¹⁰. The central difference is exact for quadratics, so only roundoff is left."
+    },
+    {
+     "id": "vnv-d-0021c",
+     "context": {
+      "kind": "table",
+      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "0.1",
+         "5.33 × 10⁻¹⁵"
+        ],
+        [
+         "0.05",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.025",
+         "2.13 × 10⁻¹⁴"
+        ],
+        [
+         "0.0125",
+         "8.53 × 10⁻¹⁴"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Does the code pass verification of its second-order claim?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No, something in the code is wrong"
+      },
+      {
+       "label": "No, the test problem was a bad choice"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the errors stay at roundoff whatever h is. The central difference is exact for quadratics, so only roundoff is left. Pick a test problem the method cannot solve exactly.",
+     "moral": "A test problem the method solves exactly cannot test the method."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0022",
+   "serial": 22,
+   "date": "2026-12-25",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "validation"
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w2:validation#2",
+   "parts": [
+    {
+     "id": "vnv-d-0022a",
+     "context": {
+      "kind": "scenario",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "yesno",
+     "prompt": "At a molar volume of 8.4 L/mol (about 3 bar), does the ideal gas law match the measured pressure to within 2%?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the ideal gas law is off by 1.2%."
+    },
+    {
+     "id": "vnv-d-0022b",
+     "context": {
+      "kind": "scenario",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "At a molar volume of 0.5 L/mol (about 50 bar), about how far off is the ideal gas law, relative to the measured pressure?",
+     "choices": [
+      {
+       "label": "0.02%"
+      },
+      {
+       "label": "0.2%"
+      },
+      {
+       "label": "2%"
+      },
+      {
+       "label": "20%"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: the ideal gas law is off by 24.8%."
+    },
+    {
+     "id": "vnv-d-0022c",
+     "context": {
+      "kind": "scenario",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+     "choices": [
+      {
+       "label": "2.1 L/mol"
+      },
+      {
+       "label": "5.2 L/mol"
+      },
+      {
+       "label": "13 L/mol"
+      },
+      {
+       "label": "26 L/mol"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: the error reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0023",
+   "serial": 23,
+   "date": "2026-12-26",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "provenance"
+   ],
+   "difficulty": 6.38,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w2:provenance#0",
+   "parts": [
+    {
+     "id": "vnv-d-0023a",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-06-14, Python 3.13.0. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "83894a1",
+         "2026-06-03",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "078dbe5",
+         "2026-06-10",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "ef14c05",
+         "2026-06-17",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "fd96b4c",
+         "2026-06-24",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which commit could have produced Figure 3?",
+     "choices": [
+      {
+       "label": "83894a1"
+      },
+      {
+       "label": "078dbe5"
+      },
+      {
+       "label": "ef14c05"
+      },
+      {
+       "label": "fd96b4c"
+      },
+      {
+       "label": "None of these commits"
+      }
+     ],
+     "answer": 4,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same Python): 83894a1 has Python 3.11.9; 078dbe5 has Python 3.12.4; ef14c05 did not exist yet on 2026-06-14; fd96b4c did not exist yet on 2026-06-14. No commit fits: Figure 3 came from code or an environment that was never committed."
+    },
+    {
+     "id": "vnv-d-0023b",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-06-14, Python 3.13.0. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "83894a1",
+         "2026-06-03",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "078dbe5",
+         "2026-06-10",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "ef14c05",
+         "2026-06-17",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "fd96b4c",
+         "2026-06-24",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Can you regenerate Figure 3 exactly, bit for bit?",
+     "choices": [
+      {
+       "label": "Yes: the commit and its environment are known"
+      },
+      {
+       "label": "No: the random seed was not recorded"
+      },
+      {
+       "label": "No: no commit matches, so what made it is unknown"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed by the rule: no commit fits, so there is no code to rerun."
+    },
+    {
+     "id": "vnv-d-0023c",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-06-14, Python 3.13.0. It shows the average of 10,000 random samples. Here is the repository history (Python in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "seed logged"
+       ],
+       "rows": [
+        [
+         "83894a1",
+         "2026-06-03",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "078dbe5",
+         "2026-06-10",
+         "3.12.4",
+         "no"
+        ],
+        [
+         "ef14c05",
+         "2026-06-17",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "fd96b4c",
+         "2026-06-24",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which one addition to the stamp would have answered which commit made Figure 3, on its own?",
+     "choices": [
+      {
+       "label": "The commit hash"
+      },
+      {
+       "label": "The figure’s size"
+      },
+      {
+       "label": "The plotting library"
+      },
+      {
+       "label": "The author’s name"
+      }
+     ],
+     "answer": 0,
+     "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
+     "moral": "If a result can’t say where it came from, you can’t check it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0024",
+   "serial": 24,
+   "date": "2026-12-27",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.38,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w2:capstone#2",
+   "parts": [
+    {
+     "id": "vnv-d-0024a",
+     "context": {
+      "kind": "table",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 100 s (K)"
+       ],
+       "rows": [
         [
          "1",
-         "2.55"
+         "3.39 × 10⁻³"
         ],
         [
          "0.5",
-         "1.27"
+         "1.86 × 10⁻³"
+        ],
+        [
+         "0.25",
+         "9.76 × 10⁻⁴"
+        ],
+        [
+         "0.125",
+         "4.99 × 10⁻⁴"
         ]
        ]
       }
@@ -1824,35 +3255,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 1.02, 1.01, 1.01."
+     "explanation": "Computed orders: 0.86, 0.93, 0.97."
     },
     {
-     "id": "vnv-d-0014b",
+     "id": "vnv-d-0024b",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 1000 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 60 s (K)"
+        "abs error at 100 s (K)"
        ],
        "rows": [
         [
-         "4",
-         "10.43"
-        ],
-        [
-         "2",
-         "5.14"
-        ],
-        [
          "1",
-         "2.55"
+         "3.39 × 10⁻³"
         ],
         [
          "0.5",
-         "1.27"
+         "1.86 × 10⁻³"
+        ],
+        [
+         "0.25",
+         "9.76 × 10⁻⁴"
+        ],
+        [
+         "0.125",
+         "4.99 × 10⁻⁴"
         ]
        ]
       }
@@ -1873,32 +3304,32 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0014c",
+     "id": "vnv-d-0024c",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 1000 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 60 s (K)"
+        "abs error at 100 s (K)"
        ],
        "rows": [
         [
-         "4",
-         "10.43"
-        ],
-        [
-         "2",
-         "5.14"
-        ],
-        [
          "1",
-         "2.55"
+         "3.39 × 10⁻³"
         ],
         [
          "0.5",
-         "1.27"
+         "1.86 × 10⁻³"
+        ],
+        [
+         "0.25",
+         "9.76 × 10⁻⁴"
+        ],
+        [
+         "0.125",
+         "4.99 × 10⁻⁴"
         ]
        ]
       }
@@ -1906,7 +3337,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 60 s the code (dt = 0.5 s) reads 510 K, but the lab measures 454 K. What is the most likely cause?",
+     "prompt": "At 100 s the production run (dt = 20 s) reads 120.0 K, but the lab measures 300.0 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -1921,17 +3352,17 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 511 K, is 57 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
-     "moral": "Verification can clear the code. Only validation can clear the model."
+     "answer": 1,
+     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 300.0 K; with dt = 20 s it is off by 180.0 K. The step is far outside the range the study checked.",
+     "moral": "A convergence study only vouches for the step sizes it tried."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0015",
-   "serial": 15,
-   "date": "2026-12-21",
+   "id": "vnv-d-0025",
+   "serial": 25,
+   "date": "2026-12-28",
    "level": 1,
    "capstone": false,
    "concepts": [
@@ -1943,34 +3374,13 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w2:vv#0",
+   "seed": "vnvfables-v1:w3:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0015a",
+     "id": "vnv-d-0025a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
-    },
-    {
-     "id": "vnv-d-0015b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -1988,10 +3398,31 @@ window.VNVFABLES_BANK = {
      "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification."
     },
     {
-     "id": "vnv-d-0015c",
+     "id": "vnv-d-0025b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They checked whether the predictions fall inside the error bars of concentrations measured in a wind tunnel. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
+    },
+    {
+     "id": "vnv-d-0025c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -2007,981 +3438,14 @@ window.VNVFABLES_BANK = {
      ],
      "answer": 0,
      "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code.",
-     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+     "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0016",
-   "serial": 16,
-   "date": "2026-12-22",
-   "level": 2,
-   "capstone": false,
-   "concepts": [
-    "reproducibility"
-   ],
-   "difficulty": 2.36,
-   "difficultyInputs": {
-    "level": 2,
-    "questions": 3,
-    "size": 3
-   },
-   "seed": "vnvfables-v1:w2:reproducibility#0",
-   "parts": [
-    {
-     "id": "vnv-d-0016a",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.12200, the second 3.15960.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "About how big is the absolute difference between the two estimates?",
-     "choices": [
-      {
-       "label": "10⁻⁷"
-      },
-      {
-       "label": "10⁻⁴"
-      },
-      {
-       "label": "10⁻¹"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: |3.12200 − 3.15960| = 0.038."
-    },
-    {
-     "id": "vnv-d-0016b",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.12200, the second 3.15960.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Is the difference a sign of a bug?",
-     "choices": [
-      {
-       "label": "No: it is the ordinary scatter of random sampling"
-      },
-      {
-       "label": "Yes: π is a fixed number"
-      },
-      {
-       "label": "Yes: the arithmetic is unstable"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: one estimate with 10,000 points scatters by about 0.016 (one standard deviation), so a gap of 0.038 is ordinary chance."
-    },
-    {
-     "id": "vnv-d-0016c",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.12200, the second 3.15960.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Which one change makes two runs print exactly the same number?",
-     "choices": [
-      {
-       "label": "Run on a faster machine"
-      },
-      {
-       "label": "Use 10 times more samples"
-      },
-      {
-       "label": "Switch to float64"
-      },
-      {
-       "label": "Fix the seed, and record it"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 100,000 points and clock seeds, two runs printed 3.14124 and 3.14368: closer, but still different.",
-     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0017",
-   "serial": 17,
-   "date": "2026-12-23",
-   "level": 3,
-   "capstone": false,
-   "concepts": [
-    "tests"
-   ],
-   "difficulty": 3.42,
-   "difficultyInputs": {
-    "level": 3,
-    "questions": 3,
-    "size": 6
-   },
-   "seed": "vnvfables-v1:w2:tests#0",
-   "parts": [
-    {
-     "id": "vnv-d-0017a",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "B. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹",
-       "C. Integrate f(x) = x on [−1, 1] with n = 20; expect 0 within 10⁻⁶",
-       "D. Integrate f(x) = x² on [0, 1] with n = 1000; expect 1/3 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "line",
-     "prompt": "Tap the line with the bug.",
-     "choices": [
-      {
-       "code": "h = (b - a) / n"
-      },
-      {
-       "code": "total = 0.0"
-      },
-      {
-       "code": "for i in range(n):"
-      },
-      {
-       "code": "total += f(a + i * h)"
-      },
-      {
-       "code": "return h * total"
-      }
-     ],
-     "answer": 3,
-     "explanation": "The midpoint rule samples the middle of each panel, a + (i + 0.5)h; this samples the left end. Computed: with that line changed to “total += f(a + (i + 0.5) * h)”, every test here passes."
-    },
-    {
-     "id": "vnv-d-0017b",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "B. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹",
-       "C. Integrate f(x) = x on [−1, 1] with n = 20; expect 0 within 10⁻⁶",
-       "D. Integrate f(x) = x² on [0, 1] with n = 1000; expect 1/3 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which test fails, and so catches the bug?",
-     "choices": [
-      {
-       "label": "A: f = 1"
-      },
-      {
-       "label": "B: f = cos x, one full period"
-      },
-      {
-       "label": "C: f = x, symmetric"
-      },
-      {
-       "label": "D: f = x², loose tolerance"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: test C returns -0.1 instead of 0. Tests A, B and D pass."
-    },
-    {
-     "id": "vnv-d-0017c",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
-      ],
-      "tests": [
-       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "B. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹",
-       "C. Integrate f(x) = x on [−1, 1] with n = 20; expect 0 within 10⁻⁶",
-       "D. Integrate f(x) = x² on [0, 1] with n = 1000; expect 1/3 within 10⁻²"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which of these new tests would also catch the bug?",
-     "choices": [
-      {
-       "label": "Check the result is a finite number for f(x) = eˣ on [0, 1]"
-      },
-      {
-       "label": "Integrate f(x) = x on [0, 1] with n = 11; expect 0.5 within 10⁻⁶"
-      },
-      {
-       "label": "Integrate f(x) = 0 on [0, 5] with n = 10; expect 0 within 10⁻¹²"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: it returns 0.454545 instead of 0.5; the other new tests pass.",
-     "moral": "A passing test proves only what it checked."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0018",
-   "serial": 18,
-   "date": "2026-12-24",
-   "level": 4,
-   "capstone": false,
-   "concepts": [
-    "order"
-   ],
-   "difficulty": 4.38,
-   "difficultyInputs": {
-    "level": 4,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w2:order#0",
-   "parts": [
-    {
-     "id": "vnv-d-0018a",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with forward Euler, which claims order 1, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0138"
-        ],
-        [
-         "1/20",
-         "6.50 × 10⁻³"
-        ],
-        [
-         "1/40",
-         "3.16 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "1.56 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Each time h is halved, the error shrinks by about what factor?",
-     "choices": [
-      {
-       "label": "1 (no change)"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "4"
-      },
-      {
-       "label": "8"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed ratios: 2.13, 2.06, 2.03."
-    },
-    {
-     "id": "vnv-d-0018b",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with forward Euler, which claims order 1, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0138"
-        ],
-        [
-         "1/20",
-         "6.50 × 10⁻³"
-        ],
-        [
-         "1/40",
-         "3.16 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "1.56 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 1.09, 1.04, 1.02."
-    },
-    {
-     "id": "vnv-d-0018c",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with forward Euler, which claims order 1, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/10",
-         "0.0138"
-        ],
-        [
-         "1/20",
-         "6.50 × 10⁻³"
-        ],
-        [
-         "1/40",
-         "3.16 × 10⁻³"
-        ],
-        [
-         "1/80",
-         "1.56 × 10⁻³"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Does the code pass verification of its first-order claim?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No, something in the code is wrong"
-      },
-      {
-       "label": "No, the test problem was a bad choice"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: observed order 1, as claimed, on a test problem the method does not solve exactly.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0019",
-   "serial": 19,
-   "date": "2026-12-25",
-   "level": 5,
-   "capstone": false,
-   "concepts": [
-    "validation"
-   ],
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w2:validation#0",
-   "parts": [
-    {
-     "id": "vnv-d-0019a",
-     "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "yesno",
-     "prompt": "At t = 0.6 s after release, does the model match the measured speed to within 5%?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: the model is off by 1.3%."
-    },
-    {
-     "id": "vnv-d-0019b",
-     "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "At t = 5 s after release, about how far off is the model, relative to the measured speed?",
-     "choices": [
-      {
-       "label": "1%"
-      },
-      {
-       "label": "10%"
-      },
-      {
-       "label": "100%"
-      },
-      {
-       "label": "1000%"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the model is off by 76.4%."
-    },
-    {
-     "id": "vnv-d-0019c",
-     "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 5%?",
-     "choices": [
-      {
-       "label": "0.24 s"
-      },
-      {
-       "label": "0.48 s"
-      },
-      {
-       "label": "1.2 s"
-      },
-      {
-       "label": "6 s"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 5% at 1.19 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-     "moral": "Verification says the code is right; validation says where the model is."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0020",
-   "serial": 20,
-   "date": "2026-12-26",
-   "level": 6,
-   "capstone": false,
-   "concepts": [
-    "provenance"
-   ],
-   "difficulty": 6.36,
-   "difficultyInputs": {
-    "level": 6,
-    "questions": 3,
-    "size": 3
-   },
-   "seed": "vnvfables-v1:w2:provenance#1",
-   "parts": [
-    {
-     "id": "vnv-d-0020a",
-     "context": {
-      "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-04-07, numpy 1.26.4. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "641ac0d",
-         "2026-04-03",
-         "1.26.4",
-         "yes"
-        ],
-        [
-         "505ff05",
-         "2026-04-10",
-         "2.0.1",
-         "yes"
-        ],
-        [
-         "43f00d2",
-         "2026-04-17",
-         "2.1.3",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Which commit could have produced Figure 4?",
-     "choices": [
-      {
-       "label": "641ac0d"
-      },
-      {
-       "label": "505ff05"
-      },
-      {
-       "label": "43f00d2"
-      },
-      {
-       "label": "None of these commits"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 505ff05 did not exist yet on 2026-04-07 and has numpy 2.0.1; 43f00d2 did not exist yet on 2026-04-07 and has numpy 2.1.3. Only 641ac0d fits both."
-    },
-    {
-     "id": "vnv-d-0020b",
-     "context": {
-      "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-04-07, numpy 1.26.4. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "641ac0d",
-         "2026-04-03",
-         "1.26.4",
-         "yes"
-        ],
-        [
-         "505ff05",
-         "2026-04-10",
-         "2.0.1",
-         "yes"
-        ],
-        [
-         "43f00d2",
-         "2026-04-17",
-         "2.1.3",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Can you regenerate Figure 4 exactly, bit for bit?",
-     "choices": [
-      {
-       "label": "Yes: the commit and its environment are known"
-      },
-      {
-       "label": "No: the random seed was not recorded"
-      },
-      {
-       "label": "No: no commit matches, so what made it is unknown"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: at 641ac0d the random seed was logged; with the commit, environment and random seed known, a rerun repeats it exactly."
-    },
-    {
-     "id": "vnv-d-0020c",
-     "context": {
-      "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-04-07, numpy 1.26.4. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "641ac0d",
-         "2026-04-03",
-         "1.26.4",
-         "yes"
-        ],
-        [
-         "505ff05",
-         "2026-04-10",
-         "2.0.1",
-         "yes"
-        ],
-        [
-         "43f00d2",
-         "2026-04-17",
-         "2.1.3",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "What rules out commit 43f00d2?",
-     "choices": [
-      {
-       "label": "Its date"
-      },
-      {
-       "label": "Its numpy version"
-      },
-      {
-       "label": "Both its date and its numpy version"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed by the rule: 43f00d2 is dated 2026-04-17 (the stamp says 2026-04-07) and has numpy 2.1.3 (the stamp says 1.26.4).",
-     "moral": "Provenance is cheap to record and expensive to reconstruct."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0021",
-   "serial": 21,
-   "date": "2026-12-27",
-   "level": "capstone",
-   "capstone": true,
-   "concepts": [
-    "capstone"
-   ],
-   "difficulty": 8.38,
-   "difficultyInputs": {
-    "level": 8,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w2:capstone#0",
-   "parts": [
-    {
-     "id": "vnv-d-0021a",
-     "context": {
-      "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 60 s (K)"
-       ],
-       "rows": [
-        [
-         "2",
-         "0.587"
-        ],
-        [
-         "1",
-         "0.291"
-        ],
-        [
-         "0.5",
-         "0.145"
-        ],
-        [
-         "0.25",
-         "0.0724"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed orders: 1.01, 1.01, 1.00."
-    },
-    {
-     "id": "vnv-d-0021b",
-     "context": {
-      "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 60 s (K)"
-       ],
-       "rows": [
-        [
-         "2",
-         "0.587"
-        ],
-        [
-         "1",
-         "0.291"
-        ],
-        [
-         "0.5",
-         "0.145"
-        ],
-        [
-         "0.25",
-         "0.0724"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "yesno",
-     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: order 1, not 2. The fixed code shows 2.02, 2.01, 2.01."
-    },
-    {
-     "id": "vnv-d-0021c",
-     "context": {
-      "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 60 s (K)"
-       ],
-       "rows": [
-        [
-         "2",
-         "0.587"
-        ],
-        [
-         "1",
-         "0.291"
-        ],
-        [
-         "0.5",
-         "0.145"
-        ],
-        [
-         "0.25",
-         "0.0724"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "At 60 s the production run (dt = 5 s) reads 322.59 K, but the lab measures 324.10 K. What is the most likely cause?",
-     "choices": [
-      {
-       "label": "A bug in the code"
-      },
-      {
-       "label": "The time step is too large"
-      },
-      {
-       "label": "The model is missing physics"
-      },
-      {
-       "label": "Roundoff error"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 324.15 K, within 0.05 K of the lab.",
-     "moral": "When verification fails, fix the code before you blame the model."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0022",
-   "serial": 22,
-   "date": "2026-12-28",
-   "level": 1,
-   "capstone": false,
-   "concepts": [
-    "vv"
-   ],
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w3:vv#0",
-   "parts": [
-    {
-     "id": "vnv-d-0022a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pick",
-     "prompt": "Which one of these checks is validation?",
-     "choices": [
-      {
-       "label": "Chose a smooth made-up solution, worked out the source term that produces it, and checked that the code returns it"
-      },
-      {
-       "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
-      },
-      {
-       "label": "Compared with a second code, written independently, that solves the same equations"
-      },
-      {
-       "label": "Checked whether the predictions fall inside the error bars of concentrations measured in a wind tunnel"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That one is validation. The other three are verification."
-    },
-    {
-     "id": "vnv-d-0022b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "The code disagrees with the exact solution of its own equations. A bug in the code, or a limit of the model?",
-     "choices": [
-      {
-       "label": "A bug in the code"
-      },
-      {
-       "label": "A limit of the model"
-      }
-     ],
-     "answer": 0,
-     "explanation": "A correct code must reproduce the exact solution of its own equations, so the problem is in the code."
-    },
-    {
-     "id": "vnv-d-0022c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "The code matches the exact solution of its equations to many digits, but misses concentrations measured in a wind tunnel by 15%. A bug in the code, or a limit of the model?",
-     "choices": [
-      {
-       "label": "A bug in the code"
-      },
-      {
-       "label": "A limit of the model"
-      }
-     ],
-     "answer": 1,
-     "explanation": "The equations are solved right, so the gap is between the equations and reality: a limit of the model.",
-     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0023",
-   "serial": 23,
+   "id": "vnv-d-0026",
+   "serial": 26,
    "date": "2026-12-29",
    "level": 2,
    "capstone": false,
@@ -2994,27 +3458,24 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 2
    },
-   "seed": "vnvfables-v1:w3:reproducibility#0",
+   "seed": "vnvfables-v1:w3:reproducibility#1",
    "parts": [
     {
-     "id": "vnv-d-0023a",
+     "id": "vnv-d-0026a",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 6451) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 0, 1)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the roots from versions 0.9.1 and 1.0.0?",
+     "format": "float32",
+     "prompt": "In float32, about how big is the relative difference between the two answers?",
      "choices": [
-      {
-       "label": "10⁻¹⁵"
-      },
       {
        "label": "10⁻¹²"
       },
@@ -3023,110 +3484,114 @@ window.VNVFABLES_BANK = {
       },
       {
        "label": "10⁻⁶"
+      },
+      {
+       "label": "10⁻³"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: 0.9.1 gives 0.739085133215212, 1.0.0 gives 0.739084720611572; relative difference 5.6 × 10⁻⁷."
+     "answer": 2,
+     "explanation": "Computed: serial 249809.59, threaded 249810.36, relative difference 3.1 × 10⁻⁶. Floating-point addition is not associative: a different order rounds differently."
     },
     {
-     "id": "vnv-d-0023b",
+     "id": "vnv-d-0026b",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 6451) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 0, 1)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Is version 1.0.0’s answer wrong?",
+     "format": "float64",
+     "prompt": "In float64, about how big is the relative difference between the two answers?",
      "choices": [
       {
-       "label": "No: each answer is within its own tolerance of the true root"
+       "label": "10⁻²⁰"
       },
       {
-       "label": "Yes: version 1.0.0 has a bug"
+       "label": "10⁻¹⁷"
       },
       {
-       "label": "Yes: version 0.9.1 was wrong all along"
+       "label": "10⁻¹⁴"
+      },
+      {
+       "label": "10⁻¹¹"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the true root is 0.739085133215161; 0.9.1 is off by 5.2 × 10⁻¹⁴ and 1.0.0 by 4.1 × 10⁻⁷, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+     "answer": 2,
+     "explanation": "Computed: relative difference 9.1 × 10⁻¹⁵. Float64 shrinks the gap, but the runs still disagree in the last digits."
     },
     {
-     "id": "vnv-d-0023c",
+     "id": "vnv-d-0026c",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = cos x − x on [0, 1] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 6451) are added up twice: once by a single thread, left to right, and once by 16 threads that each total an equal share, then combine their 16 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 0, 1)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 16))   # 16 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "format": "float32",
+     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
      "choices": [
       {
-       "label": "Set a random seed"
+       "label": "The serial run"
       },
       {
-       "label": "Switch to float32"
+       "label": "The 16-thread run"
       },
       {
-       "label": "Run on one thread"
-      },
-      {
-       "label": "Pin rootkit’s version in the lockfile"
+       "label": "They are equally close"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: with 0.9.1 pinned, a rerun gives 0.739085133215212 again, digit for digit. The library changed, not the code.",
-     "moral": "An unpinned dependency can change your answer without changing your code."
+     "answer": 1,
+     "explanation": "Computed relative errors: serial 2.3 × 10⁻⁶, threaded 7.6 × 10⁻⁷. Shorter running totals each lose less, so the run that changed is the better one.",
+     "moral": "Two runs that disagree are not proof of a bug, and the old answer is not automatically the right one."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0024",
-   "serial": 24,
+   "id": "vnv-d-0027",
+   "serial": 27,
    "date": "2026-12-30",
    "level": 3,
    "capstone": false,
    "concepts": [
     "tests"
    ],
-   "difficulty": 3.44,
+   "difficulty": 3.42,
    "difficultyInputs": {
     "level": 3,
     "questions": 3,
-    "size": 7
+    "size": 6
    },
    "seed": "vnvfables-v1:w3:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0024a",
+     "id": "vnv-d-0027a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
       "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
       ],
       "tests": [
-       "A. [5, 5, 5]: expect 0 within 10⁻¹²",
-       "B. [10, 20]: expect 50 within 10⁻⁹",
-       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "D. 10,000 random numbers in [0, 1): expect 1/12 within 10⁻²"
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
+       "C. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -3135,46 +3600,42 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "n = len(xs)"
+       "code": "t, y = t0, y0"
       },
       {
-       "code": "mean = sum(xs) / n"
+       "code": "for k in range(steps):"
       },
       {
-       "code": "ss = 0.0"
+       "code": "y = y + h * f(t, y)"
       },
       {
-       "code": "for x in xs:"
+       "code": "t = t0 + h"
       },
       {
-       "code": "ss += (x - mean) ** 2"
-      },
-      {
-       "code": "return ss / n"
+       "code": "return y"
       }
      ],
-     "answer": 5,
-     "explanation": "The sample variance divides by n − 1, not n. Computed: with that line changed to “return ss / (n - 1)”, every test here passes."
+     "answer": 3,
+     "explanation": "Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step. Computed: with that line changed to “t = t + h”, every test here passes."
     },
     {
-     "id": "vnv-d-0024b",
+     "id": "vnv-d-0027b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
       "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
       ],
       "tests": [
-       "A. [5, 5, 5]: expect 0 within 10⁻¹²",
-       "B. [10, 20]: expect 50 within 10⁻⁹",
-       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "D. 10,000 random numbers in [0, 1): expect 1/12 within 10⁻²"
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
+       "C. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -3183,70 +3644,69 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: constant data"
+       "label": "A: y′ = t, one step"
       },
       {
-       "label": "B: [10, 20]"
+       "label": "B: y′ = cos t"
       },
       {
-       "label": "C: all zeros"
+       "label": "C: y′ = −y"
       },
       {
-       "label": "D: many random numbers, loose tolerance"
+       "label": "D: y′ = 0"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: test B returns 25 instead of 50. Tests A, C and D pass."
+     "explanation": "Computed: test B returns 1 instead of 0.841471. Tests A, C and D pass."
     },
     {
-     "id": "vnv-d-0024c",
+     "id": "vnv-d-0027c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
       "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
       ],
       "tests": [
-       "A. [5, 5, 5]: expect 0 within 10⁻¹²",
-       "B. [10, 20]: expect 50 within 10⁻⁹",
-       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "D. 10,000 random numbers in [0, 1): expect 1/12 within 10⁻²"
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
+       "C. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
      "label": "Tests",
      "kind": "pick",
-     "prompt": "Test D also runs the buggy line, and passes. About how big is its absolute error?",
+     "prompt": "Test C also runs the buggy line, and passes. About how big is its absolute error?",
      "choices": [
       {
-       "label": "10⁻¹¹"
+       "label": "10⁻¹³"
       },
       {
-       "label": "10⁻⁸"
+       "label": "10⁻¹⁰"
       },
       {
-       "label": "10⁻⁵"
+       "label": "10⁻⁷"
       },
       {
-       "label": "10⁻²"
+       "label": "10⁻⁴"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: 0.083312, an absolute error of 2.1 × 10⁻⁵. That is under its tolerance of 10⁻², so the test passes and hides the bug.",
+     "answer": 3,
+     "explanation": "Computed: 0.367695, an absolute error of 1.8 × 10⁻⁴. That is under its tolerance of 10⁻³, so the test passes and hides the bug.",
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0025",
-   "serial": 25,
+   "id": "vnv-d-0028",
+   "serial": 28,
    "date": "2026-12-31",
    "level": 4,
    "capstone": false,
@@ -3262,31 +3722,31 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w3:order#0",
    "parts": [
     {
-     "id": "vnv-d-0025a",
+     "id": "vnv-d-0028a",
      "context": {
       "kind": "table",
-      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "10",
-         "0.304"
+         "1/16",
+         "0.0507"
         ],
         [
-         "20",
-         "0.151"
+         "1/32",
+         "0.0263"
         ],
         [
-         "40",
-         "0.0752"
+         "1/64",
+         "0.0134"
         ],
         [
-         "80",
-         "0.0376"
+         "1/128",
+         "6.78 × 10⁻³"
         ]
        ]
       }
@@ -3310,34 +3770,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed ratios: 2.01, 2.01, 2.00."
+     "explanation": "Computed ratios: 1.93, 1.96, 1.98."
     },
     {
-     "id": "vnv-d-0025b",
+     "id": "vnv-d-0028b",
      "context": {
       "kind": "table",
-      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "10",
-         "0.304"
+         "1/16",
+         "0.0507"
         ],
         [
-         "20",
-         "0.151"
+         "1/32",
+         "0.0263"
         ],
         [
-         "40",
-         "0.0752"
+         "1/64",
+         "0.0134"
         ],
         [
-         "80",
-         "0.0376"
+         "1/128",
+         "6.78 × 10⁻³"
         ]
        ]
       }
@@ -3361,34 +3821,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 1.01, 1.00, 1.00."
+     "explanation": "Observed order = log₂(error ratio). Computed: 0.95, 0.97, 0.99."
     },
     {
-     "id": "vnv-d-0025c",
+     "id": "vnv-d-0028c",
      "context": {
       "kind": "table",
-      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "10",
-         "0.304"
+         "1/16",
+         "0.0507"
         ],
         [
-         "20",
-         "0.151"
+         "1/32",
+         "0.0263"
         ],
         [
-         "40",
-         "0.0752"
+         "1/64",
+         "0.0134"
         ],
         [
-         "80",
-         "0.0376"
+         "1/128",
+         "6.78 × 10⁻³"
         ]
        ]
       }
@@ -3396,7 +3856,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Order",
      "kind": "pick",
-     "prompt": "Does the code pass verification of its fourth-order claim?",
+     "prompt": "Does the code pass verification of its second-order claim?",
      "choices": [
       {
        "label": "Yes"
@@ -3405,19 +3865,19 @@ window.VNVFABLES_BANK = {
        "label": "No, something in the code is wrong"
       },
       {
-       "label": "No, the test problem was a bad choice"
+       "label": "No, the manufactured solution was a bad choice"
       }
      ],
      "answer": 1,
-     "explanation": "A smooth test problem should show order 4. Order 1 points to a bug: here the weights 4 and 2 were swapped. With the fix, the computed orders are 3.91, 3.98, 3.99.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
+     "explanation": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the matrix was scaled with h = 1/(N + 1) instead of 1/N. With the fix, the computed orders are 2.00, 2.00, 2.00.",
+     "moral": "A convergence study checks the code against its own mathematics."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0026",
-   "serial": 26,
+   "id": "vnv-d-0029",
+   "serial": 29,
    "date": "2027-01-01",
    "level": 5,
    "capstone": false,
@@ -3433,16 +3893,16 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w3:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0026a",
+     "id": "vnv-d-0029a",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 1.8 hours, does the model match the measured count to within 2%?",
+     "prompt": "Released from 64°, does the model match the measured period to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -3451,20 +3911,20 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the model is off by 0.15%."
+     "answer": 1,
+     "explanation": "Computed: the model is off by 8.4%."
     },
     {
-     "id": "vnv-d-0026b",
+     "id": "vnv-d-0029b",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 15 hours, about how far off is the model, relative to the measured count?",
+     "prompt": "Released from 90°, about how far off is the model, relative to the measured period?",
      "choices": [
       {
        "label": "0.2%"
@@ -3479,44 +3939,44 @@ window.VNVFABLES_BANK = {
        "label": "200%"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: the model is off by 181%."
+     "answer": 2,
+     "explanation": "Computed: the model is off by 18.0%."
     },
     {
-     "id": "vnv-d-0026c",
+     "id": "vnv-d-0029c",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "1.2 hours"
+       "label": "6°"
       },
       {
-       "label": "2.4 hours"
+       "label": "13°"
       },
       {
-       "label": "6.1 hours"
+       "label": "32°"
       },
       {
-       "label": "30 hours"
+       "label": "80°"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 6.09 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
-     "moral": "Verification says the code is right; validation says where the model is."
+     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0027",
-   "serial": 27,
+   "id": "vnv-d-0030",
+   "serial": 30,
    "date": "2027-01-02",
    "level": 6,
    "capstone": false,
@@ -3532,7 +3992,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w3:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0027a",
+     "id": "vnv-d-0030a",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-03-21, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -3596,7 +4056,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 3c5e280 has numpy 1.26.4; 54dffff has numpy 1.26.4; ef4f08c did not exist yet on 2026-03-21 and has numpy 2.1.3. Only ff1b71c fits both."
     },
     {
-     "id": "vnv-d-0027b",
+     "id": "vnv-d-0030b",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-03-21, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -3654,7 +4114,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at ff1b71c the random seed was not logged, so the 10,000 samples cannot be redrawn. A rerun can be checked for consistency, but not for identity."
     },
     {
-     "id": "vnv-d-0027c",
+     "id": "vnv-d-0030c",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-03-21, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -3719,8 +4179,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0028",
-   "serial": 28,
+   "id": "vnv-d-0031",
+   "serial": 31,
    "date": "2027-01-03",
    "level": "capstone",
    "capstone": true,
@@ -3733,1000 +4193,35 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w3:capstone#2",
-   "parts": [
-    {
-     "id": "vnv-d-0028a",
-     "context": {
-      "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 120° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
-      "table": {
-       "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
-       ],
-       "rows": [
-        [
-         "0.1",
-         "1.66 × 10⁻⁴"
-        ],
-        [
-         "0.05",
-         "1.08 × 10⁻⁵"
-        ],
-        [
-         "0.025",
-         "6.88 × 10⁻⁷"
-        ],
-        [
-         "0.0125",
-         "4.33 × 10⁻⁸"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Computed orders: 3.94, 3.98, 3.99."
-    },
-    {
-     "id": "vnv-d-0028b",
-     "context": {
-      "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 120° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
-      "table": {
-       "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
-       ],
-       "rows": [
-        [
-         "0.1",
-         "1.66 × 10⁻⁴"
-        ],
-        [
-         "0.05",
-         "1.08 × 10⁻⁵"
-        ],
-        [
-         "0.025",
-         "6.88 × 10⁻⁷"
-        ],
-        [
-         "0.0125",
-         "4.33 × 10⁻⁸"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "yesno",
-     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
-    },
-    {
-     "id": "vnv-d-0028c",
-     "context": {
-      "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 120° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
-      "table": {
-       "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
-       ],
-       "rows": [
-        [
-         "0.1",
-         "1.66 × 10⁻⁴"
-        ],
-        [
-         "0.05",
-         "1.08 × 10⁻⁵"
-        ],
-        [
-         "0.025",
-         "6.88 × 10⁻⁷"
-        ],
-        [
-         "0.0125",
-         "4.33 × 10⁻⁸"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.895 s. What is the most likely cause?",
-     "choices": [
-      {
-       "label": "A bug in the code"
-      },
-      {
-       "label": "The time step is too large"
-      },
-      {
-       "label": "The model is missing physics"
-      },
-      {
-       "label": "Roundoff error"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 37.3% short at 120°. The full equation has sin θ, not θ.",
-     "moral": "Verification can clear the code. Only validation can clear the model."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0029",
-   "serial": 29,
-   "date": "2027-01-04",
-   "level": 1,
-   "capstone": false,
-   "concepts": [
-    "vv"
-   ],
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w4:vv#0",
-   "parts": [
-    {
-     "id": "vnv-d-0029a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They compared predictions with case counts from a real past outbreak. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Comparing to observations of the real system checks whether the model is the right one. That is validation."
-    },
-    {
-     "id": "vnv-d-0029b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
-    },
-    {
-     "id": "vnv-d-0029c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They halved the time step and checked that the answer changed by less than their error tolerance. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Refining the step checks how accurately the equations are solved, with no measurements involved. That is verification.",
-     "moral": "A code can be right and the model wrong, or the other way round: check both."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0030",
-   "serial": 30,
-   "date": "2027-01-05",
-   "level": 2,
-   "capstone": false,
-   "concepts": [
-    "reproducibility"
-   ],
-   "difficulty": 2.32,
-   "difficultyInputs": {
-    "level": 2,
-    "questions": 3,
-    "size": 1
-   },
-   "seed": "vnvfables-v1:w4:reproducibility#0",
-   "parts": [
-    {
-     "id": "vnv-d-0030a",
-     "context": {
-      "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.475 and b = 5.822370686763589, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
-      "lines": [
-       "disc = b*b - 4*a*c"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
-     "choices": [
-      {
-       "label": "10⁻¹²"
-      },
-      {
-       "label": "10⁻⁹"
-      },
-      {
-       "label": "10⁻⁶"
-      },
-      {
-       "label": "10⁻³"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: plain 4.14083913824 × 10⁻⁷, fused 4.14083912813 × 10⁻⁷, exact 4.14083912813 × 10⁻⁷; relative difference 2.4 × 10⁻⁹. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
-    },
-    {
-     "id": "vnv-d-0030b",
-     "context": {
-      "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.475 and b = 5.822370686763589, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
-      "lines": [
-       "disc = b*b - 4*a*c"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "Which build is closer to the exact discriminant?",
-     "choices": [
-      {
-       "label": "The plain build"
-      },
-      {
-       "label": "The FMA build"
-      },
-      {
-       "label": "They are equally close"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed relative errors: plain 2.4 × 10⁻⁹, fused 0. The fused build skips the rounding of b*b."
-    },
-    {
-     "id": "vnv-d-0030c",
-     "context": {
-      "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.475 and b = 5.822370686763589, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
-      "lines": [
-       "disc = b*b - 4*a*c"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Is either build broken?",
-     "choices": [
-      {
-       "label": "No: both follow the rules, and the formula amplifies one rounding"
-      },
-      {
-       "label": "Yes: the plain build"
-      },
-      {
-       "label": "Yes: the FMA build"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 2.4 × 10⁻⁹.",
-     "moral": "Compiler flags are part of the computation: record them with the result."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0031",
-   "serial": 31,
-   "date": "2027-01-06",
-   "level": 3,
-   "capstone": false,
-   "concepts": [
-    "tests"
-   ],
-   "difficulty": 3.38,
-   "difficultyInputs": {
-    "level": 3,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w4:tests#0",
+   "seed": "vnvfables-v1:w3:capstone#0",
    "parts": [
     {
      "id": "vnv-d-0031a",
      "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
-      ],
-      "tests": [
-       "A. f(x) = x at x = 3: expect 1 within 10⁻⁶",
-       "B. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "C. f(x) = x³ at x = 0: expect 0 within 10⁻⁶",
-       "D. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "line",
-     "prompt": "Tap the line with the bug.",
-     "choices": [
-      {
-       "code": "ahead = f(x + h)"
-      },
-      {
-       "code": "behind = f(x - h)"
-      },
-      {
-       "code": "return (ahead - behind) / h"
-      }
-     ],
-     "answer": 2,
-     "explanation": "The two points are 2h apart, so the difference must be divided by 2h. Computed: with that line changed to “return (ahead - behind) / (2 * h)”, every test here passes."
-    },
-    {
-     "id": "vnv-d-0031b",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
-      ],
-      "tests": [
-       "A. f(x) = x at x = 3: expect 1 within 10⁻⁶",
-       "B. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "C. f(x) = x³ at x = 0: expect 0 within 10⁻⁶",
-       "D. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which test fails, and so catches the bug?",
-     "choices": [
-      {
-       "label": "A: f = x at 3"
-      },
-      {
-       "label": "B: f = 7"
-      },
-      {
-       "label": "C: f = x³ at 0"
-      },
-      {
-       "label": "D: f = cos x at 0"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: test A returns 2 instead of 1. Tests B, C and D pass."
-    },
-    {
-     "id": "vnv-d-0031c",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
-      "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
-      ],
-      "tests": [
-       "A. f(x) = x at x = 3: expect 1 within 10⁻⁶",
-       "B. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "C. f(x) = x³ at x = 0: expect 0 within 10⁻⁶",
-       "D. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which of these new tests would also catch the bug?",
-     "choices": [
-      {
-       "label": "f(x) = x² at x = 0: expect 0 within 10⁻⁹"
-      },
-      {
-       "label": "Check the result is a finite number for f(x) = eˣ at x = 1"
-      },
-      {
-       "label": "f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: it returns 2 instead of 1; the other new tests pass.",
-     "moral": "Pick test inputs where the bug cannot hide."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0032",
-   "serial": 32,
-   "date": "2027-01-07",
-   "level": 4,
-   "capstone": false,
-   "concepts": [
-    "order"
-   ],
-   "difficulty": 4.38,
-   "difficultyInputs": {
-    "level": 4,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w4:order#0",
-   "parts": [
-    {
-     "id": "vnv-d-0032a",
-     "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error"
-       ],
-       "rows": [
-        [
-         "0.2",
-         "7.11 × 10⁻¹⁵"
-        ],
-        [
-         "0.1",
-         "5.33 × 10⁻¹⁵"
-        ],
-        [
-         "0.05",
-         "2.13 × 10⁻¹⁴"
-        ],
-        [
-         "0.025",
-         "2.13 × 10⁻¹⁴"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "About how big is the largest absolute error in the table?",
-     "choices": [
-      {
-       "label": "10⁻¹⁷"
-      },
-      {
-       "label": "10⁻¹⁴"
-      },
-      {
-       "label": "10⁻¹¹"
-      },
-      {
-       "label": "10⁻⁸"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: the largest is 2.1 × 10⁻¹⁴, roundoff level."
-    },
-    {
-     "id": "vnv-d-0032b",
-     "context": {
-      "kind": "table",
-      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error"
-       ],
-       "rows": [
-        [
-         "0.2",
-         "7.11 × 10⁻¹⁵"
-        ],
-        [
-         "0.1",
-         "5.33 × 10⁻¹⁵"
-        ],
-        [
-         "0.05",
-         "2.13 × 10⁻¹⁴"
-        ],
-        [
-         "0.025",
-         "2.13 × 10⁻¹⁴"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Can this study measure the order of accuracy?",
-     "choices": [
-      {
-       "label": "Yes: halving h barely changes the error, so the order is about 0"
-      },
-      {
-       "label": "No: the errors are already at roundoff, so their ratios mean nothing"
-      },
-      {
-       "label": "Yes: the errors are tiny, so the order is high"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: every error is below 1.0 × 10⁻¹⁰. The central difference is exact for quadratics, so only roundoff is left."
-    },
-    {
-     "id": "vnv-d-0032c",
-     "context": {
-      "kind": "table",
-      "title": "A code approximates the derivative of x² at x = 3 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error"
-       ],
-       "rows": [
-        [
-         "0.2",
-         "7.11 × 10⁻¹⁵"
-        ],
-        [
-         "0.1",
-         "5.33 × 10⁻¹⁵"
-        ],
-        [
-         "0.05",
-         "2.13 × 10⁻¹⁴"
-        ],
-        [
-         "0.025",
-         "2.13 × 10⁻¹⁴"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Does the code pass verification of its second-order claim?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No, something in the code is wrong"
-      },
-      {
-       "label": "No, the test problem was a bad choice"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the errors stay at roundoff whatever h is. The central difference is exact for quadratics, so only roundoff is left. Pick a test problem the method cannot solve exactly.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0033",
-   "serial": 33,
-   "date": "2027-01-08",
-   "level": 5,
-   "capstone": false,
-   "concepts": [
-    "validation"
-   ],
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w4:validation#0",
-   "parts": [
-    {
-     "id": "vnv-d-0033a",
-     "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "yesno",
-     "prompt": "At a molar volume of 4.9 L/mol (about 5.1 bar), does the ideal gas law match the measured pressure to within 2%?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: the ideal gas law is off by 1.00%."
-    },
-    {
-     "id": "vnv-d-0033b",
-     "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "At a molar volume of 0.5 L/mol (about 50 bar), about how far off is the ideal gas law, relative to the measured pressure?",
-     "choices": [
-      {
-       "label": "1%"
-      },
-      {
-       "label": "10%"
-      },
-      {
-       "label": "100%"
-      },
-      {
-       "label": "1000%"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: the ideal gas law is off by 9.8%."
-    },
-    {
-     "id": "vnv-d-0033c",
-     "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
-     "choices": [
-      {
-       "label": "0.49 L/mol"
-      },
-      {
-       "label": "0.98 L/mol"
-      },
-      {
-       "label": "2.4 L/mol"
-      },
-      {
-       "label": "6.1 L/mol"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 2.45 L/mol. The ideal gas law is valid only while the molecules are far apart.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0034",
-   "serial": 34,
-   "date": "2027-01-09",
-   "level": 6,
-   "capstone": false,
-   "concepts": [
-    "provenance"
-   ],
-   "difficulty": 6.38,
-   "difficultyInputs": {
-    "level": 6,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w4:provenance#0",
-   "parts": [
-    {
-     "id": "vnv-d-0034a",
-     "context": {
-      "kind": "table",
-      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-01-23, numpy 2.2.0. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "60efea3",
-         "2026-01-05",
-         "1.26.4",
-         "no"
-        ],
-        [
-         "825d0cd",
-         "2026-01-12",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "0020636",
-         "2026-01-19",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "9a45cff",
-         "2026-01-26",
-         "2.0.1",
-         "yes"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Which commit could have produced Figure 2?",
-     "choices": [
-      {
-       "label": "60efea3"
-      },
-      {
-       "label": "825d0cd"
-      },
-      {
-       "label": "0020636"
-      },
-      {
-       "label": "9a45cff"
-      },
-      {
-       "label": "None of these commits"
-      }
-     ],
-     "answer": 4,
-     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 60efea3 has numpy 1.26.4; 825d0cd has numpy 2.0.1; 0020636 has numpy 2.0.1; 9a45cff did not exist yet on 2026-01-23 and has numpy 2.0.1. No commit fits: Figure 2 came from code or an environment that was never committed."
-    },
-    {
-     "id": "vnv-d-0034b",
-     "context": {
-      "kind": "table",
-      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-01-23, numpy 2.2.0. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "60efea3",
-         "2026-01-05",
-         "1.26.4",
-         "no"
-        ],
-        [
-         "825d0cd",
-         "2026-01-12",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "0020636",
-         "2026-01-19",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "9a45cff",
-         "2026-01-26",
-         "2.0.1",
-         "yes"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Can you regenerate Figure 2 exactly, bit for bit?",
-     "choices": [
-      {
-       "label": "Yes: the commit and its environment are known"
-      },
-      {
-       "label": "No: the random seed was not recorded"
-      },
-      {
-       "label": "No: no commit matches, so what made it is unknown"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed by the rule: no commit fits, so there is no code to rerun."
-    },
-    {
-     "id": "vnv-d-0034c",
-     "context": {
-      "kind": "table",
-      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-01-23, numpy 2.2.0. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "numpy in lockfile",
-        "seed logged"
-       ],
-       "rows": [
-        [
-         "60efea3",
-         "2026-01-05",
-         "1.26.4",
-         "no"
-        ],
-        [
-         "825d0cd",
-         "2026-01-12",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "0020636",
-         "2026-01-19",
-         "2.0.1",
-         "no"
-        ],
-        [
-         "9a45cff",
-         "2026-01-26",
-         "2.0.1",
-         "yes"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Which one addition to the stamp would have answered which commit made Figure 2, on its own?",
-     "choices": [
-      {
-       "label": "The plotting library"
-      },
-      {
-       "label": "The author’s name"
-      },
-      {
-       "label": "The figure’s size"
-      },
-      {
-       "label": "The commit hash"
-      }
-     ],
-     "answer": 3,
-     "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
-     "moral": "Provenance is cheap to record and expensive to reconstruct."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0035",
-   "serial": 35,
-   "date": "2027-01-10",
-   "level": "capstone",
-   "capstone": true,
-   "concepts": [
-    "capstone"
-   ],
-   "difficulty": 8.38,
-   "difficultyInputs": {
-    "level": 8,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w4:capstone#3",
-   "parts": [
-    {
-     "id": "vnv-d-0035a",
-     "context": {
-      "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 60 s (K)"
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
+         "4",
+         "4.40"
+        ],
+        [
+         "2",
+         "2.18"
+        ],
+        [
          "1",
-         "0.669"
+         "1.09"
         ],
         [
          "0.5",
-         "0.335"
-        ],
-        [
-         "0.25",
-         "0.168"
-        ],
-        [
-         "0.125",
-         "0.0840"
+         "0.54"
         ]
        ]
       }
@@ -4750,35 +4245,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 1.00, 1.00, 1.00."
+     "explanation": "Computed orders: 1.01, 1.01, 1.00."
     },
     {
-     "id": "vnv-d-0035b",
+     "id": "vnv-d-0031b",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 60 s (K)"
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
+         "4",
+         "4.40"
+        ],
+        [
+         "2",
+         "2.18"
+        ],
+        [
          "1",
-         "0.669"
+         "1.09"
         ],
         [
          "0.5",
-         "0.335"
-        ],
-        [
-         "0.25",
-         "0.168"
-        ],
-        [
-         "0.125",
-         "0.0840"
+         "0.54"
         ]
        ]
       }
@@ -4799,32 +4294,32 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0035c",
+     "id": "vnv-d-0031c",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 480 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
-      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 60 s (K)"
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
+         "4",
+         "4.40"
+        ],
+        [
+         "2",
+         "2.18"
+        ],
+        [
          "1",
-         "0.669"
+         "1.09"
         ],
         [
          "0.5",
-         "0.335"
-        ],
-        [
-         "0.25",
-         "0.168"
-        ],
-        [
-         "0.125",
-         "0.0840"
+         "0.54"
         ]
        ]
       }
@@ -4832,7 +4327,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 60 s the production run (dt = 20 s) reads 300.0 K, but the lab measures 309.0 K. What is the most likely cause?",
+     "prompt": "At 120 s the code (dt = 0.5 s) reads 480 K, but the lab measures 412 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -4847,17 +4342,17 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 308.9 K; with dt = 20 s it is off by 9.0 K. The step is far outside the range the study checked.",
-     "moral": "A convergence study only vouches for the step sizes it tried."
+     "answer": 2,
+     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 481 K, is 69 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
+     "moral": "Verification can clear the code. Only validation can clear the model."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0036",
-   "serial": 36,
-   "date": "2027-01-11",
+   "id": "vnv-d-0032",
+   "serial": 32,
+   "date": "2027-01-04",
    "level": 1,
    "capstone": false,
    "concepts": [
@@ -4869,60 +4364,45 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w5:vv#0",
+   "seed": "vnvfables-v1:w4:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0036a",
+     "id": "vnv-d-0032a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
-     "kind": "pair",
-     "prompt": "They compared the simulation with water levels measured in a sand tank in the lab. Verification or validation?",
+     "kind": "pick",
+     "prompt": "Which one of these checks is verification?",
      "choices": [
       {
-       "label": "Verification"
+       "label": "Compared the simulation with case counts from a controlled study in a boarding school"
       },
       {
-       "label": "Validation"
+       "label": "Ran the code on a problem with a known exact answer and compared"
+      },
+      {
+       "label": "Checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school"
+      },
+      {
+       "label": "Compared predictions with case counts from a real past outbreak"
       }
      ],
      "answer": 1,
-     "explanation": "Comparing to measurements of the real world checks whether the equations describe it. That is validation."
+     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That one is verification. The other three are validation."
     },
     {
-     "id": "vnv-d-0036b",
+     "id": "vnv-d-0032b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "They checked that the total mass of water, which the equations conserve, stays constant to roundoff. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Conservation is a property of the equations themselves, so this checks that the code solves them correctly. That is verification."
-    },
-    {
-     "id": "vnv-d-0036c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "prompt": "The code disagrees with the exact solution of its own equations. A bug in the code, or a limit of the model?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -4932,161 +4412,179 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code.",
-     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+     "explanation": "A correct code must reproduce the exact solution of its own equations, so the problem is in the code."
+    },
+    {
+     "id": "vnv-d-0032c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "The code matches the exact solution of its equations to many digits, but misses case counts from a controlled study in a boarding school by 15%. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 1,
+     "explanation": "The equations are solved right, so the gap is between the equations and reality: a limit of the model.",
+     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0037",
-   "serial": 37,
-   "date": "2027-01-12",
+   "id": "vnv-d-0033",
+   "serial": 33,
+   "date": "2027-01-05",
    "level": 2,
    "capstone": false,
    "concepts": [
     "reproducibility"
    ],
-   "difficulty": 2.34,
+   "difficulty": 2.36,
    "difficultyInputs": {
     "level": 2,
     "questions": 3,
-    "size": 2
+    "size": 3
    },
-   "seed": "vnvfables-v1:w5:reproducibility#0",
+   "seed": "vnvfables-v1:w4:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0037a",
+     "id": "vnv-d-0033a",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 8655) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13960, the second 3.14400.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, about how big is the relative difference between the two answers?",
-     "choices": [
-      {
-       "label": "10⁻¹²"
-      },
-      {
-       "label": "10⁻⁹"
-      },
-      {
-       "label": "10⁻⁶"
-      },
-      {
-       "label": "10⁻³"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: serial 250240.94, threaded 250240.16, relative difference 3.1 × 10⁻⁶. Floating-point addition is not associative: a different order rounds differently."
-    },
-    {
-     "id": "vnv-d-0037b",
-     "context": {
-      "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 8655) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
-      "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the two answers?",
+     "prompt": "About how big is the absolute difference between the two estimates?",
      "choices": [
       {
-       "label": "10⁻²⁰"
+       "label": "10⁻⁸"
       },
       {
-       "label": "10⁻¹⁷"
+       "label": "10⁻⁵"
       },
       {
-       "label": "10⁻¹⁴"
-      },
-      {
-       "label": "10⁻¹¹"
+       "label": "10⁻²"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: relative difference 1.9 × 10⁻¹⁴. Float64 shrinks the gap, but the runs still disagree in the last digits."
+     "explanation": "Computed: |3.13960 − 3.14400| = 4.4 × 10⁻³."
     },
     {
-     "id": "vnv-d-0037c",
+     "id": "vnv-d-0033b",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 8655) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13960, the second 3.14400.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
+     "prompt": "Is the difference a sign of a bug?",
      "choices": [
       {
-       "label": "The serial run"
+       "label": "No: it is the ordinary scatter of random sampling"
       },
       {
-       "label": "The 8-thread run"
+       "label": "Yes: π is a fixed number"
       },
       {
-       "label": "They are equally close"
+       "label": "Yes: the arithmetic is unstable"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed relative errors: serial 2.8 × 10⁻⁶, threaded 3.3 × 10⁻⁷. Shorter running totals each lose less, so the run that changed is the better one.",
-     "moral": "Change the order of a floating-point sum and you change its last digits."
+     "answer": 0,
+     "explanation": "Computed: one estimate with 10,000 points scatters by about 0.016 (one standard deviation), so a gap of 4.4 × 10⁻³ is ordinary chance."
+    },
+    {
+     "id": "vnv-d-0033c",
+     "context": {
+      "kind": "code",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13960, the second 3.14400.",
+      "lines": [
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change makes two runs print exactly the same number?",
+     "choices": [
+      {
+       "label": "Fix the seed, and record it"
+      },
+      {
+       "label": "Use 10 times more samples"
+      },
+      {
+       "label": "Switch to float64"
+      },
+      {
+       "label": "Run on a faster machine"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 100,000 points and clock seeds, two runs printed 3.13224 and 3.14140: closer, but still different.",
+     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0038",
-   "serial": 38,
-   "date": "2027-01-13",
+   "id": "vnv-d-0034",
+   "serial": 34,
+   "date": "2027-01-06",
    "level": 3,
    "capstone": false,
    "concepts": [
     "tests"
    ],
-   "difficulty": 3.42,
+   "difficulty": 3.4,
    "difficultyInputs": {
     "level": 3,
     "questions": 3,
-    "size": 6
+    "size": 5
    },
-   "seed": "vnvfables-v1:w5:tests#0",
+   "seed": "vnvfables-v1:w4:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0038a",
+     "id": "vnv-d-0034a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
-       "B. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "C. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²",
-       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+       "A. [−3, −4]: expect 5 within 10⁻¹²",
+       "B. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "C. Check the result is not negative for [0.5, 0.25]",
+       "D. [1, 1]: expect √2 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -5095,42 +4593,38 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "t, y = t0, y0"
+       "code": "total = 0.0"
       },
       {
-       "code": "for k in range(steps):"
+       "code": "for x in v:"
       },
       {
-       "code": "y = y + h * f(t, y)"
+       "code": "total += x"
       },
       {
-       "code": "t = t0 + h"
-      },
-      {
-       "code": "return y"
+       "code": "return math.sqrt(total)"
       }
      ],
-     "answer": 3,
-     "explanation": "Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step. Computed: with that line changed to “t = t + h”, every test here passes."
+     "answer": 2,
+     "explanation": "The 2-norm adds up squares: total += x * x. Computed: with that line changed to “total += x * x”, every test here passes."
     },
     {
-     "id": "vnv-d-0038b",
+     "id": "vnv-d-0034b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
-       "B. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "C. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²",
-       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+       "A. [−3, −4]: expect 5 within 10⁻¹²",
+       "B. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "C. Check the result is not negative for [0.5, 0.25]",
+       "D. [1, 1]: expect √2 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -5139,70 +4633,66 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: y′ = −y"
+       "label": "A: [−3, −4]"
       },
       {
-       "label": "B: y′ = t, one step"
+       "label": "B: [1, 0, 0]"
       },
       {
-       "label": "C: y′ = 0"
+       "label": "C: not negative"
       },
       {
-       "label": "D: y′ = cos t"
+       "label": "D: [1, 1]"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: test D returns 1 instead of 0.841471. Tests A, B and C pass."
+     "answer": 0,
+     "explanation": "Computed: test A returns ValueError instead of 5. Tests B, C and D pass."
     },
     {
-     "id": "vnv-d-0038c",
+     "id": "vnv-d-0034c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
-       "B. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "C. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²",
-       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+       "A. [−3, −4]: expect 5 within 10⁻¹²",
+       "B. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "C. Check the result is not negative for [0.5, 0.25]",
+       "D. [1, 1]: expect √2 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
      "label": "Tests",
      "kind": "pick",
-     "prompt": "Test A also runs the buggy line, and passes. About how big is its absolute error?",
+     "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "10⁻¹⁰"
+       "label": "[0, 0, 0]: expect 0 within 10⁻¹²"
       },
       {
-       "label": "10⁻⁷"
+       "label": "[0, 1, 0, 0]: expect 1 within 10⁻¹²"
       },
       {
-       "label": "10⁻⁴"
-      },
-      {
-       "label": "10⁻¹"
+       "label": "[3, 4]: expect 5 within 10⁻¹²"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: 0.367695, an absolute error of 1.8 × 10⁻⁴. That is under its tolerance of 10⁻³, so the test passes and hides the bug.",
-     "moral": "A test only catches what its inputs can reveal and its tolerance can see."
+     "explanation": "Computed: it returns 2.645751 instead of 5; the other new tests pass.",
+     "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0039",
-   "serial": 39,
-   "date": "2027-01-14",
+   "id": "vnv-d-0035",
+   "serial": 35,
+   "date": "2027-01-07",
    "level": 4,
    "capstone": false,
    "concepts": [
@@ -5214,34 +4704,34 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w5:order#0",
+   "seed": "vnvfables-v1:w4:order#0",
    "parts": [
     {
-     "id": "vnv-d-0039a",
+     "id": "vnv-d-0035a",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "max abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "1/8",
-         "0.0455"
+         "1/5",
+         "4.74 × 10⁻⁵"
         ],
         [
-         "1/16",
-         "0.0215"
+         "1/10",
+         "1.22 × 10⁻⁵"
         ],
         [
-         "1/32",
-         "0.0106"
+         "1/20",
+         "3.07 × 10⁻⁶"
         ],
         [
-         "1/64",
-         "5.23 × 10⁻³"
+         "1/40",
+         "7.72 × 10⁻⁷"
         ]
        ]
       }
@@ -5264,35 +4754,35 @@ window.VNVFABLES_BANK = {
        "label": "8"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed ratios: 2.12, 2.03, 2.02."
+     "answer": 2,
+     "explanation": "Computed ratios: 3.90, 3.96, 3.98."
     },
     {
-     "id": "vnv-d-0039b",
+     "id": "vnv-d-0035b",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "max abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "1/8",
-         "0.0455"
+         "1/5",
+         "4.74 × 10⁻⁵"
         ],
         [
-         "1/16",
-         "0.0215"
+         "1/10",
+         "1.22 × 10⁻⁵"
         ],
         [
-         "1/32",
-         "0.0106"
+         "1/20",
+         "3.07 × 10⁻⁶"
         ],
         [
-         "1/64",
-         "5.23 × 10⁻³"
+         "1/40",
+         "7.72 × 10⁻⁷"
         ]
        ]
       }
@@ -5315,35 +4805,996 @@ window.VNVFABLES_BANK = {
        "label": "4"
       }
      ],
+     "answer": 1,
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.96, 1.98, 1.99."
+    },
+    {
+     "id": "vnv-d-0035c",
+     "context": {
+      "kind": "table",
+      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "abs error at t = 1"
+       ],
+       "rows": [
+        [
+         "1/5",
+         "4.74 × 10⁻⁵"
+        ],
+        [
+         "1/10",
+         "1.22 × 10⁻⁵"
+        ],
+        [
+         "1/20",
+         "3.07 × 10⁻⁶"
+        ],
+        [
+         "1/40",
+         "7.72 × 10⁻⁷"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Does the code pass verification of its fourth-order claim?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No, something in the code is wrong"
+      },
+      {
+       "label": "No, the test problem was a bad choice"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A smooth test problem should show order 4. Order 2 points to a bug: here the third stage was built from the first slope k₁ instead of k₂. With the fix, the computed orders are 4.00, 4.00, 4.00.",
+     "moral": "The order you observe is the order you have, whatever the method promises."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0036",
+   "serial": 36,
+   "date": "2027-01-08",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "validation"
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w4:validation#0",
+   "parts": [
+    {
+     "id": "vnv-d-0036a",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "yesno",
+     "prompt": "At t = 0.56 s after release, does the model match the measured speed to within 2%?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
      "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 1.08, 1.02, 1.02."
+     "explanation": "Computed: the model is off by 0.50%."
+    },
+    {
+     "id": "vnv-d-0036b",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "At t = 10 s after release, about how far off is the model, relative to the measured speed?",
+     "choices": [
+      {
+       "label": "1%"
+      },
+      {
+       "label": "10%"
+      },
+      {
+       "label": "100%"
+      },
+      {
+       "label": "1000%"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the model is off by 124%."
+    },
+    {
+     "id": "vnv-d-0036c",
+     "context": {
+      "kind": "scenario",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "After about what time does the model miss by more than 2%?",
+     "choices": [
+      {
+       "label": "0.23 s"
+      },
+      {
+       "label": "0.45 s"
+      },
+      {
+       "label": "1.1 s"
+      },
+      {
+       "label": "2.8 s"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the error reaches 2% at 1.13 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0037",
+   "serial": 37,
+   "date": "2027-01-09",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "provenance"
+   ],
+   "difficulty": 6.36,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 3
+   },
+   "seed": "vnvfables-v1:w4:provenance#3",
+   "parts": [
+    {
+     "id": "vnv-d-0037a",
+     "context": {
+      "kind": "table",
+      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-06-03, numpy 1.26.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "numpy in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "3e79efb",
+         "2026-06-02",
+         "1.26.4",
+         "yes"
+        ],
+        [
+         "2dbc037",
+         "2026-06-09",
+         "2.1.3",
+         "no"
+        ],
+        [
+         "244b1af",
+         "2026-06-16",
+         "2.1.3",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which commit could have produced Figure 4?",
+     "choices": [
+      {
+       "label": "3e79efb"
+      },
+      {
+       "label": "2dbc037"
+      },
+      {
+       "label": "244b1af"
+      },
+      {
+       "label": "None of these commits"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): 2dbc037 did not exist yet on 2026-06-03 and has numpy 2.1.3; 244b1af did not exist yet on 2026-06-03 and has numpy 2.1.3. Only 3e79efb fits both."
+    },
+    {
+     "id": "vnv-d-0037b",
+     "context": {
+      "kind": "table",
+      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-06-03, numpy 1.26.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "numpy in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "3e79efb",
+         "2026-06-02",
+         "1.26.4",
+         "yes"
+        ],
+        [
+         "2dbc037",
+         "2026-06-09",
+         "2.1.3",
+         "no"
+        ],
+        [
+         "244b1af",
+         "2026-06-16",
+         "2.1.3",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Can you regenerate Figure 4 exactly, bit for bit?",
+     "choices": [
+      {
+       "label": "Yes: the commit and its environment are known"
+      },
+      {
+       "label": "No: the thread count was not recorded"
+      },
+      {
+       "label": "No: no commit matches, so what made it is unknown"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: at 3e79efb the thread count was logged; with the commit, environment and thread count known, a rerun repeats it exactly."
+    },
+    {
+     "id": "vnv-d-0037c",
+     "context": {
+      "kind": "table",
+      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-06-03, numpy 1.26.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "numpy in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "3e79efb",
+         "2026-06-02",
+         "1.26.4",
+         "yes"
+        ],
+        [
+         "2dbc037",
+         "2026-06-09",
+         "2.1.3",
+         "no"
+        ],
+        [
+         "244b1af",
+         "2026-06-16",
+         "2.1.3",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "What rules out commit 2dbc037?",
+     "choices": [
+      {
+       "label": "Its date"
+      },
+      {
+       "label": "Its numpy version"
+      },
+      {
+       "label": "Both its date and its numpy version"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed by the rule: 2dbc037 is dated 2026-06-09 (the stamp says 2026-06-03) and has numpy 2.1.3 (the stamp says 1.26.4).",
+     "moral": "Stamp every result with its commit, its environment and its seed."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0038",
+   "serial": 38,
+   "date": "2027-01-10",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.38,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w4:capstone#0",
+   "parts": [
+    {
+     "id": "vnv-d-0038a",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.592"
+        ],
+        [
+         "1",
+         "0.297"
+        ],
+        [
+         "0.5",
+         "0.149"
+        ],
+        [
+         "0.25",
+         "0.0746"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed orders: 0.99, 1.00, 1.00."
+    },
+    {
+     "id": "vnv-d-0038b",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.592"
+        ],
+        [
+         "1",
+         "0.297"
+        ],
+        [
+         "0.5",
+         "0.149"
+        ],
+        [
+         "0.25",
+         "0.0746"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "yesno",
+     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: order 1, not 2. The fixed code shows 2.06, 2.03, 2.01."
+    },
+    {
+     "id": "vnv-d-0038c",
+     "context": {
+      "kind": "table",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
+      "table": {
+       "head": [
+        "dt (s)",
+        "abs error at 60 s (K)"
+       ],
+       "rows": [
+        [
+         "2",
+         "0.592"
+        ],
+        [
+         "1",
+         "0.297"
+        ],
+        [
+         "0.5",
+         "0.149"
+        ],
+        [
+         "0.25",
+         "0.0746"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "At 60 s the production run (dt = 5 s) reads 302.53 K, but the lab measures 303.98 K. What is the most likely cause?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "The time step is too large"
+      },
+      {
+       "label": "The model is missing physics"
+      },
+      {
+       "label": "Roundoff error"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 304.14 K, within 0.15 K of the lab.",
+     "moral": "When verification fails, fix the code before you blame the model."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0039",
+   "serial": 39,
+   "date": "2027-01-11",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "vv"
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w5:vv#0",
+   "parts": [
+    {
+     "id": "vnv-d-0039a",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They compared with a second code, written independently, that solves the same equations. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Two codes solving the same equations should agree whatever the real world does: this checks the solving, not the model. That is verification."
+    },
+    {
+     "id": "vnv-d-0039b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They ran the code on a problem with a known exact answer and compared. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification."
     },
     {
      "id": "vnv-d-0039c",
      "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They compared predictions with water levels measured in real wells over a dry summer. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Comparing to observations of the real system checks whether the model is the right one. That is validation.",
+     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0040",
+   "serial": 40,
+   "date": "2027-01-12",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "reproducibility"
+   ],
+   "difficulty": 2.34,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 2
+   },
+   "seed": "vnvfables-v1:w5:reproducibility#0",
+   "parts": [
+    {
+     "id": "vnv-d-0040a",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "In float64, about how big is the relative difference between the roots from versions 1.4.2 and 2.0.0?",
+     "choices": [
+      {
+       "label": "10⁻¹⁴"
+      },
+      {
+       "label": "10⁻¹¹"
+      },
+      {
+       "label": "10⁻⁸"
+      },
+      {
+       "label": "10⁻⁵"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: 1.4.2 gives 1.557145598997611, 2.0.0 gives 1.557145625352859; relative difference 1.7 × 10⁻⁸."
+    },
+    {
+     "id": "vnv-d-0040b",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Is version 2.0.0’s answer wrong?",
+     "choices": [
+      {
+       "label": "No: each answer is within its own tolerance of the true root"
+      },
+      {
+       "label": "Yes: version 2.0.0 has a bug"
+      },
+      {
+       "label": "Yes: version 1.4.2 was wrong all along"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the true root is 1.557145598997612; 1.4.2 is off by 6.7 × 10⁻¹⁶ and 2.0.0 by 2.6 × 10⁻⁸, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+    },
+    {
+     "id": "vnv-d-0040c",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "choices": [
+      {
+       "label": "Switch to float32"
+      },
+      {
+       "label": "Pin rootkit’s version in the lockfile"
+      },
+      {
+       "label": "Run on one thread"
+      },
+      {
+       "label": "Set a random seed"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: with 1.4.2 pinned, a rerun gives 1.557145598997611 again, digit for digit. The library changed, not the code.",
+     "moral": "An unpinned dependency can change your answer without changing your code."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0041",
+   "serial": 41,
+   "date": "2027-01-13",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "tests"
+   ],
+   "difficulty": 3.42,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "vnvfables-v1:w5:tests#0",
+   "parts": [
+    {
+     "id": "vnv-d-0041a",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
+      ],
+      "tests": [
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0",
+       "B. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "C. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
+       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "line",
+     "prompt": "Tap the line with the bug.",
+     "choices": [
+      {
+       "code": "for i in range(len(xs) - 1):"
+      },
+      {
+       "code": "if xs[i] <= x <= xs[i + 1]:"
+      },
+      {
+       "code": "t = (x - xs[i]) / (xs[i + 1] - xs[i])"
+      },
+      {
+       "code": "return ys[i] + t * (ys[i + 1] - ys[i + 1])"
+      },
+      {
+       "code": "raise ValueError('x is outside the table')"
+      }
+     ],
+     "answer": 3,
+     "explanation": "The slope is ys[i + 1] − ys[i]; as written it is always 0. Computed: with that line changed to “return ys[i] + t * (ys[i + 1] - ys[i])”, every test here passes."
+    },
+    {
+     "id": "vnv-d-0041b",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
+      ],
+      "tests": [
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0",
+       "B. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "C. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
+       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which test fails, and so catches the bug?",
+     "choices": [
+      {
+       "label": "A: at the first point"
+      },
+      {
+       "label": "B: flat, two points"
+      },
+      {
+       "label": "C: flat table"
+      },
+      {
+       "label": "D: at the last point"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: test D returns 10 instead of 20. Tests A, B and C pass."
+    },
+    {
+     "id": "vnv-d-0041c",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
+      ],
+      "tests": [
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0",
+       "B. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "C. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
+       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which of these new tests would also catch the bug?",
+     "choices": [
+      {
+       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 0.5: expect 5"
+      },
+      {
+       "label": "xs = [1, 2], ys = [7, 9], x = 1: expect 7"
+      },
+      {
+       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 3: expect an error"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: it returns 0 instead of 5; the other new tests pass.",
+     "moral": "A test only catches what its inputs can reveal and its tolerance can see."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0042",
+   "serial": 42,
+   "date": "2027-01-14",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "order"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w5:order#0",
+   "parts": [
+    {
+     "id": "vnv-d-0042a",
+     "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code integrates eˣ on [0, 1] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
       "table": {
        "head": [
-        "h",
-        "max abs error"
+        "n",
+        "abs error"
        ],
        "rows": [
         [
-         "1/8",
-         "0.0455"
+         "4",
+         "4.47 × 10⁻³"
         ],
         [
-         "1/16",
-         "0.0215"
+         "8",
+         "1.12 × 10⁻³"
         ],
         [
-         "1/32",
-         "0.0106"
+         "16",
+         "2.80 × 10⁻⁴"
         ],
         [
-         "1/64",
-         "5.23 × 10⁻³"
+         "32",
+         "6.99 × 10⁻⁵"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Each time h is halved, the error shrinks by about what factor?",
+     "choices": [
+      {
+       "label": "1 (no change)"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed ratios: 3.99, 4.00, 4.00."
+    },
+    {
+     "id": "vnv-d-0042b",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates eˣ on [0, 1] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "4",
+         "4.47 × 10⁻³"
+        ],
+        [
+         "8",
+         "1.12 × 10⁻³"
+        ],
+        [
+         "16",
+         "2.80 × 10⁻⁴"
+        ],
+        [
+         "32",
+         "6.99 × 10⁻⁵"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Observed order = log₂(error ratio). Computed: 2.00, 2.00, 2.00."
+    },
+    {
+     "id": "vnv-d-0042c",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates eˣ on [0, 1] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "4",
+         "4.47 × 10⁻³"
+        ],
+        [
+         "8",
+         "1.12 × 10⁻³"
+        ],
+        [
+         "16",
+         "2.80 × 10⁻⁴"
+        ],
+        [
+         "32",
+         "6.99 × 10⁻⁵"
         ]
        ]
       }
@@ -5360,19 +5811,19 @@ window.VNVFABLES_BANK = {
        "label": "No, something in the code is wrong"
       },
       {
-       "label": "No, the manufactured solution was a bad choice"
+       "label": "No, the test problem was a bad choice"
       }
      ],
-     "answer": 1,
-     "explanation": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the source term was evaluated half a cell to the right of each grid point. With the fix, the computed orders are 2.01, 2.00, 2.00.",
+     "answer": 0,
+     "explanation": "Computed: observed order 2, as claimed, on a test problem the method does not solve exactly.",
      "moral": "The order you observe is the order you have, whatever the method promises."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0040",
-   "serial": 40,
+   "id": "vnv-d-0043",
+   "serial": 43,
    "date": "2027-01-15",
    "level": 5,
    "capstone": false,
@@ -5385,19 +5836,19 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w5:validation#1",
+   "seed": "vnvfables-v1:w5:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0040a",
+     "id": "vnv-d-0043a",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "Released from 10°, does the model match the measured period to within 2%?",
+     "prompt": "At t = 12 hours, does the model match the measured count to within 5%?",
      "choices": [
       {
        "label": "Yes"
@@ -5406,20 +5857,20 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the model is off by 0.19%."
+     "answer": 1,
+     "explanation": "Computed: the model is off by 101%."
     },
     {
-     "id": "vnv-d-0040b",
+     "id": "vnv-d-0043b",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Released from 135°, about how far off is the model, relative to the measured period?",
+     "prompt": "At t = 20 hours, about how far off is the model, relative to the measured count?",
      "choices": [
       {
        "label": "5%"
@@ -5434,44 +5885,44 @@ window.VNVFABLES_BANK = {
        "label": "5000%"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 52.8%."
+     "answer": 3,
+     "explanation": "Computed: the model is off by 5506%."
     },
     {
-     "id": "vnv-d-0040c",
+     "id": "vnv-d-0043c",
      "context": {
       "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 5%?",
      "choices": [
       {
-       "label": "6°"
+       "label": "2.4 hours"
       },
       {
-       "label": "13°"
+       "label": "6.1 hours"
       },
       {
-       "label": "32°"
+       "label": "15 hours"
       },
       {
-       "label": "161°"
+       "label": "30 hours"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "answer": 1,
+     "explanation": "Computed: the error reaches 5% at 6.09 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0041",
-   "serial": 41,
+   "id": "vnv-d-0044",
+   "serial": 44,
    "date": "2027-01-16",
    "level": 6,
    "capstone": false,
@@ -5487,7 +5938,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w5:provenance#3",
    "parts": [
     {
-     "id": "vnv-d-0041a",
+     "id": "vnv-d-0044a",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, solver tolerance 10⁻¹⁰. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -5542,7 +5993,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same solver tolerance): 1b4ecd8 has solver tolerance 10⁻⁸; 9036059 did not exist yet on 2026-07-13. Only ac30857 fits both."
     },
     {
-     "id": "vnv-d-0041b",
+     "id": "vnv-d-0044b",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, solver tolerance 10⁻¹⁰. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -5594,7 +6045,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at ac30857 the thread count was not logged, so the order of the sum, and so its last digits, cannot be repeated. A rerun can be checked for consistency, but not for identity."
     },
     {
-     "id": "vnv-d-0041c",
+     "id": "vnv-d-0044c",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, solver tolerance 10⁻¹⁰. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -5653,8 +6104,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0042",
-   "serial": 42,
+   "id": "vnv-d-0045",
+   "serial": 45,
    "date": "2027-01-17",
    "level": "capstone",
    "capstone": true,
@@ -5667,35 +6118,35 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w5:capstone#0",
+   "seed": "vnvfables-v1:w5:capstone#2",
    "parts": [
     {
-     "id": "vnv-d-0042a",
+     "id": "vnv-d-0045a",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 75° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
       "table": {
        "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
+        "h (s)",
+        "abs error at 2 s (rad)"
        ],
        "rows": [
         [
-         "4",
-         "2.93"
+         "0.08",
+         "4.33 × 10⁻⁵"
         ],
         [
-         "2",
-         "1.46"
+         "0.04",
+         "2.79 × 10⁻⁶"
         ],
         [
-         "1",
-         "0.73"
+         "0.02",
+         "1.77 × 10⁻⁷"
         ],
         [
-         "0.5",
-         "0.36"
+         "0.01",
+         "1.11 × 10⁻⁸"
         ]
        ]
       }
@@ -5718,36 +6169,36 @@ window.VNVFABLES_BANK = {
        "label": "4"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed orders: 1.01, 1.01, 1.00."
+     "answer": 3,
+     "explanation": "Computed orders: 3.96, 3.98, 3.99."
     },
     {
-     "id": "vnv-d-0042b",
+     "id": "vnv-d-0045b",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 75° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
       "table": {
        "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
+        "h (s)",
+        "abs error at 2 s (rad)"
        ],
        "rows": [
         [
-         "4",
-         "2.93"
+         "0.08",
+         "4.33 × 10⁻⁵"
         ],
         [
-         "2",
-         "1.46"
+         "0.04",
+         "2.79 × 10⁻⁶"
         ],
         [
-         "1",
-         "0.73"
+         "0.02",
+         "1.77 × 10⁻⁷"
         ],
         [
-         "0.5",
-         "0.36"
+         "0.01",
+         "1.11 × 10⁻⁸"
         ]
        ]
       }
@@ -5755,7 +6206,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
+     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -5765,35 +6216,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
+     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0042c",
+     "id": "vnv-d-0045c",
      "context": {
       "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 75° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
       "table": {
        "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
+        "h (s)",
+        "abs error at 2 s (rad)"
        ],
        "rows": [
         [
-         "4",
-         "2.93"
+         "0.08",
+         "4.33 × 10⁻⁵"
         ],
         [
-         "2",
-         "1.46"
+         "0.04",
+         "2.79 × 10⁻⁶"
         ],
         [
-         "1",
-         "0.73"
+         "0.02",
+         "1.77 × 10⁻⁷"
         ],
         [
-         "0.5",
-         "0.36"
+         "0.01",
+         "1.11 × 10⁻⁸"
         ]
        ]
       }
@@ -5801,7 +6252,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 120 s the code (dt = 0.5 s) reads 420 K, but the lab measures 386 K. What is the most likely cause?",
+     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.174 s. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -5817,15 +6268,15 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 420 K, is 35 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
+     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 11.9% short at 75°. The full equation has sin θ, not θ.",
      "moral": "Verification can clear the code. Only validation can clear the model."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0043",
-   "serial": 43,
+   "id": "vnv-d-0046",
+   "serial": 46,
    "date": "2027-01-18",
    "level": 1,
    "capstone": false,
@@ -5841,34 +6292,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0043a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pick",
-     "prompt": "Which one of these checks is verification?",
-     "choices": [
-      {
-       "label": "Checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school"
-      },
-      {
-       "label": "Compared predictions with case counts from a real past outbreak"
-      },
-      {
-       "label": "Asked another group for case counts from a real past outbreak, data the team had never seen, and compared"
-      },
-      {
-       "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
-      }
-     ],
-     "answer": 3,
-     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That one is verification. The other three are validation."
-    },
-    {
-     "id": "vnv-d-0043b",
+     "id": "vnv-d-0046a",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
@@ -5876,20 +6300,20 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "prompt": "They halved the time step and checked that the answer changed by less than their error tolerance. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
       }
      ],
      "answer": 0,
-     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code."
+     "explanation": "Refining the step checks how accurately the equations are solved, with no measurements involved. That is verification."
     },
     {
-     "id": "vnv-d-0043c",
+     "id": "vnv-d-0046b",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
@@ -5897,7 +6321,28 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "The code matches the exact solution of its equations to many digits, but misses case counts from a controlled study in a boarding school by 15%. A bug in the code, or a limit of the model?",
+     "prompt": "They compared predictions with case counts from a real past outbreak. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Comparing to observations of the real system checks whether the model is the right one. That is validation."
+    },
+    {
+     "id": "vnv-d-0046c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "Refining the grid no longer changes the answer, yet it still misses case counts from a real past outbreak by far more than their error bars. A bug in the code, or a limit of the model?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -5907,127 +6352,122 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "The equations are solved right, so the gap is between the equations and reality: a limit of the model.",
-     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
+     "explanation": "A converged answer that disagrees with reality means the equations themselves leave something out: a limit of the model.",
+     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0044",
-   "serial": 44,
+   "id": "vnv-d-0047",
+   "serial": 47,
    "date": "2027-01-19",
    "level": 2,
    "capstone": false,
    "concepts": [
     "reproducibility"
    ],
-   "difficulty": 2.36,
+   "difficulty": 2.32,
    "difficultyInputs": {
     "level": 2,
     "questions": 3,
-    "size": 3
+    "size": 1
    },
    "seed": "vnvfables-v1:w6:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0044a",
+     "id": "vnv-d-0047a",
      "context": {
       "kind": "code",
-      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14088, the second 3.13128.",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.681 and b = 5.892707761558386, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
       "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
+       "disc = b*b - 4*a*c"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "About how big is the absolute difference between the two estimates?",
+     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
      "choices": [
       {
-       "label": "10⁻⁵"
+       "label": "10⁻¹⁵"
       },
       {
-       "label": "10⁻²"
+       "label": "10⁻¹²"
       },
       {
-       "label": "10¹"
+       "label": "10⁻⁹"
+      },
+      {
+       "label": "10⁻⁶"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: plain 4.76313044828 × 10⁻⁶, fused 4.76313044546 × 10⁻⁶, exact 4.76313044546 × 10⁻⁶; relative difference 5.9 × 10⁻¹⁰. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
+    },
+    {
+     "id": "vnv-d-0047b",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.681 and b = 5.892707761558386, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which build is closer to the exact discriminant?",
+     "choices": [
+      {
+       "label": "The plain build"
+      },
+      {
+       "label": "The FMA build"
+      },
+      {
+       "label": "They are equally close"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: |3.14088 − 3.13128| = 9.6 × 10⁻³."
+     "explanation": "Computed relative errors: plain 5.9 × 10⁻¹⁰, fused 0. The fused build skips the rounding of b*b."
     },
     {
-     "id": "vnv-d-0044b",
+     "id": "vnv-d-0047c",
      "context": {
       "kind": "code",
-      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14088, the second 3.13128.",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.681 and b = 5.892707761558386, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
       "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
+       "disc = b*b - 4*a*c"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Is the difference a sign of a bug?",
+     "prompt": "Is either build broken?",
      "choices": [
       {
-       "label": "No: it is the ordinary scatter of random sampling"
+       "label": "No: both follow the rules, and the formula amplifies one rounding"
       },
       {
-       "label": "Yes: π is a fixed number"
+       "label": "Yes: the plain build"
       },
       {
-       "label": "Yes: the arithmetic is unstable"
+       "label": "Yes: the FMA build"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: one estimate with 50,000 points scatters by about 7.3 × 10⁻³ (one standard deviation), so a gap of 9.6 × 10⁻³ is ordinary chance."
-    },
-    {
-     "id": "vnv-d-0044c",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14088, the second 3.13128.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Which one change makes two runs print exactly the same number?",
-     "choices": [
-      {
-       "label": "Run on a faster machine"
-      },
-      {
-       "label": "Switch to float64"
-      },
-      {
-       "label": "Use 10 times more samples"
-      },
-      {
-       "label": "Fix the seed, and record it"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 500,000 points and clock seeds, two runs printed 3.14045 and 3.13929: closer, but still different.",
-     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
+     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 5.9 × 10⁻¹⁰.",
+     "moral": "Compiler flags are part of the computation: record them with the result."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0045",
-   "serial": 45,
+   "id": "vnv-d-0048",
+   "serial": 48,
    "date": "2027-01-20",
    "level": 3,
    "capstone": false,
@@ -6043,22 +6483,22 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0045a",
+     "id": "vnv-d-0048a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def norm2(v):",
-       "    total = 0.0",
-       "    for x in v:",
-       "        total += x",
-       "    return math.sqrt(total)"
+       "def trapezoid(f, a, b, n):",
+       "    x = np.linspace(a, b, n)",
+       "    h = (b - a) / n",
+       "    y = f(x)",
+       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
-       "B. [0, 0, 0]: expect 0 within 10⁻¹²",
-       "C. [2, 2]: expect √8 within 10⁻¹²",
-       "D. Check the result is not negative for [0.5, 0.25]"
+       "A. Integrate f(x) = 0 on [0, 1] with n = 21; expect 0 within 10⁻⁶",
+       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
+       "C. Integrate f(x) = 1 on [0, 2] with n = 3; expect 2 within 10⁻⁶",
+       "D. Integrate f(x) = sin(x) on [−π, π] with n = 21; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -6067,38 +6507,38 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "total = 0.0"
+       "code": "x = np.linspace(a, b, n)"
       },
       {
-       "code": "for x in v:"
+       "code": "h = (b - a) / n"
       },
       {
-       "code": "total += x"
+       "code": "y = f(x)"
       },
       {
-       "code": "return math.sqrt(total)"
+       "code": "return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       }
      ],
-     "answer": 2,
-     "explanation": "The 2-norm adds up squares: total += x * x. Computed: with that line changed to “total += x * x”, every test here passes."
+     "answer": 1,
+     "explanation": "n points make n − 1 intervals, so h should be (b − a) / (n − 1). Computed: with that line changed to “h = (b - a) / (n - 1)”, every test here passes."
     },
     {
-     "id": "vnv-d-0045b",
+     "id": "vnv-d-0048b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def norm2(v):",
-       "    total = 0.0",
-       "    for x in v:",
-       "        total += x",
-       "    return math.sqrt(total)"
+       "def trapezoid(f, a, b, n):",
+       "    x = np.linspace(a, b, n)",
+       "    h = (b - a) / n",
+       "    y = f(x)",
+       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
-       "B. [0, 0, 0]: expect 0 within 10⁻¹²",
-       "C. [2, 2]: expect √8 within 10⁻¹²",
-       "D. Check the result is not negative for [0.5, 0.25]"
+       "A. Integrate f(x) = 0 on [0, 1] with n = 21; expect 0 within 10⁻⁶",
+       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
+       "C. Integrate f(x) = 1 on [0, 2] with n = 3; expect 2 within 10⁻⁶",
+       "D. Integrate f(x) = sin(x) on [−π, π] with n = 21; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -6107,38 +6547,38 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: [1, 0, 0]"
+       "label": "A: f = 0"
       },
       {
-       "label": "B: [0, 0, 0]"
+       "label": "B: finite result"
       },
       {
-       "label": "C: [2, 2]"
+       "label": "C: f = 1, n = 3"
       },
       {
-       "label": "D: not negative"
+       "label": "D: f = sin x, symmetric"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: test C returns 2 instead of 2.828427. Tests A, B and D pass."
+     "explanation": "Computed: test C returns 1.333333 instead of 2. Tests A, B and D pass."
     },
     {
-     "id": "vnv-d-0045c",
+     "id": "vnv-d-0048c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def norm2(v):",
-       "    total = 0.0",
-       "    for x in v:",
-       "        total += x",
-       "    return math.sqrt(total)"
+       "def trapezoid(f, a, b, n):",
+       "    x = np.linspace(a, b, n)",
+       "    h = (b - a) / n",
+       "    y = f(x)",
+       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
       ],
       "tests": [
-       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
-       "B. [0, 0, 0]: expect 0 within 10⁻¹²",
-       "C. [2, 2]: expect √8 within 10⁻¹²",
-       "D. Check the result is not negative for [0.5, 0.25]"
+       "A. Integrate f(x) = 0 on [0, 1] with n = 21; expect 0 within 10⁻⁶",
+       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
+       "C. Integrate f(x) = 1 on [0, 2] with n = 3; expect 2 within 10⁻⁶",
+       "D. Integrate f(x) = sin(x) on [−π, π] with n = 21; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -6147,25 +6587,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "[1, 1]: expect √2 within 10⁻¹²"
+       "label": "Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
       },
       {
-       "label": "[−3, −4]: expect 5 within 10⁻¹²"
+       "label": "Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶"
       },
       {
-       "label": "[0, 1, 0, 0]: expect 1 within 10⁻¹²"
+       "label": "Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within 10⁻²"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: it returns ValueError instead of 5; the other new tests pass.",
+     "explanation": "Computed: it returns 0.47619 instead of 0.5; the other new tests pass.",
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0046",
-   "serial": 46,
+   "id": "vnv-d-0049",
+   "serial": 49,
    "date": "2027-01-21",
    "level": 4,
    "capstone": false,
@@ -6181,31 +6621,31 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:order#0",
    "parts": [
     {
-     "id": "vnv-d-0046a",
+     "id": "vnv-d-0049a",
      "context": {
       "kind": "table",
-      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
+      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error at t = 1"
+        "abs error"
        ],
        "rows": [
         [
-         "1/10",
-         "3.22 × 10⁻⁴"
+         "0.08",
+         "0.0741"
         ],
         [
-         "1/20",
-         "7.86 × 10⁻⁵"
+         "0.04",
+         "0.0385"
         ],
         [
-         "1/40",
-         "1.94 × 10⁻⁵"
+         "0.02",
+         "0.0196"
         ],
         [
-         "1/80",
-         "4.82 × 10⁻⁶"
+         "0.01",
+         "9.90 × 10⁻³"
         ]
        ]
       }
@@ -6228,35 +6668,35 @@ window.VNVFABLES_BANK = {
        "label": "8"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed ratios: 4.10, 4.05, 4.03."
+     "answer": 1,
+     "explanation": "Computed ratios: 1.93, 1.96, 1.98."
     },
     {
-     "id": "vnv-d-0046b",
+     "id": "vnv-d-0049b",
      "context": {
       "kind": "table",
-      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
+      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error at t = 1"
+        "abs error"
        ],
        "rows": [
         [
-         "1/10",
-         "3.22 × 10⁻⁴"
+         "0.08",
+         "0.0741"
         ],
         [
-         "1/20",
-         "7.86 × 10⁻⁵"
+         "0.04",
+         "0.0385"
         ],
         [
-         "1/40",
-         "1.94 × 10⁻⁵"
+         "0.02",
+         "0.0196"
         ],
         [
-         "1/80",
-         "4.82 × 10⁻⁶"
+         "0.01",
+         "9.90 × 10⁻³"
         ]
        ]
       }
@@ -6279,35 +6719,35 @@ window.VNVFABLES_BANK = {
        "label": "4"
       }
      ],
-     "answer": 1,
-     "explanation": "Observed order = log₂(error ratio). Computed: 2.04, 2.02, 2.01."
+     "answer": 0,
+     "explanation": "Observed order = log₂(error ratio). Computed: 0.95, 0.97, 0.99."
     },
     {
-     "id": "vnv-d-0046c",
+     "id": "vnv-d-0049c",
      "context": {
       "kind": "table",
-      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with classical Runge–Kutta (RK4), which claims order 4, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
+      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error at t = 1"
+        "abs error"
        ],
        "rows": [
         [
-         "1/10",
-         "3.22 × 10⁻⁴"
+         "0.08",
+         "0.0741"
         ],
         [
-         "1/20",
-         "7.86 × 10⁻⁵"
+         "0.04",
+         "0.0385"
         ],
         [
-         "1/40",
-         "1.94 × 10⁻⁵"
+         "0.02",
+         "0.0196"
         ],
         [
-         "1/80",
-         "4.82 × 10⁻⁶"
+         "0.01",
+         "9.90 × 10⁻³"
         ]
        ]
       }
@@ -6315,7 +6755,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Order",
      "kind": "pick",
-     "prompt": "Does the code pass verification of its fourth-order claim?",
+     "prompt": "Does the code pass verification of its second-order claim?",
      "choices": [
       {
        "label": "Yes"
@@ -6328,15 +6768,15 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "A smooth test problem should show order 4. Order 2 points to a bug: here the third stage was built from the first slope k₁ instead of k₂. With the fix, the computed orders are 4.06, 4.03, 4.02.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
+     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the code used the one-sided difference (f(x + h) − f(x))/h instead of the central one. With the fix, the computed orders are 2.01, 2.00, 2.00.",
+     "moral": "Small errors are not enough. Watch how fast they shrink."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0047",
-   "serial": 47,
+   "id": "vnv-d-0050",
+   "serial": 50,
    "date": "2027-01-22",
    "level": 5,
    "capstone": false,
@@ -6352,16 +6792,16 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0047a",
+     "id": "vnv-d-0050a",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 0.34 s after release, does the model match the measured speed to within 2%?",
+     "prompt": "At a molar volume of 3.9 L/mol (about 6.4 bar), does the ideal gas law match the measured pressure to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -6371,71 +6811,71 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.18%."
+     "explanation": "Computed: the ideal gas law is off by 1.3%."
     },
     {
-     "id": "vnv-d-0047b",
+     "id": "vnv-d-0050b",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 8 s after release, about how far off is the model, relative to the measured speed?",
+     "prompt": "At a molar volume of 0.3 L/mol (about 83 bar), about how far off is the ideal gas law, relative to the measured pressure?",
      "choices": [
       {
-       "label": "0.1%"
+       "label": "0.02%"
       },
       {
-       "label": "1%"
+       "label": "0.2%"
       },
       {
-       "label": "10%"
+       "label": "2%"
       },
       {
-       "label": "100%"
+       "label": "20%"
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 85.4%."
+     "explanation": "Computed: the ideal gas law is off by 16.1%."
     },
     {
-     "id": "vnv-d-0047c",
+     "id": "vnv-d-0050c",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
      "choices": [
       {
-       "label": "0.23 s"
+       "label": "0.49 L/mol"
       },
       {
-       "label": "0.45 s"
+       "label": "2.4 L/mol"
       },
       {
-       "label": "1.1 s"
+       "label": "6.1 L/mol"
       },
       {
-       "label": "5.6 s"
+       "label": "12 L/mol"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 1.13 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-     "moral": "A verified code is only valid inside the range where its model was checked against reality."
+     "answer": 1,
+     "explanation": "Computed: the error reaches 2% at 2.45 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0048",
-   "serial": 48,
+   "id": "vnv-d-0051",
+   "serial": 51,
    "date": "2027-01-23",
    "level": 6,
    "capstone": false,
@@ -6451,7 +6891,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0048a",
+     "id": "vnv-d-0051a",
      "context": {
       "kind": "table",
       "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-06-14, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -6506,7 +6946,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same data file): 8849677 has data file survey_v1.csv; 7188b98 did not exist yet on 2026-06-14. Only 5683b00 fits both."
     },
     {
-     "id": "vnv-d-0048b",
+     "id": "vnv-d-0051b",
      "context": {
       "kind": "table",
       "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-06-14, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -6558,7 +6998,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at 5683b00 the thread count was not logged, so the order of the sum, and so its last digits, cannot be repeated. A rerun can be checked for consistency, but not for identity."
     },
     {
-     "id": "vnv-d-0048c",
+     "id": "vnv-d-0051c",
      "context": {
       "kind": "table",
       "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-06-14, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -6614,8 +7054,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0049",
-   "serial": 49,
+   "id": "vnv-d-0052",
+   "serial": 52,
    "date": "2027-01-24",
    "level": "capstone",
    "capstone": true,
@@ -6631,10 +7071,10 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w6:capstone#0",
    "parts": [
     {
-     "id": "vnv-d-0049a",
+     "id": "vnv-d-0052a",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 450 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -6643,20 +7083,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.700"
-        ],
-        [
          "1",
-         "0.349"
+         "0.102"
         ],
         [
          "0.5",
-         "0.174"
+         "0.0534"
         ],
         [
          "0.25",
-         "0.0871"
+         "0.0273"
+        ],
+        [
+         "0.125",
+         "0.0138"
         ]
        ]
       }
@@ -6680,13 +7120,13 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 1.00, 1.00, 1.00."
+     "explanation": "Computed orders: 0.94, 0.97, 0.98."
     },
     {
-     "id": "vnv-d-0049b",
+     "id": "vnv-d-0052b",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 450 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -6695,20 +7135,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.700"
-        ],
-        [
          "1",
-         "0.349"
+         "0.102"
         ],
         [
          "0.5",
-         "0.174"
+         "0.0534"
         ],
         [
          "0.25",
-         "0.0871"
+         "0.0273"
+        ],
+        [
+         "0.125",
+         "0.0138"
         ]
        ]
       }
@@ -6716,7 +7156,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
+     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -6725,14 +7165,14 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: order 1, not 2. The fixed code shows 2.04, 2.02, 2.01."
+     "answer": 0,
+     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0049c",
+     "id": "vnv-d-0052c",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 450 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -6741,20 +7181,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.700"
-        ],
-        [
          "1",
-         "0.349"
+         "0.102"
         ],
         [
          "0.5",
-         "0.174"
+         "0.0534"
         ],
         [
          "0.25",
-         "0.0871"
+         "0.0273"
+        ],
+        [
+         "0.125",
+         "0.0138"
         ]
        ]
       }
@@ -6762,7 +7202,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 60 s the production run (dt = 5 s) reads 305.50 K, but the lab measures 307.26 K. What is the most likely cause?",
+     "prompt": "At 60 s the production run (dt = 15 s) reads 309.4 K, but the lab measures 300.4 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -6777,16 +7217,16 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 0,
-     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 307.39 K, within 0.14 K of the lab.",
-     "moral": "When verification fails, fix the code before you blame the model."
+     "answer": 1,
+     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 300.4 K; with dt = 15 s it is off by 9.0 K. The step is far outside the range the study checked.",
+     "moral": "A convergence study only vouches for the step sizes it tried."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0050",
-   "serial": 50,
+   "id": "vnv-d-0053",
+   "serial": 53,
    "date": "2027-01-25",
    "level": 1,
    "capstone": false,
@@ -6802,75 +7242,81 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w7:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0050a",
+     "id": "vnv-d-0053a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are three checks they ran."
+      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pick",
+     "prompt": "Which one of these checks is validation?",
+     "choices": [
+      {
+       "label": "Compared the simulation with strain gauges on a real beam loaded in the lab"
+      },
+      {
+       "label": "Halved the time step and checked that the answer changed by less than their error tolerance"
+      },
+      {
+       "label": "Checked that the total total energy (the beam is undamped), which the equations conserve, stays constant to roundoff"
+      },
+      {
+       "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Comparing to measurements of the real world checks whether the equations describe it. That one is validation. The other three are verification."
+    },
+    {
+     "id": "vnv-d-0053b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "They asked another group for sensors on a real footbridge as people crossed it, data the team had never seen, and compared. Verification or validation?",
+     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
      "choices": [
       {
-       "label": "Verification"
+       "label": "A bug in the code"
       },
       {
-       "label": "Validation"
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code."
+    },
+    {
+     "id": "vnv-d-0053c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "Refining the grid no longer changes the answer, yet it still misses sensors on a real footbridge as people crossed it by far more than their error bars. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
       }
      ],
      "answer": 1,
-     "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That is validation."
-    },
-    {
-     "id": "vnv-d-0050b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They ran the code on a problem with a known exact answer and compared. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification."
-    },
-    {
-     "id": "vnv-d-0050c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They halved the grid spacing and checked that the error shrank as fast as the method promises. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification.",
+     "explanation": "A converged answer that disagrees with reality means the equations themselves leave something out: a limit of the model.",
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0051",
-   "serial": 51,
+   "id": "vnv-d-0054",
+   "serial": 54,
    "date": "2027-01-26",
    "level": 2,
    "capstone": false,
@@ -6883,23 +7329,23 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 2
    },
-   "seed": "vnvfables-v1:w7:reproducibility#0",
+   "seed": "vnvfables-v1:w7:reproducibility#1",
    "parts": [
     {
-     "id": "vnv-d-0051a",
+     "id": "vnv-d-0054a",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 3.2.0 stopped when the bracket was narrower than 10⁻¹⁰; a fresh install pulled version 4.0.1, which changed that default to 10⁻⁴. The analysis code did not change.",
+      "title": "200,000 random numbers between 0 and 1 (seed 6415) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the roots from versions 3.2.0 and 4.0.1?",
+     "format": "float32",
+     "prompt": "In float32, about how big is the relative difference between the two answers?",
      "choices": [
       {
        "label": "10⁻¹⁴"
@@ -6915,74 +7361,76 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: 3.2.0 gives 1.557145599013893, 4.0.1 gives 1.557159423828125; relative difference 8.9 × 10⁻⁶."
+     "explanation": "Computed: serial 99921.73, threaded 99922.41, relative difference 6.8 × 10⁻⁶. Floating-point addition is not associative: a different order rounds differently."
     },
     {
-     "id": "vnv-d-0051b",
+     "id": "vnv-d-0054b",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 3.2.0 stopped when the bracket was narrower than 10⁻¹⁰; a fresh install pulled version 4.0.1, which changed that default to 10⁻⁴. The analysis code did not change.",
+      "title": "200,000 random numbers between 0 and 1 (seed 6415) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Is version 4.0.1’s answer wrong?",
+     "format": "float64",
+     "prompt": "In float64, about how big is the relative difference between the two answers?",
      "choices": [
       {
-       "label": "No: each answer is within its own tolerance of the true root"
+       "label": "10⁻²⁰"
       },
       {
-       "label": "Yes: version 4.0.1 has a bug"
+       "label": "10⁻¹⁷"
       },
       {
-       "label": "Yes: version 3.2.0 was wrong all along"
+       "label": "10⁻¹⁴"
+      },
+      {
+       "label": "10⁻¹¹"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the true root is 1.557145598997612; 3.2.0 is off by 1.6 × 10⁻¹¹ and 4.0.1 by 1.4 × 10⁻⁵, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+     "answer": 2,
+     "explanation": "Computed: relative difference 4.2 × 10⁻¹⁵. Float64 shrinks the gap, but the runs still disagree in the last digits."
     },
     {
-     "id": "vnv-d-0051c",
+     "id": "vnv-d-0054c",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 3.2.0 stopped when the bracket was narrower than 10⁻¹⁰; a fresh install pulled version 4.0.1, which changed that default to 10⁻⁴. The analysis code did not change.",
+      "title": "200,000 random numbers between 0 and 1 (seed 6415) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "format": "float32",
+     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
      "choices": [
       {
-       "label": "Run on one thread"
+       "label": "The serial run"
       },
       {
-       "label": "Set a random seed"
+       "label": "The 2-thread run"
       },
       {
-       "label": "Switch to float32"
-      },
-      {
-       "label": "Pin rootkit’s version in the lockfile"
+       "label": "They are equally close"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: with 3.2.0 pinned, a rerun gives 1.557145599013893 again, digit for digit. The library changed, not the code.",
-     "moral": "An unpinned dependency can change your answer without changing your code."
+     "answer": 1,
+     "explanation": "Computed relative errors: serial 6.0 × 10⁻⁶, threaded 8.3 × 10⁻⁷. Shorter running totals each lose less, so the run that changed is the better one.",
+     "moral": "Two runs that disagree are not proof of a bug, and the old answer is not automatically the right one."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0052",
-   "serial": 52,
+   "id": "vnv-d-0055",
+   "serial": 55,
    "date": "2027-01-27",
    "level": 3,
    "capstone": false,
@@ -6998,23 +7446,23 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w7:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0052a",
+     "id": "vnv-d-0055a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def interp(xs, ys, x):",
-       "    for i in range(len(xs) - 1):",
-       "        if xs[i] <= x <= xs[i + 1]:",
-       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
-       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
-       "    raise ValueError('x is outside the table')"
+       "def midpoint(f, a, b, n):",
+       "    h = (b - a) / n",
+       "    total = 0.0",
+       "    for i in range(n):",
+       "        total += f(a + i * h)",
+       "    return h * total"
       ],
       "tests": [
-       "A. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
-       "B. xs = [0, 1, 2], ys = [0, 10, 20], x = 0.5: expect 5",
-       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
-       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0"
+       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
+       "B. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
+       "C. Check the result is a finite number for f(x) = eˣ on [0, 1]",
+       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -7023,42 +7471,42 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "for i in range(len(xs) - 1):"
+       "code": "h = (b - a) / n"
       },
       {
-       "code": "if xs[i] <= x <= xs[i + 1]:"
+       "code": "total = 0.0"
       },
       {
-       "code": "t = (x - xs[i]) / (xs[i + 1] - xs[i])"
+       "code": "for i in range(n):"
       },
       {
-       "code": "return ys[i] + t * (ys[i + 1] - ys[i + 1])"
+       "code": "total += f(a + i * h)"
       },
       {
-       "code": "raise ValueError('x is outside the table')"
+       "code": "return h * total"
       }
      ],
      "answer": 3,
-     "explanation": "The slope is ys[i + 1] − ys[i]; as written it is always 0. Computed: with that line changed to “return ys[i] + t * (ys[i + 1] - ys[i])”, every test here passes."
+     "explanation": "The midpoint rule samples the middle of each panel, a + (i + 0.5)h; this samples the left end. Computed: with that line changed to “total += f(a + (i + 0.5) * h)”, every test here passes."
     },
     {
-     "id": "vnv-d-0052b",
+     "id": "vnv-d-0055b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def interp(xs, ys, x):",
-       "    for i in range(len(xs) - 1):",
-       "        if xs[i] <= x <= xs[i + 1]:",
-       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
-       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
-       "    raise ValueError('x is outside the table')"
+       "def midpoint(f, a, b, n):",
+       "    h = (b - a) / n",
+       "    total = 0.0",
+       "    for i in range(n):",
+       "        total += f(a + i * h)",
+       "    return h * total"
       ],
       "tests": [
-       "A. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
-       "B. xs = [0, 1, 2], ys = [0, 10, 20], x = 0.5: expect 5",
-       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
-       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0"
+       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
+       "B. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
+       "C. Check the result is a finite number for f(x) = eˣ on [0, 1]",
+       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -7067,39 +7515,39 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: flat table"
+       "label": "A: f = 1"
       },
       {
-       "label": "B: halfway"
+       "label": "B: f = x"
       },
       {
-       "label": "C: flat, two points"
+       "label": "C: finite result"
       },
       {
-       "label": "D: at the first point"
+       "label": "D: f = cos x, one full period"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: test B returns 0 instead of 5. Tests A, C and D pass."
+     "explanation": "Computed: test B returns 0.47619 instead of 0.5. Tests A, C and D pass."
     },
     {
-     "id": "vnv-d-0052c",
+     "id": "vnv-d-0055c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
       "lines": [
-       "def interp(xs, ys, x):",
-       "    for i in range(len(xs) - 1):",
-       "        if xs[i] <= x <= xs[i + 1]:",
-       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
-       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
-       "    raise ValueError('x is outside the table')"
+       "def midpoint(f, a, b, n):",
+       "    h = (b - a) / n",
+       "    total = 0.0",
+       "    for i in range(n):",
+       "        total += f(a + i * h)",
+       "    return h * total"
       ],
       "tests": [
-       "A. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5",
-       "B. xs = [0, 1, 2], ys = [0, 10, 20], x = 0.5: expect 5",
-       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
-       "D. xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0"
+       "A. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
+       "B. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
+       "C. Check the result is a finite number for f(x) = eˣ on [0, 1]",
+       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -7108,25 +7556,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 1: expect 10"
+       "label": "Integrate f(x) = x on [−1, 1] with n = 20; expect 0 within 10⁻⁶"
       },
       {
-       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 3: expect an error"
+       "label": "Integrate f(x) = x² on [0, 1] with n = 1000; expect 1/3 within 10⁻²"
       },
       {
-       "label": "xs = [1, 2], ys = [7, 9], x = 1: expect 7"
+       "label": "Integrate f(x) = 0 on [0, 5] with n = 10; expect 0 within 10⁻¹²"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: it returns 0 instead of 10; the other new tests pass.",
+     "explanation": "Computed: it returns -0.1 instead of 0; the other new tests pass.",
      "moral": "A passing test proves only what it checked."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0053",
-   "serial": 53,
+   "id": "vnv-d-0056",
+   "serial": 56,
    "date": "2027-01-28",
    "level": 4,
    "capstone": false,
@@ -7142,31 +7590,31 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w7:order#0",
    "parts": [
     {
-     "id": "vnv-d-0053a",
+     "id": "vnv-d-0056a",
      "context": {
       "kind": "table",
-      "title": "A code integrates sin x on [0, π] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(2πx), so f = 4π² sin(2πx), and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "8",
-         "0.0129"
+         "1/8",
+         "0.0530"
         ],
         [
-         "16",
+         "1/16",
+         "0.0130"
+        ],
+        [
+         "1/32",
          "3.22 × 10⁻³"
         ],
         [
-         "32",
-         "8.03 × 10⁻⁴"
-        ],
-        [
-         "64",
-         "2.01 × 10⁻⁴"
+         "1/64",
+         "8.04 × 10⁻⁴"
         ]
        ]
       }
@@ -7190,34 +7638,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed ratios: 4.01, 4.00, 4.00."
+     "explanation": "Computed ratios: 4.09, 4.02, 4.01."
     },
     {
-     "id": "vnv-d-0053b",
+     "id": "vnv-d-0056b",
      "context": {
       "kind": "table",
-      "title": "A code integrates sin x on [0, π] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(2πx), so f = 4π² sin(2πx), and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "8",
-         "0.0129"
+         "1/8",
+         "0.0530"
         ],
         [
-         "16",
+         "1/16",
+         "0.0130"
+        ],
+        [
+         "1/32",
          "3.22 × 10⁻³"
         ],
         [
-         "32",
-         "8.03 × 10⁻⁴"
-        ],
-        [
-         "64",
-         "2.01 × 10⁻⁴"
+         "1/64",
+         "8.04 × 10⁻⁴"
         ]
        ]
       }
@@ -7241,34 +7689,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Observed order = log₂(error ratio). Computed: 2.00, 2.00, 2.00."
+     "explanation": "Observed order = log₂(error ratio). Computed: 2.03, 2.01, 2.00."
     },
     {
-     "id": "vnv-d-0053c",
+     "id": "vnv-d-0056c",
      "context": {
       "kind": "table",
-      "title": "A code integrates sin x on [0, π] with the composite midpoint rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(2πx), so f = 4π² sin(2πx), and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "8",
-         "0.0129"
+         "1/8",
+         "0.0530"
         ],
         [
-         "16",
+         "1/16",
+         "0.0130"
+        ],
+        [
+         "1/32",
          "3.22 × 10⁻³"
         ],
         [
-         "32",
-         "8.03 × 10⁻⁴"
-        ],
-        [
-         "64",
-         "2.01 × 10⁻⁴"
+         "1/64",
+         "8.04 × 10⁻⁴"
         ]
        ]
       }
@@ -7285,19 +7733,19 @@ window.VNVFABLES_BANK = {
        "label": "No, something in the code is wrong"
       },
       {
-       "label": "No, the test problem was a bad choice"
+       "label": "No, the manufactured solution was a bad choice"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: observed order 2, as claimed, on a test problem the method does not solve exactly.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
+     "explanation": "Computed: observed order 2, as claimed, on a manufactured solution the method does not solve exactly.",
+     "moral": "A convergence study checks the code against its own mathematics."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0054",
-   "serial": 54,
+   "id": "vnv-d-0057",
+   "serial": 57,
    "date": "2027-01-29",
    "level": 5,
    "capstone": false,
@@ -7310,19 +7758,19 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w7:validation#2",
+   "seed": "vnvfables-v1:w7:validation#1",
    "parts": [
     {
-     "id": "vnv-d-0054a",
+     "id": "vnv-d-0057a",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 1,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 3.5 hours, does the model match the measured count to within 2%?",
+     "prompt": "Released from 51°, does the model match the measured period to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -7331,72 +7779,72 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: the model is off by 0.06%."
+     "answer": 1,
+     "explanation": "Computed: the model is off by 5.2%."
     },
     {
-     "id": "vnv-d-0054b",
+     "id": "vnv-d-0057b",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 1,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 15 hours, about how far off is the model, relative to the measured count?",
+     "prompt": "Released from 90°, about how far off is the model, relative to the measured period?",
      "choices": [
       {
-       "label": "0.01%"
+       "label": "0.02%"
       },
       {
-       "label": "0.1%"
+       "label": "0.2%"
       },
       {
-       "label": "1%"
+       "label": "2%"
       },
       {
-       "label": "10%"
+       "label": "20%"
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 8.0%."
+     "explanation": "Computed: the model is off by 18.0%."
     },
     {
-     "id": "vnv-d-0054c",
+     "id": "vnv-d-0057c",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 1,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "2.3 hours"
+       "label": "13°"
       },
       {
-       "label": "4.6 hours"
+       "label": "32°"
       },
       {
-       "label": "12 hours"
+       "label": "80°"
       },
       {
-       "label": "58 hours"
+       "label": "161°"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 11.5 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "answer": 1,
+     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0055",
-   "serial": 55,
+   "id": "vnv-d-0058",
+   "serial": 58,
    "date": "2027-01-30",
    "level": 6,
    "capstone": false,
@@ -7412,10 +7860,10 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w7:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0055a",
+     "id": "vnv-d-0058a",
      "context": {
       "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.1.3. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.2.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -7448,7 +7896,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "Which commit could have produced Figure 4?",
+     "prompt": "Which commit could have produced Table 2?",
      "choices": [
       {
        "label": "e2afb79"
@@ -7463,14 +7911,14 @@ window.VNVFABLES_BANK = {
        "label": "None of these commits"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): e2afb79 has numpy 2.0.1; d62f39f did not exist yet on 2026-07-13. Only aafc694 fits both."
+     "answer": 3,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): e2afb79 has numpy 2.0.1; aafc694 has numpy 2.1.3; d62f39f did not exist yet on 2026-07-13 and has numpy 2.1.3. No commit fits: Table 2 came from code or an environment that was never committed."
     },
     {
-     "id": "vnv-d-0055b",
+     "id": "vnv-d-0058b",
      "context": {
       "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.1.3. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.2.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -7503,7 +7951,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "Can you regenerate Figure 4 exactly, bit for bit?",
+     "prompt": "Can you regenerate Table 2 exactly, bit for bit?",
      "choices": [
       {
        "label": "Yes: the commit and its environment are known"
@@ -7515,14 +7963,14 @@ window.VNVFABLES_BANK = {
        "label": "No: no commit matches, so what made it is unknown"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: at aafc694 the thread count was logged; with the commit, environment and thread count known, a rerun repeats it exactly."
+     "answer": 2,
+     "explanation": "Computed by the rule: no commit fits, so there is no code to rerun."
     },
     {
-     "id": "vnv-d-0055c",
+     "id": "vnv-d-0058c",
      "context": {
       "kind": "table",
-      "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.1.3. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-07-13, numpy 2.2.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (numpy in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -7555,22 +8003,22 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "Which one addition to the stamp would have answered which commit made Figure 4, on its own?",
+     "prompt": "Which one addition to the stamp would have answered which commit made Table 2, on its own?",
      "choices": [
       {
-       "label": "The figure’s size"
-      },
-      {
-       "label": "The commit hash"
+       "label": "The plotting library"
       },
       {
        "label": "The author’s name"
       },
       {
-       "label": "The plotting library"
+       "label": "The figure’s size"
+      },
+      {
+       "label": "The commit hash"
       }
      ],
-     "answer": 1,
+     "answer": 3,
      "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
      "moral": "If a result can’t say where it came from, you can’t check it."
     }
@@ -7578,8 +8026,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0056",
-   "serial": 56,
+   "id": "vnv-d-0059",
+   "serial": 59,
    "date": "2027-01-31",
    "level": "capstone",
    "capstone": true,
@@ -7595,32 +8043,32 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w7:capstone#0",
    "parts": [
     {
-     "id": "vnv-d-0056a",
+     "id": "vnv-d-0059a",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
-         "0.08",
-         "5.19 × 10⁻⁵"
+         "4",
+         "8.94"
         ],
         [
-         "0.04",
-         "3.35 × 10⁻⁶"
+         "2",
+         "4.40"
         ],
         [
-         "0.02",
-         "2.12 × 10⁻⁷"
+         "1",
+         "2.18"
         ],
         [
-         "0.01",
-         "1.33 × 10⁻⁸"
+         "0.5",
+         "1.09"
         ]
        ]
       }
@@ -7643,36 +8091,36 @@ window.VNVFABLES_BANK = {
        "label": "4"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed orders: 3.96, 3.98, 3.99."
+     "answer": 0,
+     "explanation": "Computed orders: 1.02, 1.01, 1.01."
     },
     {
-     "id": "vnv-d-0056b",
+     "id": "vnv-d-0059b",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
-         "0.08",
-         "5.19 × 10⁻⁵"
+         "4",
+         "8.94"
         ],
         [
-         "0.04",
-         "3.35 × 10⁻⁶"
+         "2",
+         "4.40"
         ],
         [
-         "0.02",
-         "2.12 × 10⁻⁷"
+         "1",
+         "2.18"
         ],
         [
-         "0.01",
-         "1.33 × 10⁻⁸"
+         "0.5",
+         "1.09"
         ]
        ]
       }
@@ -7680,7 +8128,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
+     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -7690,35 +8138,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
+     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0056c",
+     "id": "vnv-d-0059c",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 90° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.02 per second, starting at 900 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
-         "0.08",
-         "5.19 × 10⁻⁵"
+         "4",
+         "8.94"
         ],
         [
-         "0.04",
-         "3.35 × 10⁻⁶"
+         "2",
+         "4.40"
         ],
         [
-         "0.02",
-         "2.12 × 10⁻⁷"
+         "1",
+         "2.18"
         ],
         [
-         "0.01",
-         "1.33 × 10⁻⁸"
+         "0.5",
+         "1.09"
         ]
        ]
       }
@@ -7726,7 +8174,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.349 s. What is the most likely cause?",
+     "prompt": "At 60 s the code (dt = 0.5 s) reads 480 K, but the lab measures 438 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -7742,15 +8190,15 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 18.0% short at 90°. The full equation has sin θ, not θ.",
+     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 481 K, is 42 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
      "moral": "Verification can clear the code. Only validation can clear the model."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0057",
-   "serial": 57,
+   "id": "vnv-d-0060",
+   "serial": 60,
    "date": "2027-02-01",
    "level": 1,
    "capstone": false,
@@ -7766,36 +8214,15 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w8:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0057a",
+     "id": "vnv-d-0060a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "They compared with a second code, written independently, that solves the same equations. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Two codes solving the same equations should agree whatever the real world does: this checks the solving, not the model. That is verification."
-    },
-    {
-     "id": "vnv-d-0057b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They compared predictions with gauge readings from a real flood five years ago. Verification or validation?",
+     "prompt": "They checked whether the predictions fall inside the error bars of depths measured in a scale model of the river channel. Verification or validation?",
      "choices": [
       {
        "label": "Verification"
@@ -7805,174 +8232,202 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Comparing to observations of the real system checks whether the model is the right one. That is validation."
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
     },
     {
-     "id": "vnv-d-0057c",
+     "id": "vnv-d-0060b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "prompt": "They asked another group for gauge readings from a real flood five years ago, data the team had never seen, and compared. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That is validation."
+    },
+    {
+     "id": "vnv-d-0060c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They halved the time step and checked that the answer changed by less than their error tolerance. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
       }
      ],
      "answer": 0,
-     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code.",
-     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+     "explanation": "Refining the step checks how accurately the equations are solved, with no measurements involved. That is verification.",
+     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0058",
-   "serial": 58,
+   "id": "vnv-d-0061",
+   "serial": 61,
    "date": "2027-02-02",
    "level": 2,
    "capstone": false,
    "concepts": [
     "reproducibility"
    ],
-   "difficulty": 2.32,
+   "difficulty": 2.36,
    "difficultyInputs": {
     "level": 2,
     "questions": 3,
-    "size": 1
+    "size": 3
    },
    "seed": "vnvfables-v1:w8:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0058a",
+     "id": "vnv-d-0061a",
      "context": {
       "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.351 and b = 5.040238330555956, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13760, the second 3.14736.",
       "lines": [
-       "disc = b*b - 4*a*c"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
+     "prompt": "About how big is the absolute difference between the two estimates?",
      "choices": [
       {
-       "label": "10⁻¹³"
+       "label": "10⁻⁸"
       },
       {
-       "label": "10⁻¹⁰"
+       "label": "10⁻⁵"
       },
       {
-       "label": "10⁻⁷"
-      },
-      {
-       "label": "10⁻⁴"
+       "label": "10⁻²"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: plain 2.42880549450 × 10⁻⁶, fused 2.42880549431 × 10⁻⁶, exact 2.42880549431 × 10⁻⁶; relative difference 8.1 × 10⁻¹¹. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
+     "answer": 2,
+     "explanation": "Computed: |3.13760 − 3.14736| = 9.8 × 10⁻³."
     },
     {
-     "id": "vnv-d-0058b",
+     "id": "vnv-d-0061b",
      "context": {
       "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.351 and b = 5.040238330555956, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13760, the second 3.14736.",
       "lines": [
-       "disc = b*b - 4*a*c"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float64",
-     "prompt": "Which build is closer to the exact discriminant?",
+     "prompt": "Is the difference a sign of a bug?",
      "choices": [
       {
-       "label": "The plain build"
+       "label": "No: it is the ordinary scatter of random sampling"
       },
       {
-       "label": "The FMA build"
+       "label": "Yes: π is a fixed number"
       },
       {
-       "label": "They are equally close"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed relative errors: plain 8.1 × 10⁻¹¹, fused 0. The fused build skips the rounding of b*b."
-    },
-    {
-     "id": "vnv-d-0058c",
-     "context": {
-      "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.351 and b = 5.040238330555956, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
-      "lines": [
-       "disc = b*b - 4*a*c"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Is either build broken?",
-     "choices": [
-      {
-       "label": "No: both follow the rules, and the formula amplifies one rounding"
-      },
-      {
-       "label": "Yes: the plain build"
-      },
-      {
-       "label": "Yes: the FMA build"
+       "label": "Yes: the arithmetic is unstable"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 8.1 × 10⁻¹¹.",
-     "moral": "Compiler flags are part of the computation: record them with the result."
+     "explanation": "Computed: one estimate with 50,000 points scatters by about 7.3 × 10⁻³ (one standard deviation), so a gap of 9.8 × 10⁻³ is ordinary chance."
+    },
+    {
+     "id": "vnv-d-0061c",
+     "context": {
+      "kind": "code",
+      "title": "A script estimates π by throwing 50,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.13760, the second 3.14736.",
+      "lines": [
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change makes two runs print exactly the same number?",
+     "choices": [
+      {
+       "label": "Fix the seed, and record it"
+      },
+      {
+       "label": "Use 10 times more samples"
+      },
+      {
+       "label": "Switch to float64"
+      },
+      {
+       "label": "Run on a faster machine"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 500,000 points and clock seeds, two runs printed 3.14302 and 3.13974: closer, but still different.",
+     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0059",
-   "serial": 59,
+   "id": "vnv-d-0062",
+   "serial": 62,
    "date": "2027-02-03",
    "level": 3,
    "capstone": false,
    "concepts": [
     "tests"
    ],
-   "difficulty": 3.4,
+   "difficulty": 3.44,
    "difficultyInputs": {
     "level": 3,
     "questions": 3,
-    "size": 5
+    "size": 7
    },
    "seed": "vnvfables-v1:w8:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0059a",
+     "id": "vnv-d-0062a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 201; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "C. Integrate f(x) = sin(x) on [−π, π] with n = 201; expect 0 within 10⁻⁹",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
+       "A. [10, 20]: expect 50 within 10⁻⁹",
+       "B. [5, 5, 5]: expect 0 within 10⁻¹²",
+       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
+       "D. Check the result is not negative for [3, −1, 4, 1, 5]"
       ]
      },
      "maxAttempts": 2,
@@ -7981,38 +8436,46 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "x = np.linspace(a, b, n)"
+       "code": "n = len(xs)"
       },
       {
-       "code": "h = (b - a) / n"
+       "code": "mean = sum(xs) / n"
       },
       {
-       "code": "y = f(x)"
+       "code": "ss = 0.0"
       },
       {
-       "code": "return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
+       "code": "for x in xs:"
+      },
+      {
+       "code": "ss += (x - mean) ** 2"
+      },
+      {
+       "code": "return ss / n"
       }
      ],
-     "answer": 1,
-     "explanation": "n points make n − 1 intervals, so h should be (b − a) / (n − 1). Computed: with that line changed to “h = (b - a) / (n - 1)”, every test here passes."
+     "answer": 5,
+     "explanation": "The sample variance divides by n − 1, not n. Computed: with that line changed to “return ss / (n - 1)”, every test here passes."
     },
     {
-     "id": "vnv-d-0059b",
+     "id": "vnv-d-0062b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 201; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "C. Integrate f(x) = sin(x) on [−π, π] with n = 201; expect 0 within 10⁻⁹",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
+       "A. [10, 20]: expect 50 within 10⁻⁹",
+       "B. [5, 5, 5]: expect 0 within 10⁻¹²",
+       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
+       "D. Check the result is not negative for [3, −1, 4, 1, 5]"
       ]
      },
      "maxAttempts": 2,
@@ -8021,38 +8484,40 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: f = x"
+       "label": "A: [10, 20]"
       },
       {
-       "label": "B: finite result"
+       "label": "B: constant data"
       },
       {
-       "label": "C: f = sin x, symmetric"
+       "label": "C: all zeros"
       },
       {
-       "label": "D: f = 1, loose tolerance"
+       "label": "D: not negative"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: test A returns 0.497512 instead of 0.5. Tests B, C and D pass."
+     "explanation": "Computed: test A returns 25 instead of 50. Tests B, C and D pass."
     },
     {
-     "id": "vnv-d-0059c",
+     "id": "vnv-d-0062c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
-       "def trapezoid(f, a, b, n):",
-       "    x = np.linspace(a, b, n)",
-       "    h = (b - a) / n",
-       "    y = f(x)",
-       "    return h * (y.sum() - 0.5 * (y[0] + y[-1]))"
+       "def sample_variance(xs):",
+       "    n = len(xs)",
+       "    mean = sum(xs) / n",
+       "    ss = 0.0",
+       "    for x in xs:",
+       "        ss += (x - mean) ** 2",
+       "    return ss / n"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 201; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = sin(x) on [0, π]",
-       "C. Integrate f(x) = sin(x) on [−π, π] with n = 201; expect 0 within 10⁻⁹",
-       "D. Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
+       "A. [10, 20]: expect 50 within 10⁻⁹",
+       "B. [5, 5, 5]: expect 0 within 10⁻¹²",
+       "C. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
+       "D. Check the result is not negative for [3, −1, 4, 1, 5]"
       ]
      },
      "maxAttempts": 2,
@@ -8061,25 +8526,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within 10⁻²"
+       "label": "[7, 7]: expect 0 within 10⁻¹²"
       },
       {
-       "label": "Integrate f(x) = 0 on [0, 1] with n = 201; expect 0 within 10⁻⁶"
+       "label": "10,000 random numbers in [0, 1): expect 1/12 within 10⁻²"
       },
       {
-       "label": "Integrate f(x) = 1 on [0, 2] with n = 3; expect 2 within 10⁻⁶"
+       "label": "[2, 4]: expect 2 within 10⁻⁹"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: it returns 1.333333 instead of 2; the other new tests pass.",
+     "explanation": "Computed: it returns 1 instead of 2; the other new tests pass.",
      "moral": "A passing test proves only what it checked."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0060",
-   "serial": 60,
+   "id": "vnv-d-0063",
+   "serial": 63,
    "date": "2027-02-04",
    "level": 4,
    "capstone": false,
@@ -8095,31 +8560,31 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w8:order#0",
    "parts": [
     {
-     "id": "vnv-d-0060a",
+     "id": "vnv-d-0063a",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.1",
-         "0.0909"
+         "1/8",
+         "0.0243"
         ],
         [
-         "0.05",
-         "0.0476"
+         "1/16",
+         "0.0118"
         ],
         [
-         "0.025",
-         "0.0244"
+         "1/32",
+         "5.82 × 10⁻³"
         ],
         [
-         "0.0125",
-         "0.0123"
+         "1/64",
+         "2.89 × 10⁻³"
         ]
        ]
       }
@@ -8143,34 +8608,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed ratios: 1.91, 1.95, 1.98."
+     "explanation": "Computed ratios: 2.06, 2.03, 2.01."
     },
     {
-     "id": "vnv-d-0060b",
+     "id": "vnv-d-0063b",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.1",
-         "0.0909"
+         "1/8",
+         "0.0243"
         ],
         [
-         "0.05",
-         "0.0476"
+         "1/16",
+         "0.0118"
         ],
         [
-         "0.025",
-         "0.0244"
+         "1/32",
+         "5.82 × 10⁻³"
         ],
         [
-         "0.0125",
-         "0.0123"
+         "1/64",
+         "2.89 × 10⁻³"
         ]
        ]
       }
@@ -8194,34 +8659,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 0.93, 0.97, 0.98."
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.04, 1.02, 1.01."
     },
     {
-     "id": "vnv-d-0060c",
+     "id": "vnv-d-0063c",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −y, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.1",
-         "0.0909"
+         "1/8",
+         "0.0243"
         ],
         [
-         "0.05",
-         "0.0476"
+         "1/16",
+         "0.0118"
         ],
         [
-         "0.025",
-         "0.0244"
+         "1/32",
+         "5.82 × 10⁻³"
         ],
         [
-         "0.0125",
-         "0.0123"
+         "1/64",
+         "2.89 × 10⁻³"
         ]
        ]
       }
@@ -8242,15 +8707,15 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the code used the one-sided difference (f(x + h) − f(x))/h instead of the central one. With the fix, the computed orders are 2.01, 2.00, 2.00.",
+     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the corrector step reused the starting slope instead of the slope at the predicted point. With the fix, the computed orders are 2.07, 2.03, 2.02.",
      "moral": "Small errors are not enough. Watch how fast they shrink."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0061",
-   "serial": 61,
+   "id": "vnv-d-0064",
+   "serial": 64,
    "date": "2027-02-05",
    "level": 5,
    "capstone": false,
@@ -8266,16 +8731,16 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w8:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0061a",
+     "id": "vnv-d-0064a",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At a molar volume of 8.4 L/mol (about 3 bar), does the ideal gas law match the measured pressure to within 2%?",
+     "prompt": "At t = 0.15 s after release, does the model match the measured speed to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -8285,71 +8750,71 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the ideal gas law is off by 1.2%."
+     "explanation": "Computed: the model is off by 0.18%."
     },
     {
-     "id": "vnv-d-0061b",
+     "id": "vnv-d-0064b",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At a molar volume of 0.5 L/mol (about 50 bar), about how far off is the ideal gas law, relative to the measured pressure?",
+     "prompt": "At t = 15 s after release, about how far off is the model, relative to the measured speed?",
      "choices": [
       {
-       "label": "0.2%"
+       "label": "0.5%"
       },
       {
-       "label": "2%"
+       "label": "5%"
       },
       {
-       "label": "20%"
+       "label": "50%"
       },
       {
-       "label": "200%"
+       "label": "500%"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: the ideal gas law is off by 24.8%."
+     "answer": 3,
+     "explanation": "Computed: the model is off by 636%."
     },
     {
-     "id": "vnv-d-0061c",
+     "id": "vnv-d-0064c",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "2.1 L/mol"
+       "label": "0.2 s"
       },
       {
-       "label": "5.2 L/mol"
+       "label": "0.5 s"
       },
       {
-       "label": "13 L/mol"
+       "label": "1.3 s"
       },
       {
-       "label": "26 L/mol"
+       "label": "2.5 s"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "explanation": "Computed: the error reaches 2% at 0.5 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0062",
-   "serial": 62,
+   "id": "vnv-d-0065",
+   "serial": 65,
    "date": "2027-02-06",
    "level": 6,
    "capstone": false,
@@ -8365,7 +8830,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w8:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0062a",
+     "id": "vnv-d-0065a",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-05-07, solver tolerance 10⁻⁸. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -8420,7 +8885,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same solver tolerance): 8c19b54 did not exist yet on 2026-05-07 and has solver tolerance 10⁻¹⁰; dd1bd8b did not exist yet on 2026-05-07 and has solver tolerance 10⁻¹⁰. Only 205c8a0 fits both."
     },
     {
-     "id": "vnv-d-0062b",
+     "id": "vnv-d-0065b",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-05-07, solver tolerance 10⁻⁸. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -8472,7 +8937,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at 205c8a0 the thread count was logged; with the commit, environment and thread count known, a rerun repeats it exactly."
     },
     {
-     "id": "vnv-d-0062c",
+     "id": "vnv-d-0065c",
      "context": {
       "kind": "table",
       "title": "Figure 4 in a preprint carries this stamp in its metadata: made 2026-05-07, solver tolerance 10⁻⁸. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (solver tolerance in config, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -8528,8 +8993,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0063",
-   "serial": 63,
+   "id": "vnv-d-0066",
+   "serial": 66,
    "date": "2027-02-07",
    "level": "capstone",
    "capstone": true,
@@ -8545,32 +9010,32 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w8:capstone#1",
    "parts": [
     {
-     "id": "vnv-d-0063a",
+     "id": "vnv-d-0066a",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 500 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.740"
+        ],
+        [
          "1",
-         "3.77 × 10⁻³"
+         "0.372"
         ],
         [
          "0.5",
-         "2.07 × 10⁻³"
+         "0.186"
         ],
         [
          "0.25",
-         "1.08 × 10⁻³"
-        ],
-        [
-         "0.125",
-         "5.55 × 10⁻⁴"
+         "0.0933"
         ]
        ]
       }
@@ -8594,35 +9059,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 0.86, 0.93, 0.97."
+     "explanation": "Computed orders: 0.99, 1.00, 1.00."
     },
     {
-     "id": "vnv-d-0063b",
+     "id": "vnv-d-0066b",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 500 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.740"
+        ],
+        [
          "1",
-         "3.77 × 10⁻³"
+         "0.372"
         ],
         [
          "0.5",
-         "2.07 × 10⁻³"
+         "0.186"
         ],
         [
          "0.25",
-         "1.08 × 10⁻³"
-        ],
-        [
-         "0.125",
-         "5.55 × 10⁻⁴"
+         "0.0933"
         ]
        ]
       }
@@ -8630,7 +9095,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
+     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -8639,36 +9104,36 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
+     "answer": 1,
+     "explanation": "Computed: order 1, not 2. The fixed code shows 2.06, 2.03, 2.01."
     },
     {
-     "id": "vnv-d-0063c",
+     "id": "vnv-d-0066c",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 500 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.740"
+        ],
+        [
          "1",
-         "3.77 × 10⁻³"
+         "0.372"
         ],
         [
          "0.5",
-         "2.07 × 10⁻³"
+         "0.186"
         ],
         [
          "0.25",
-         "1.08 × 10⁻³"
-        ],
-        [
-         "0.125",
-         "5.55 × 10⁻⁴"
+         "0.0933"
         ]
        ]
       }
@@ -8676,7 +9141,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 100 s the production run (dt = 20 s) reads 100.0 K, but the lab measures 300.0 K. What is the most likely cause?",
+     "prompt": "At 60 s the production run (dt = 5 s) reads 303.17 K, but the lab measures 304.98 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -8691,16 +9156,16 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 300.0 K; with dt = 20 s it is off by 200.0 K. The step is far outside the range the study checked.",
-     "moral": "A convergence study only vouches for the step sizes it tried."
+     "answer": 0,
+     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 305.17 K, within 0.19 K of the lab.",
+     "moral": "When verification fails, fix the code before you blame the model."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0064",
-   "serial": 64,
+   "id": "vnv-d-0067",
+   "serial": 67,
    "date": "2027-02-08",
    "level": 1,
    "capstone": false,
@@ -8716,34 +9181,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w9:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0064a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pick",
-     "prompt": "Which one of these checks is validation?",
-     "choices": [
-      {
-       "label": "Asked another group for gauge readings from a real flood five years ago, data the team had never seen, and compared"
-      },
-      {
-       "label": "Ran the code on a problem with a known exact answer and compared"
-      },
-      {
-       "label": "Halved the time step and checked that the answer changed by less than their error tolerance"
-      },
-      {
-       "label": "Compared with a second code, written independently, that solves the same equations"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That one is validation. The other three are verification."
-    },
-    {
-     "id": "vnv-d-0064b",
+     "id": "vnv-d-0067a",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
@@ -8751,20 +9189,20 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "prompt": "They halved the grid spacing and checked that the error shrank as fast as the method promises. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
       }
      ],
      "answer": 0,
-     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code."
+     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification."
     },
     {
-     "id": "vnv-d-0064c",
+     "id": "vnv-d-0067b",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
@@ -8772,25 +9210,46 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "The code matches the exact solution of its equations to many digits, but misses depths measured in a scale model of the river channel by 15%. A bug in the code, or a limit of the model?",
+     "prompt": "They checked whether the predictions fall inside the error bars of depths measured in a scale model of the river channel. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
       }
      ],
      "answer": 1,
-     "explanation": "The equations are solved right, so the gap is between the equations and reality: a limit of the model.",
-     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
+    },
+    {
+     "id": "vnv-d-0067c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "The code disagrees with the exact solution of its own equations. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A correct code must reproduce the exact solution of its own equations, so the problem is in the code.",
+     "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0065",
-   "serial": 65,
+   "id": "vnv-d-0068",
+   "serial": 68,
    "date": "2027-02-09",
    "level": 2,
    "capstone": false,
@@ -8806,137 +9265,133 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w9:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0065a",
+     "id": "vnv-d-0068a",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 7244) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, about how big is the relative difference between the two answers?",
-     "choices": [
-      {
-       "label": "10⁻¹¹"
-      },
-      {
-       "label": "10⁻⁸"
-      },
-      {
-       "label": "10⁻⁵"
-      },
-      {
-       "label": "10⁻²"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: serial 249718.39, threaded 249721.22, relative difference 1.1 × 10⁻⁵. Floating-point addition is not associative: a different order rounds differently."
-    },
-    {
-     "id": "vnv-d-0065b",
-     "context": {
-      "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 7244) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
-      "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the two answers?",
+     "prompt": "In float64, about how big is the relative difference between the roots from versions 0.9.1 and 1.0.0?",
      "choices": [
       {
-       "label": "10⁻²⁰"
+       "label": "10⁻¹⁵"
       },
       {
-       "label": "10⁻¹⁷"
+       "label": "10⁻¹²"
       },
       {
-       "label": "10⁻¹⁴"
+       "label": "10⁻⁹"
       },
       {
-       "label": "10⁻¹¹"
+       "label": "10⁻⁶"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: relative difference 2.3 × 10⁻¹⁴. Float64 shrinks the gap, but the runs still disagree in the last digits."
+     "explanation": "Computed: 0.9.1 gives 1.557145598997977, 1.0.0 gives 1.557145595550537; relative difference 2.2 × 10⁻⁹."
     },
     {
-     "id": "vnv-d-0065c",
+     "id": "vnv-d-0068b",
      "context": {
       "kind": "code",
-      "title": "500,000 random numbers between 0 and 1 (seed 7244) are added up twice: once by a single thread, left to right, and once by 2 threads that each total an equal share, then combine their 2 totals in order. No line of code changed between the runs.",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
       "lines": [
-       "serial   = sum(x)                              # one running total",
-       "threaded = sum(sum(s) for s in shares(x, 2))   # 2 running totals"
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float32",
-     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
+     "prompt": "Is version 1.0.0’s answer wrong?",
      "choices": [
       {
-       "label": "The serial run"
+       "label": "No: each answer is within its own tolerance of the true root"
       },
       {
-       "label": "The 2-thread run"
+       "label": "Yes: version 1.0.0 has a bug"
       },
       {
-       "label": "They are equally close"
+       "label": "Yes: version 0.9.1 was wrong all along"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed relative errors: serial 9.9 × 10⁻⁶, threaded 1.4 × 10⁻⁶. Shorter running totals each lose less, so the run that changed is the better one.",
-     "moral": "Change the order of a floating-point sum and you change its last digits."
+     "answer": 0,
+     "explanation": "Computed: the true root is 1.557145598997612; 0.9.1 is off by 3.7 × 10⁻¹³ and 1.0.0 by 3.4 × 10⁻⁹, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+    },
+    {
+     "id": "vnv-d-0068c",
+     "context": {
+      "kind": "code",
+      "title": "An analysis finds the root of f(x) = ln x + x − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 0.9.1 stopped when the bracket was narrower than 10⁻¹²; a fresh install pulled version 1.0.0, which changed that default to 10⁻⁶. The analysis code did not change.",
+      "lines": [
+       "from rootkit import find_root",
+       "x = find_root(f, 1, 2)   # tolerance: the library default"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "choices": [
+      {
+       "label": "Run on one thread"
+      },
+      {
+       "label": "Switch to float32"
+      },
+      {
+       "label": "Set a random seed"
+      },
+      {
+       "label": "Pin rootkit’s version in the lockfile"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: with 0.9.1 pinned, a rerun gives 1.557145598997977 again, digit for digit. The library changed, not the code.",
+     "moral": "An unpinned dependency can change your answer without changing your code."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0066",
-   "serial": 66,
+   "id": "vnv-d-0069",
+   "serial": 69,
    "date": "2027-02-10",
    "level": 3,
    "capstone": false,
    "concepts": [
     "tests"
    ],
-   "difficulty": 3.42,
+   "difficulty": 3.38,
    "difficultyInputs": {
     "level": 3,
     "questions": 3,
-    "size": 6
+    "size": 4
    },
    "seed": "vnvfables-v1:w9:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0066a",
+     "id": "vnv-d-0069a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
       "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = eˣ on [0, 1]",
-       "C. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
+       "A. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶",
+       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
+       "C. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "D. f(x) = x² at x = 0: expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -8945,42 +9400,34 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "h = (b - a) / n"
+       "code": "ahead = f(x + h)"
       },
       {
-       "code": "total = 0.0"
+       "code": "behind = f(x - h)"
       },
       {
-       "code": "for i in range(n):"
-      },
-      {
-       "code": "total += f(a + i * h)"
-      },
-      {
-       "code": "return h * total"
+       "code": "return (ahead - behind) / h"
       }
      ],
-     "answer": 3,
-     "explanation": "The midpoint rule samples the middle of each panel, a + (i + 0.5)h; this samples the left end. Computed: with that line changed to “total += f(a + (i + 0.5) * h)”, every test here passes."
+     "answer": 2,
+     "explanation": "The two points are 2h apart, so the difference must be divided by 2h. Computed: with that line changed to “return (ahead - behind) / (2 * h)”, every test here passes."
     },
     {
-     "id": "vnv-d-0066b",
+     "id": "vnv-d-0069b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
       "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = eˣ on [0, 1]",
-       "C. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
+       "A. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶",
+       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
+       "C. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "D. f(x) = x² at x = 0: expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -8989,39 +9436,37 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: f = x"
+       "label": "A: f = sin x at 0"
       },
       {
-       "label": "B: finite result"
+       "label": "B: f = cos x at 0"
       },
       {
-       "label": "C: f = 1"
+       "label": "C: f = 7"
       },
       {
-       "label": "D: f = cos x, one full period"
+       "label": "D: f = x² at 0"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: test A returns 0.47619 instead of 0.5. Tests B, C and D pass."
+     "explanation": "Computed: test A returns 2 instead of 1. Tests B, C and D pass."
     },
     {
-     "id": "vnv-d-0066c",
+     "id": "vnv-d-0069c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
       "lines": [
-       "def midpoint(f, a, b, n):",
-       "    h = (b - a) / n",
-       "    total = 0.0",
-       "    for i in range(n):",
-       "        total += f(a + i * h)",
-       "    return h * total"
+       "def derivative(f, x, h=1e-5):",
+       "    ahead = f(x + h)",
+       "    behind = f(x - h)",
+       "    return (ahead - behind) / h"
       ],
       "tests": [
-       "A. Integrate f(x) = x on [0, 1] with n = 21; expect 0.5 within 10⁻⁶",
-       "B. Check the result is a finite number for f(x) = eˣ on [0, 1]",
-       "C. Integrate f(x) = 1 on [0, 1] with n = 10; expect 1 within 10⁻⁹",
-       "D. Integrate f(x) = cos(x) on [0, 2π] with n = 8; expect 0 within 10⁻⁹"
+       "A. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶",
+       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
+       "C. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
+       "D. f(x) = x² at x = 0: expect 0 within 10⁻⁹"
       ]
      },
      "maxAttempts": 2,
@@ -9030,25 +9475,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "Integrate f(x) = 0 on [0, 5] with n = 10; expect 0 within 10⁻¹²"
+       "label": "f(x) = x³ at x = 0: expect 0 within 10⁻⁶"
       },
       {
-       "label": "Integrate f(x) = x on [−1, 1] with n = 20; expect 0 within 10⁻⁶"
+       "label": "f(x) = x at x = 3: expect 1 within 10⁻⁶"
       },
       {
-       "label": "Integrate f(x) = x² on [0, 1] with n = 1000; expect 1/3 within 10⁻²"
+       "label": "Check the result is a finite number for f(x) = eˣ at x = 1"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: it returns -0.1 instead of 0; the other new tests pass.",
+     "explanation": "Computed: it returns 2 instead of 1; the other new tests pass.",
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0067",
-   "serial": 67,
+   "id": "vnv-d-0070",
+   "serial": 70,
    "date": "2027-02-11",
    "level": 4,
    "capstone": false,
@@ -9064,31 +9509,1017 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w9:order#0",
    "parts": [
     {
-     "id": "vnv-d-0067a",
+     "id": "vnv-d-0070a",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
       "table": {
        "head": [
-        "h",
-        "max abs error"
+        "n",
+        "abs error"
        ],
        "rows": [
         [
-         "1/16",
-         "8.46 × 10⁻⁴"
+         "8",
+         "0.381"
         ],
         [
-         "1/32",
-         "2.11 × 10⁻⁴"
+         "16",
+         "0.189"
         ],
         [
-         "1/64",
-         "5.29 × 10⁻⁵"
+         "32",
+         "0.0941"
         ],
         [
-         "1/128",
-         "1.32 × 10⁻⁵"
+         "64",
+         "0.0470"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Each time h is halved, the error shrinks by about what factor?",
+     "choices": [
+      {
+       "label": "1 (no change)"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "4"
+      },
+      {
+       "label": "8"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed ratios: 2.02, 2.01, 2.00."
+    },
+    {
+     "id": "vnv-d-0070b",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "8",
+         "0.381"
+        ],
+        [
+         "16",
+         "0.189"
+        ],
+        [
+         "32",
+         "0.0941"
+        ],
+        [
+         "64",
+         "0.0470"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.01, 1.01, 1.00."
+    },
+    {
+     "id": "vnv-d-0070c",
+     "context": {
+      "kind": "table",
+      "title": "A code integrates √(1 + x) on [0, 3] with composite Simpson’s rule, which claims order 4, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "table": {
+       "head": [
+        "n",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "8",
+         "0.381"
+        ],
+        [
+         "16",
+         "0.189"
+        ],
+        [
+         "32",
+         "0.0941"
+        ],
+        [
+         "64",
+         "0.0470"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Does the code pass verification of its fourth-order claim?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No, something in the code is wrong"
+      },
+      {
+       "label": "No, the test problem was a bad choice"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A smooth test problem should show order 4. Order 1 points to a bug: here the weights 4 and 2 were swapped. With the fix, the computed orders are 3.87, 3.96, 3.99.",
+     "moral": "Small errors are not enough. Watch how fast they shrink."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0071",
+   "serial": 71,
+   "date": "2027-02-12",
+   "level": 5,
+   "capstone": false,
+   "concepts": [
+    "validation"
+   ],
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w9:validation#2",
+   "parts": [
+    {
+     "id": "vnv-d-0071a",
+     "context": {
+      "kind": "scenario",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "yesno",
+     "prompt": "At t = 2.4 hours, does the model match the measured count to within 2%?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: the model is off by 0.46%."
+    },
+    {
+     "id": "vnv-d-0071b",
+     "context": {
+      "kind": "scenario",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "At t = 20 hours, about how far off is the model, relative to the measured count?",
+     "choices": [
+      {
+       "label": "5%"
+      },
+      {
+       "label": "50%"
+      },
+      {
+       "label": "500%"
+      },
+      {
+       "label": "5000%"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: the model is off by 4405%."
+    },
+    {
+     "id": "vnv-d-0071c",
+     "context": {
+      "kind": "scenario",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+     },
+     "maxAttempts": 2,
+     "label": "Validation",
+     "kind": "pick",
+     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "choices": [
+      {
+       "label": "0.96 hours"
+      },
+      {
+       "label": "1.9 hours"
+      },
+      {
+       "label": "4.8 hours"
+      },
+      {
+       "label": "24 hours"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the error reaches 2% at 4.8 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0072",
+   "serial": 72,
+   "date": "2027-02-13",
+   "level": 6,
+   "capstone": false,
+   "concepts": [
+    "provenance"
+   ],
+   "difficulty": 6.38,
+   "difficultyInputs": {
+    "level": 6,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w9:provenance#0",
+   "parts": [
+    {
+     "id": "vnv-d-0072a",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-01-21, Python 3.13.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "e584edf",
+         "2026-01-05",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "5378cc6",
+         "2026-01-12",
+         "3.12.4",
+         "yes"
+        ],
+        [
+         "5806e3b",
+         "2026-01-19",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "db26fa6",
+         "2026-01-26",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which commit could have produced Figure 3?",
+     "choices": [
+      {
+       "label": "e584edf"
+      },
+      {
+       "label": "5378cc6"
+      },
+      {
+       "label": "5806e3b"
+      },
+      {
+       "label": "db26fa6"
+      },
+      {
+       "label": "None of these commits"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same Python): e584edf has Python 3.11.9; 5378cc6 has Python 3.12.4; db26fa6 did not exist yet on 2026-01-21. Only 5806e3b fits both."
+    },
+    {
+     "id": "vnv-d-0072b",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-01-21, Python 3.13.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "e584edf",
+         "2026-01-05",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "5378cc6",
+         "2026-01-12",
+         "3.12.4",
+         "yes"
+        ],
+        [
+         "5806e3b",
+         "2026-01-19",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "db26fa6",
+         "2026-01-26",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Can you regenerate Figure 3 exactly, bit for bit?",
+     "choices": [
+      {
+       "label": "Yes: the commit and its environment are known"
+      },
+      {
+       "label": "No: the thread count was not recorded"
+      },
+      {
+       "label": "No: no commit matches, so what made it is unknown"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: at 5806e3b the thread count was not logged, so the order of the sum, and so its last digits, cannot be repeated. A rerun can be checked for consistency, but not for identity."
+    },
+    {
+     "id": "vnv-d-0072c",
+     "context": {
+      "kind": "table",
+      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-01-21, Python 3.13.0. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "table": {
+       "head": [
+        "commit",
+        "date",
+        "Python in lockfile",
+        "threads logged"
+       ],
+       "rows": [
+        [
+         "e584edf",
+         "2026-01-05",
+         "3.11.9",
+         "no"
+        ],
+        [
+         "5378cc6",
+         "2026-01-12",
+         "3.12.4",
+         "yes"
+        ],
+        [
+         "5806e3b",
+         "2026-01-19",
+         "3.13.0",
+         "no"
+        ],
+        [
+         "db26fa6",
+         "2026-01-26",
+         "3.13.0",
+         "no"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Provenance",
+     "kind": "pick",
+     "prompt": "Which one addition to the stamp would have answered which commit made Figure 3, on its own?",
+     "choices": [
+      {
+       "label": "The author’s name"
+      },
+      {
+       "label": "The plotting library"
+      },
+      {
+       "label": "The commit hash"
+      },
+      {
+       "label": "The figure’s size"
+      }
+     ],
+     "answer": 2,
+     "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
+     "moral": "Stamp every result with its commit, its environment and its seed."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0073",
+   "serial": 73,
+   "date": "2027-02-14",
+   "level": "capstone",
+   "capstone": true,
+   "concepts": [
+    "capstone"
+   ],
+   "difficulty": 8.38,
+   "difficultyInputs": {
+    "level": 8,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w9:capstone#1",
+   "parts": [
+    {
+     "id": "vnv-d-0073a",
+     "context": {
+      "kind": "table",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "table": {
+       "head": [
+        "h (s)",
+        "abs error at 2 s (rad)"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "3.46 × 10⁻⁵"
+        ],
+        [
+         "0.04",
+         "2.23 × 10⁻⁶"
+        ],
+        [
+         "0.02",
+         "1.41 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "8.88 × 10⁻⁹"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "What is the observed order of accuracy?",
+     "choices": [
+      {
+       "label": "1"
+      },
+      {
+       "label": "2"
+      },
+      {
+       "label": "3"
+      },
+      {
+       "label": "4"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed orders: 3.96, 3.98, 3.99."
+    },
+    {
+     "id": "vnv-d-0073b",
+     "context": {
+      "kind": "table",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "table": {
+       "head": [
+        "h (s)",
+        "abs error at 2 s (rad)"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "3.46 × 10⁻⁵"
+        ],
+        [
+         "0.04",
+         "2.23 × 10⁻⁶"
+        ],
+        [
+         "0.02",
+         "1.41 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "8.88 × 10⁻⁹"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "yesno",
+     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
+     "choices": [
+      {
+       "label": "Yes"
+      },
+      {
+       "label": "No"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
+    },
+    {
+     "id": "vnv-d-0073c",
+     "context": {
+      "kind": "table",
+      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
+      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "table": {
+       "head": [
+        "h (s)",
+        "abs error at 2 s (rad)"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "3.46 × 10⁻⁵"
+        ],
+        [
+         "0.04",
+         "2.23 × 10⁻⁶"
+        ],
+        [
+         "0.02",
+         "1.41 × 10⁻⁷"
+        ],
+        [
+         "0.01",
+         "8.88 × 10⁻⁹"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Capstone",
+     "kind": "pick",
+     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.045 s. What is the most likely cause?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "The time step is too large"
+      },
+      {
+       "label": "The model is missing physics"
+      },
+      {
+       "label": "Roundoff error"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 7.3% short at 60°. The full equation has sin θ, not θ.",
+     "moral": "Verification can clear the code. Only validation can clear the model."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0074",
+   "serial": 74,
+   "date": "2027-02-15",
+   "level": 1,
+   "capstone": false,
+   "concepts": [
+    "vv"
+   ],
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "questions": 3,
+    "size": 0
+   },
+   "seed": "vnvfables-v1:w10:vv#0",
+   "parts": [
+    {
+     "id": "vnv-d-0074a",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pick",
+     "prompt": "Which one of these checks is validation?",
+     "choices": [
+      {
+       "label": "Compared predictions with case counts from a real past outbreak"
+      },
+      {
+       "label": "Chose a smooth made-up solution, worked out the source term that produces it, and checked that the code returns it"
+      },
+      {
+       "label": "Checked that the total number of people, which the equations conserve, stays constant to roundoff"
+      },
+      {
+       "label": "Compared with a second code, written independently, that solves the same equations"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Comparing to observations of the real system checks whether the model is the right one. That one is validation. The other three are verification."
+    },
+    {
+     "id": "vnv-d-0074b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "Refining the grid no longer changes the answer, yet it still misses case counts from a real past outbreak by far more than their error bars. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 1,
+     "explanation": "A converged answer that disagrees with reality means the equations themselves leave something out: a limit of the model."
+    },
+    {
+     "id": "vnv-d-0074c",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
+     "choices": [
+      {
+       "label": "A bug in the code"
+      },
+      {
+       "label": "A limit of the model"
+      }
+     ],
+     "answer": 0,
+     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code.",
+     "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0075",
+   "serial": 75,
+   "date": "2027-02-16",
+   "level": 2,
+   "capstone": false,
+   "concepts": [
+    "reproducibility"
+   ],
+   "difficulty": 2.32,
+   "difficultyInputs": {
+    "level": 2,
+    "questions": 3,
+    "size": 1
+   },
+   "seed": "vnvfables-v1:w10:reproducibility#0",
+   "parts": [
+    {
+     "id": "vnv-d-0075a",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.7 and b = 5.176873805254934, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
+     "choices": [
+      {
+       "label": "10⁻¹⁵"
+      },
+      {
+       "label": "10⁻¹²"
+      },
+      {
+       "label": "10⁻⁹"
+      },
+      {
+       "label": "10⁻⁶"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: plain 2.23955347032 × 10⁻⁵, fused 2.23955347032 × 10⁻⁵, exact 2.23955347032 × 10⁻⁵; relative difference 7.1 × 10⁻¹³. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
+    },
+    {
+     "id": "vnv-d-0075b",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.7 and b = 5.176873805254934, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "format": "float64",
+     "prompt": "Which build is closer to the exact discriminant?",
+     "choices": [
+      {
+       "label": "The plain build"
+      },
+      {
+       "label": "The FMA build"
+      },
+      {
+       "label": "They are equally close"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed relative errors: plain 7.1 × 10⁻¹³, fused 0. The fused build skips the rounding of b*b."
+    },
+    {
+     "id": "vnv-d-0075c",
+     "context": {
+      "kind": "code",
+      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 6.7 and b = 5.176873805254934, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "lines": [
+       "disc = b*b - 4*a*c"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Is either build broken?",
+     "choices": [
+      {
+       "label": "No: both follow the rules, and the formula amplifies one rounding"
+      },
+      {
+       "label": "Yes: the plain build"
+      },
+      {
+       "label": "Yes: the FMA build"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 7.1 × 10⁻¹³.",
+     "moral": "Compiler flags are part of the computation: record them with the result."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0076",
+   "serial": 76,
+   "date": "2027-02-17",
+   "level": 3,
+   "capstone": false,
+   "concepts": [
+    "tests"
+   ],
+   "difficulty": 3.42,
+   "difficultyInputs": {
+    "level": 3,
+    "questions": 3,
+    "size": 6
+   },
+   "seed": "vnvfables-v1:w10:tests#0",
+   "parts": [
+    {
+     "id": "vnv-d-0076a",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
+      ],
+      "tests": [
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "C. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
+       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "line",
+     "prompt": "Tap the line with the bug.",
+     "choices": [
+      {
+       "code": "t, y = t0, y0"
+      },
+      {
+       "code": "for k in range(steps):"
+      },
+      {
+       "code": "y = y + h * f(t, y)"
+      },
+      {
+       "code": "t = t0 + h"
+      },
+      {
+       "code": "return y"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step. Computed: with that line changed to “t = t + h”, every test here passes."
+    },
+    {
+     "id": "vnv-d-0076b",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
+      ],
+      "tests": [
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "C. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
+       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which test fails, and so catches the bug?",
+     "choices": [
+      {
+       "label": "A: y′ = t, one step"
+      },
+      {
+       "label": "B: y′ = −y"
+      },
+      {
+       "label": "C: y′ = 2y"
+      },
+      {
+       "label": "D: y′ = cos t"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Computed: test D returns 1 instead of 0.841471. Tests A, B and C pass."
+    },
+    {
+     "id": "vnv-d-0076c",
+     "context": {
+      "kind": "code",
+      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "lines": [
+       "def euler(f, t0, y0, h, steps):",
+       "    t, y = t0, y0",
+       "    for k in range(steps):",
+       "        y = y + h * f(t, y)",
+       "        t = t0 + h",
+       "    return y"
+      ],
+      "tests": [
+       "A. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
+       "B. y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³",
+       "C. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
+       "D. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Tests",
+     "kind": "pick",
+     "prompt": "Which of these new tests would also catch the bug?",
+     "choices": [
+      {
+       "label": "y′ = 1, y(0) = 0, 100 steps of 0.01: expect 1 within 10⁻⁹"
+      },
+      {
+       "label": "y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
+      },
+      {
+       "label": "y′ = t, y(0) = 0, 100 steps of 0.01: expect 0.5 within 10⁻²"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Computed: it returns 0.0099 instead of 0.5; the other new tests pass.",
+     "moral": "Pick test inputs where the bug cannot hide."
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "vnv-d-0077",
+   "serial": 77,
+   "date": "2027-02-18",
+   "level": 4,
+   "capstone": false,
+   "concepts": [
+    "order"
+   ],
+   "difficulty": 4.38,
+   "difficultyInputs": {
+    "level": 4,
+    "questions": 3,
+    "size": 4
+   },
+   "seed": "vnvfables-v1:w10:order#0",
+   "parts": [
+    {
+     "id": "vnv-d-0077a",
+     "context": {
+      "kind": "table",
+      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "abs error"
+       ],
+       "rows": [
+        [
+         "0.08",
+         "5.76 × 10⁻⁴"
+        ],
+        [
+         "0.04",
+         "1.44 × 10⁻⁴"
+        ],
+        [
+         "0.02",
+         "3.60 × 10⁻⁵"
+        ],
+        [
+         "0.01",
+         "9.00 × 10⁻⁶"
         ]
        ]
       }
@@ -9115,31 +10546,31 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed ratios: 4.00, 4.00, 4.00."
     },
     {
-     "id": "vnv-d-0067b",
+     "id": "vnv-d-0077b",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "max abs error"
+        "abs error"
        ],
        "rows": [
         [
-         "1/16",
-         "8.46 × 10⁻⁴"
+         "0.08",
+         "5.76 × 10⁻⁴"
         ],
         [
-         "1/32",
-         "2.11 × 10⁻⁴"
+         "0.04",
+         "1.44 × 10⁻⁴"
         ],
         [
-         "1/64",
-         "5.29 × 10⁻⁵"
+         "0.02",
+         "3.60 × 10⁻⁵"
         ],
         [
-         "1/128",
-         "1.32 × 10⁻⁵"
+         "0.01",
+         "9.00 × 10⁻⁶"
         ]
        ]
       }
@@ -9166,1022 +10597,31 @@ window.VNVFABLES_BANK = {
      "explanation": "Observed order = log₂(error ratio). Computed: 2.00, 2.00, 2.00."
     },
     {
-     "id": "vnv-d-0067c",
+     "id": "vnv-d-0077c",
      "context": {
       "kind": "table",
-      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x)eˣ, so f = x(x + 3)eˣ, and measured the maximum absolute error at the grid points as h is halved.",
+      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "max abs error"
+        "abs error"
        ],
        "rows": [
         [
-         "1/16",
-         "8.46 × 10⁻⁴"
+         "0.08",
+         "5.76 × 10⁻⁴"
         ],
         [
-         "1/32",
-         "2.11 × 10⁻⁴"
+         "0.04",
+         "1.44 × 10⁻⁴"
         ],
         [
-         "1/64",
-         "5.29 × 10⁻⁵"
+         "0.02",
+         "3.60 × 10⁻⁵"
         ],
         [
-         "1/128",
-         "1.32 × 10⁻⁵"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Does the code pass verification of its second-order claim?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No, something in the code is wrong"
-      },
-      {
-       "label": "No, the manufactured solution was a bad choice"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: observed order 2, as claimed, on a manufactured solution the method does not solve exactly.",
-     "moral": "A convergence study checks the code against its own mathematics."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0068",
-   "serial": 68,
-   "date": "2027-02-12",
-   "level": 5,
-   "capstone": false,
-   "concepts": [
-    "validation"
-   ],
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w9:validation#0",
-   "parts": [
-    {
-     "id": "vnv-d-0068a",
-     "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "yesno",
-     "prompt": "Released from 46°, does the model match the measured period to within 1%?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 4.2%."
-    },
-    {
-     "id": "vnv-d-0068b",
-     "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "Released from 120°, about how far off is the model, relative to the measured period?",
-     "choices": [
-      {
-       "label": "0.5%"
-      },
-      {
-       "label": "5%"
-      },
-      {
-       "label": "50%"
-      },
-      {
-       "label": "500%"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: the model is off by 37.3%."
-    },
-    {
-     "id": "vnv-d-0068c",
-     "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
-     },
-     "maxAttempts": 2,
-     "label": "Validation",
-     "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 1%?",
-     "choices": [
-      {
-       "label": "9°"
-      },
-      {
-       "label": "23°"
-      },
-      {
-       "label": "57°"
-      },
-      {
-       "label": "114°"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed: the error reaches 1% at 22.8°. The code is right; the model’s range of validity ends there.",
-     "moral": "A verified code is only valid inside the range where its model was checked against reality."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0069",
-   "serial": 69,
-   "date": "2027-02-13",
-   "level": 6,
-   "capstone": false,
-   "concepts": [
-    "provenance"
-   ],
-   "difficulty": 6.38,
-   "difficultyInputs": {
-    "level": 6,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w9:provenance#0",
-   "parts": [
-    {
-     "id": "vnv-d-0069a",
-     "context": {
-      "kind": "table",
-      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-01-08, Python 3.12.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "Python in lockfile",
-        "threads logged"
-       ],
-       "rows": [
-        [
-         "e584edf",
-         "2026-01-05",
-         "3.11.9",
-         "no"
-        ],
-        [
-         "5378cc6",
-         "2026-01-12",
-         "3.12.4",
-         "yes"
-        ],
-        [
-         "5806e3b",
-         "2026-01-19",
-         "3.13.0",
-         "no"
-        ],
-        [
-         "db26fa6",
-         "2026-01-26",
-         "3.13.0",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Which commit could have produced Table 2?",
-     "choices": [
-      {
-       "label": "e584edf"
-      },
-      {
-       "label": "5378cc6"
-      },
-      {
-       "label": "5806e3b"
-      },
-      {
-       "label": "db26fa6"
-      },
-      {
-       "label": "None of these commits"
-      }
-     ],
-     "answer": 4,
-     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same Python): e584edf has Python 3.11.9; 5378cc6 did not exist yet on 2026-01-08; 5806e3b did not exist yet on 2026-01-08 and has Python 3.13.0; db26fa6 did not exist yet on 2026-01-08 and has Python 3.13.0. No commit fits: Table 2 came from code or an environment that was never committed."
-    },
-    {
-     "id": "vnv-d-0069b",
-     "context": {
-      "kind": "table",
-      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-01-08, Python 3.12.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "Python in lockfile",
-        "threads logged"
-       ],
-       "rows": [
-        [
-         "e584edf",
-         "2026-01-05",
-         "3.11.9",
-         "no"
-        ],
-        [
-         "5378cc6",
-         "2026-01-12",
-         "3.12.4",
-         "yes"
-        ],
-        [
-         "5806e3b",
-         "2026-01-19",
-         "3.13.0",
-         "no"
-        ],
-        [
-         "db26fa6",
-         "2026-01-26",
-         "3.13.0",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Can you regenerate Table 2 exactly, bit for bit?",
-     "choices": [
-      {
-       "label": "Yes: the commit and its environment are known"
-      },
-      {
-       "label": "No: the thread count was not recorded"
-      },
-      {
-       "label": "No: no commit matches, so what made it is unknown"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed by the rule: no commit fits, so there is no code to rerun."
-    },
-    {
-     "id": "vnv-d-0069c",
-     "context": {
-      "kind": "table",
-      "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-01-08, Python 3.12.4. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (Python in lockfile, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
-      "table": {
-       "head": [
-        "commit",
-        "date",
-        "Python in lockfile",
-        "threads logged"
-       ],
-       "rows": [
-        [
-         "e584edf",
-         "2026-01-05",
-         "3.11.9",
-         "no"
-        ],
-        [
-         "5378cc6",
-         "2026-01-12",
-         "3.12.4",
-         "yes"
-        ],
-        [
-         "5806e3b",
-         "2026-01-19",
-         "3.13.0",
-         "no"
-        ],
-        [
-         "db26fa6",
-         "2026-01-26",
-         "3.13.0",
-         "no"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Provenance",
-     "kind": "pick",
-     "prompt": "Which one addition to the stamp would have answered which commit made Table 2, on its own?",
-     "choices": [
-      {
-       "label": "The author’s name"
-      },
-      {
-       "label": "The figure’s size"
-      },
-      {
-       "label": "The plotting library"
-      },
-      {
-       "label": "The commit hash"
-      }
-     ],
-     "answer": 3,
-     "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
-     "moral": "Stamp every result with its commit, its environment and its seed."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0070",
-   "serial": 70,
-   "date": "2027-02-14",
-   "level": "capstone",
-   "capstone": true,
-   "concepts": [
-    "capstone"
-   ],
-   "difficulty": 8.38,
-   "difficultyInputs": {
-    "level": 8,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w9:capstone#5",
-   "parts": [
-    {
-     "id": "vnv-d-0070a",
-     "context": {
-      "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 800 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
-       ],
-       "rows": [
-        [
-         "4",
-         "3.67"
-        ],
-        [
-         "2",
-         "1.82"
-        ],
-        [
-         "1",
-         "0.91"
-        ],
-        [
-         "0.5",
-         "0.45"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed orders: 1.01, 1.01, 1.00."
-    },
-    {
-     "id": "vnv-d-0070b",
-     "context": {
-      "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 800 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
-       ],
-       "rows": [
-        [
-         "4",
-         "3.67"
-        ],
-        [
-         "2",
-         "1.82"
-        ],
-        [
-         "1",
-         "0.91"
-        ],
-        [
-         "0.5",
-         "0.45"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "yesno",
-     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
-     "choices": [
-      {
-       "label": "Yes"
-      },
-      {
-       "label": "No"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
-    },
-    {
-     "id": "vnv-d-0070c",
-     "context": {
-      "kind": "table",
-      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 800 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
-      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
-      "table": {
-       "head": [
-        "dt (s)",
-        "abs error at 120 s (K)"
-       ],
-       "rows": [
-        [
-         "4",
-         "3.67"
-        ],
-        [
-         "2",
-         "1.82"
-        ],
-        [
-         "1",
-         "0.91"
-        ],
-        [
-         "0.5",
-         "0.45"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Capstone",
-     "kind": "pick",
-     "prompt": "At 120 s the code (dt = 0.5 s) reads 450 K, but the lab measures 400 K. What is the most likely cause?",
-     "choices": [
-      {
-       "label": "A bug in the code"
-      },
-      {
-       "label": "The time step is too large"
-      },
-      {
-       "label": "The model is missing physics"
-      },
-      {
-       "label": "Roundoff error"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 451 K, is 50 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
-     "moral": "Verification can clear the code. Only validation can clear the model."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0071",
-   "serial": 71,
-   "date": "2027-02-15",
-   "level": 1,
-   "capstone": false,
-   "concepts": [
-    "vv"
-   ],
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "questions": 3,
-    "size": 0
-   },
-   "seed": "vnvfables-v1:w10:vv#0",
-   "parts": [
-    {
-     "id": "vnv-d-0071a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They halved the grid spacing and checked that the error shrank as fast as the method promises. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 0,
-     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification."
-    },
-    {
-     "id": "vnv-d-0071b",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They checked whether the predictions fall inside the error bars of case counts from a controlled study in a boarding school. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
-    },
-    {
-     "id": "vnv-d-0071c",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pair",
-     "prompt": "They asked another group for case counts from a real past outbreak, data the team had never seen, and compared. Verification or validation?",
-     "choices": [
-      {
-       "label": "Verification"
-      },
-      {
-       "label": "Validation"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That is validation.",
-     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0072",
-   "serial": 72,
-   "date": "2027-02-16",
-   "level": 2,
-   "capstone": false,
-   "concepts": [
-    "reproducibility"
-   ],
-   "difficulty": 2.36,
-   "difficultyInputs": {
-    "level": 2,
-    "questions": 3,
-    "size": 3
-   },
-   "seed": "vnvfables-v1:w10:reproducibility#0",
-   "parts": [
-    {
-     "id": "vnv-d-0072a",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 20,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14600, the second 3.14740.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "About how big is the absolute difference between the two estimates?",
-     "choices": [
-      {
-       "label": "10⁻⁹"
-      },
-      {
-       "label": "10⁻⁶"
-      },
-      {
-       "label": "10⁻³"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: |3.14600 − 3.14740| = 1.4 × 10⁻³."
-    },
-    {
-     "id": "vnv-d-0072b",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 20,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14600, the second 3.14740.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Is the difference a sign of a bug?",
-     "choices": [
-      {
-       "label": "No: it is the ordinary scatter of random sampling"
-      },
-      {
-       "label": "Yes: π is a fixed number"
-      },
-      {
-       "label": "Yes: the arithmetic is unstable"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Computed: one estimate with 20,000 points scatters by about 0.012 (one standard deviation), so a gap of 1.4 × 10⁻³ is ordinary chance."
-    },
-    {
-     "id": "vnv-d-0072c",
-     "context": {
-      "kind": "code",
-      "title": "A script estimates π by throwing 20,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.14600, the second 3.14740.",
-      "lines": [
-       "pts = [(random(), random()) for _ in range(n)]",
-       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
-       "print(4 * inside / n)"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "prompt": "Which one change makes two runs print exactly the same number?",
-     "choices": [
-      {
-       "label": "Run on a faster machine"
-      },
-      {
-       "label": "Use 10 times more samples"
-      },
-      {
-       "label": "Switch to float64"
-      },
-      {
-       "label": "Fix the seed, and record it"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 200,000 points and clock seeds, two runs printed 3.13730 and 3.14856: closer, but still different.",
-     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0073",
-   "serial": 73,
-   "date": "2027-02-17",
-   "level": 3,
-   "capstone": false,
-   "concepts": [
-    "tests"
-   ],
-   "difficulty": 3.44,
-   "difficultyInputs": {
-    "level": 3,
-    "questions": 3,
-    "size": 7
-   },
-   "seed": "vnvfables-v1:w10:tests#0",
-   "parts": [
-    {
-     "id": "vnv-d-0073a",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
-      "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
-      ],
-      "tests": [
-       "A. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "B. Check the result is not negative for [3, −1, 4, 1, 5]",
-       "C. [7, 7]: expect 0 within 10⁻¹²",
-       "D. [1, 2, 3, 4]: expect 5/3 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "line",
-     "prompt": "Tap the line with the bug.",
-     "choices": [
-      {
-       "code": "n = len(xs)"
-      },
-      {
-       "code": "mean = sum(xs) / n"
-      },
-      {
-       "code": "ss = 0.0"
-      },
-      {
-       "code": "for x in xs:"
-      },
-      {
-       "code": "ss += (x - mean) ** 2"
-      },
-      {
-       "code": "return ss / n"
-      }
-     ],
-     "answer": 5,
-     "explanation": "The sample variance divides by n − 1, not n. Computed: with that line changed to “return ss / (n - 1)”, every test here passes."
-    },
-    {
-     "id": "vnv-d-0073b",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
-      "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
-      ],
-      "tests": [
-       "A. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "B. Check the result is not negative for [3, −1, 4, 1, 5]",
-       "C. [7, 7]: expect 0 within 10⁻¹²",
-       "D. [1, 2, 3, 4]: expect 5/3 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which test fails, and so catches the bug?",
-     "choices": [
-      {
-       "label": "A: all zeros"
-      },
-      {
-       "label": "B: not negative"
-      },
-      {
-       "label": "C: [7, 7]"
-      },
-      {
-       "label": "D: [1, 2, 3, 4]"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Computed: test D returns 1.25 instead of 1.666667. Tests A, B and C pass."
-    },
-    {
-     "id": "vnv-d-0073c",
-     "context": {
-      "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
-      "lines": [
-       "def sample_variance(xs):",
-       "    n = len(xs)",
-       "    mean = sum(xs) / n",
-       "    ss = 0.0",
-       "    for x in xs:",
-       "        ss += (x - mean) ** 2",
-       "    return ss / n"
-      ],
-      "tests": [
-       "A. [0, 0, 0, 0, 0, 0]: expect 0 within 10⁻¹²",
-       "B. Check the result is not negative for [3, −1, 4, 1, 5]",
-       "C. [7, 7]: expect 0 within 10⁻¹²",
-       "D. [1, 2, 3, 4]: expect 5/3 within 10⁻⁶"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Tests",
-     "kind": "pick",
-     "prompt": "Which of these new tests would also catch the bug?",
-     "choices": [
-      {
-       "label": "10,000 random numbers in [0, 1): expect 1/12 within 10⁻²"
-      },
-      {
-       "label": "[5, 5, 5]: expect 0 within 10⁻¹²"
-      },
-      {
-       "label": "[2, 4]: expect 2 within 10⁻⁹"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: it returns 1 instead of 2; the other new tests pass.",
-     "moral": "Pick test inputs where the bug cannot hide."
-    }
-   ],
-   "puzzleVersion": 1
-  },
-  {
-   "id": "vnv-d-0074",
-   "serial": 74,
-   "date": "2027-02-18",
-   "level": 4,
-   "capstone": false,
-   "concepts": [
-    "order"
-   ],
-   "difficulty": 4.38,
-   "difficultyInputs": {
-    "level": 4,
-    "questions": 3,
-    "size": 4
-   },
-   "seed": "vnvfables-v1:w10:order#0",
-   "parts": [
-    {
-     "id": "vnv-d-0074a",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/8",
-         "2.92 × 10⁻³"
-        ],
-        [
-         "1/16",
-         "1.47 × 10⁻³"
-        ],
-        [
-         "1/32",
-         "7.36 × 10⁻⁴"
-        ],
-        [
-         "1/64",
-         "3.69 × 10⁻⁴"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "Each time h is halved, the error shrinks by about what factor?",
-     "choices": [
-      {
-       "label": "1 (no change)"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "4"
-      },
-      {
-       "label": "8"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed ratios: 1.99, 2.00, 2.00."
-    },
-    {
-     "id": "vnv-d-0074b",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/8",
-         "2.92 × 10⁻³"
-        ],
-        [
-         "1/16",
-         "1.47 × 10⁻³"
-        ],
-        [
-         "1/32",
-         "7.36 × 10⁻⁴"
-        ],
-        [
-         "1/64",
-         "3.69 × 10⁻⁴"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 0.99, 1.00, 1.00."
-    },
-    {
-     "id": "vnv-d-0074c",
-     "context": {
-      "kind": "table",
-      "title": "A code solves y′ = y(1 − y), y(0) = 0.5 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
-      "table": {
-       "head": [
-        "h",
-        "abs error at t = 1"
-       ],
-       "rows": [
-        [
-         "1/8",
-         "2.92 × 10⁻³"
-        ],
-        [
-         "1/16",
-         "1.47 × 10⁻³"
-        ],
-        [
-         "1/32",
-         "7.36 × 10⁻⁴"
-        ],
-        [
-         "1/64",
-         "3.69 × 10⁻⁴"
+         "0.01",
+         "9.00 × 10⁻⁶"
         ]
        ]
       }
@@ -10201,16 +10641,16 @@ window.VNVFABLES_BANK = {
        "label": "No, the test problem was a bad choice"
       }
      ],
-     "answer": 1,
-     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the corrector step reused the starting slope instead of the slope at the predicted point. With the fix, the computed orders are 2.03, 2.01, 2.01.",
-     "moral": "A convergence study checks the code against its own mathematics."
+     "answer": 0,
+     "explanation": "Computed: observed order 2, as claimed, on a test problem the method does not solve exactly.",
+     "moral": "The order you observe is the order you have, whatever the method promises."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0075",
-   "serial": 75,
+   "id": "vnv-d-0078",
+   "serial": 78,
    "date": "2027-02-19",
    "level": 5,
    "capstone": false,
@@ -10226,16 +10666,16 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w10:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0075a",
+     "id": "vnv-d-0078a",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 60 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 2.1 s after release, does the model match the measured speed to within 1%?",
+     "prompt": "At a molar volume of 6.7 L/mol (about 3.7 bar), does the ideal gas law match the measured pressure to within 1%?",
      "choices": [
       {
        "label": "Yes"
@@ -10245,20 +10685,23 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the model is off by 3.9%."
+     "explanation": "Computed: the ideal gas law is off by 2.0%."
     },
     {
-     "id": "vnv-d-0075b",
+     "id": "vnv-d-0078b",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 60 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 20 s after release, about how far off is the model, relative to the measured speed?",
+     "prompt": "At a molar volume of 1 L/mol (about 25 bar), about how far off is the ideal gas law, relative to the measured pressure?",
      "choices": [
+      {
+       "label": "0.02%"
+      },
       {
        "label": "0.2%"
       },
@@ -10267,49 +10710,46 @@ window.VNVFABLES_BANK = {
       },
       {
        "label": "20%"
-      },
-      {
-       "label": "200%"
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 228%."
+     "explanation": "Computed: the ideal gas law is off by 15.1%."
     },
     {
-     "id": "vnv-d-0075c",
+     "id": "vnv-d-0078c",
      "context": {
       "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 60 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 1%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%?",
      "choices": [
       {
-       "label": "0.42 s"
+       "label": "2.7 L/mol"
       },
       {
-       "label": "1.1 s"
+       "label": "5.3 L/mol"
       },
       {
-       "label": "2.7 s"
+       "label": "13 L/mol"
       },
       {
-       "label": "5.3 s"
+       "label": "33 L/mol"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the error reaches 1% at 1.06 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-     "moral": "A verified code is only valid inside the range where its model was checked against reality."
+     "answer": 2,
+     "explanation": "Computed: the error reaches 1% at 13.4 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0076",
-   "serial": 76,
+   "id": "vnv-d-0079",
+   "serial": 79,
    "date": "2027-02-20",
    "level": 6,
    "capstone": false,
@@ -10325,7 +10765,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w10:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0076a",
+     "id": "vnv-d-0079a",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-08-11, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -10380,7 +10820,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same data file): 64f9fde has data file survey_v1.csv; d26812a did not exist yet on 2026-08-11 and has data file survey_v3.csv. Only 240cd83 fits both."
     },
     {
-     "id": "vnv-d-0076b",
+     "id": "vnv-d-0079b",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-08-11, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -10432,7 +10872,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at 240cd83 the thread count was logged; with the commit, environment and thread count known, a rerun repeats it exactly."
     },
     {
-     "id": "vnv-d-0076c",
+     "id": "vnv-d-0079c",
      "context": {
       "kind": "table",
       "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-08-11, data file survey_v2.csv. It shows a parallel sum over 1,000,000 values (its last digits depend on how many threads split the sum). Here is the repository history (input data file, and whether the run script records its thread count). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -10488,8 +10928,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0077",
-   "serial": 77,
+   "id": "vnv-d-0080",
+   "serial": 80,
    "date": "2027-02-21",
    "level": "capstone",
    "capstone": true,
@@ -10505,10 +10945,10 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w10:capstone#0",
    "parts": [
     {
-     "id": "vnv-d-0077a",
+     "id": "vnv-d-0080a",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -10517,20 +10957,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.438"
-        ],
-        [
          "1",
-         "0.218"
+         "0.0682"
         ],
         [
          "0.5",
-         "0.109"
+         "0.0356"
         ],
         [
          "0.25",
-         "0.0545"
+         "0.0182"
+        ],
+        [
+         "0.125",
+         "9.20 × 10⁻³"
         ]
        ]
       }
@@ -10554,13 +10994,13 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 1.00, 1.00, 1.00."
+     "explanation": "Computed orders: 0.94, 0.97, 0.98."
     },
     {
-     "id": "vnv-d-0077b",
+     "id": "vnv-d-0080b",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -10569,20 +11009,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.438"
-        ],
-        [
          "1",
-         "0.218"
+         "0.0682"
         ],
         [
          "0.5",
-         "0.109"
+         "0.0356"
         ],
         [
          "0.25",
-         "0.0545"
+         "0.0182"
+        ],
+        [
+         "0.125",
+         "9.20 × 10⁻³"
         ]
        ]
       }
@@ -10590,7 +11030,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
+     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -10599,14 +11039,14 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: order 1, not 2. The fixed code shows 2.04, 2.02, 2.01."
+     "answer": 0,
+     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0077c",
+     "id": "vnv-d-0080c",
      "context": {
       "kind": "table",
-      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 60 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
@@ -10615,20 +11055,20 @@ window.VNVFABLES_BANK = {
        ],
        "rows": [
         [
-         "2",
-         "0.438"
-        ],
-        [
          "1",
-         "0.218"
+         "0.0682"
         ],
         [
          "0.5",
-         "0.109"
+         "0.0356"
         ],
         [
          "0.25",
-         "0.0545"
+         "0.0182"
+        ],
+        [
+         "0.125",
+         "9.20 × 10⁻³"
         ]
        ]
       }
@@ -10636,7 +11076,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 60 s the production run (dt = 5 s) reads 303.44 K, but the lab measures 304.54 K. What is the most likely cause?",
+     "prompt": "At 60 s the production run (dt = 15 s) reads 306.2 K, but the lab measures 300.2 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -10651,16 +11091,16 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 0,
-     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 304.62 K, within 0.09 K of the lab.",
-     "moral": "When verification fails, fix the code before you blame the model."
+     "answer": 1,
+     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 300.2 K; with dt = 15 s it is off by 6.0 K. The step is far outside the range the study checked.",
+     "moral": "A convergence study only vouches for the step sizes it tried."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0078",
-   "serial": 78,
+   "id": "vnv-d-0081",
+   "serial": 81,
    "date": "2027-02-22",
    "level": 1,
    "capstone": false,
@@ -10676,10 +11116,10 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w11:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0078a",
+     "id": "vnv-d-0081a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -10697,15 +11137,15 @@ window.VNVFABLES_BANK = {
      "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That is validation."
     },
     {
-     "id": "vnv-d-0078b",
+     "id": "vnv-d-0081b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "They compared with a second code, written independently, that solves the same equations. Verification or validation?",
+     "prompt": "They halved the time step and checked that the answer changed by less than their error tolerance. Verification or validation?",
      "choices": [
       {
        "label": "Verification"
@@ -10715,36 +11155,36 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Two codes solving the same equations should agree whatever the real world does: this checks the solving, not the model. That is verification."
+     "explanation": "Refining the step checks how accurately the equations are solved, with no measurements involved. That is verification."
     },
     {
-     "id": "vnv-d-0078c",
+     "id": "vnv-d-0081c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
      },
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "Refining the grid no longer changes the answer, yet it still misses a year of real tide-gauge records by far more than their error bars. A bug in the code, or a limit of the model?",
+     "prompt": "They halved the grid spacing and checked that the error shrank as fast as the method promises. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
       }
      ],
-     "answer": 1,
-     "explanation": "A converged answer that disagrees with reality means the equations themselves leave something out: a limit of the model.",
-     "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
+     "answer": 0,
+     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification.",
+     "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0079",
-   "serial": 79,
+   "id": "vnv-d-0082",
+   "serial": 82,
    "date": "2027-02-23",
    "level": 2,
    "capstone": false,
@@ -10757,27 +11197,24 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 2
    },
-   "seed": "vnvfables-v1:w11:reproducibility#0",
+   "seed": "vnvfables-v1:w11:reproducibility#1",
    "parts": [
     {
-     "id": "vnv-d-0079a",
+     "id": "vnv-d-0082a",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = x² − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 5743) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "format": "float64",
-     "prompt": "In float64, about how big is the relative difference between the roots from versions 1.4.2 and 2.0.0?",
+     "format": "float32",
+     "prompt": "In float32, about how big is the relative difference between the two answers?",
      "choices": [
-      {
-       "label": "10⁻¹⁴"
-      },
       {
        "label": "10⁻¹¹"
       },
@@ -10786,107 +11223,113 @@ window.VNVFABLES_BANK = {
       },
       {
        "label": "10⁻⁵"
+      },
+      {
+       "label": "10⁻²"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: 1.4.2 gives 1.414213562373096, 2.0.0 gives 1.414213567972183; relative difference 4.0 × 10⁻⁹."
+     "explanation": "Computed: serial 249761.03, threaded 249758.28, relative difference 1.1 × 10⁻⁵. Floating-point addition is not associative: a different order rounds differently."
     },
     {
-     "id": "vnv-d-0079b",
+     "id": "vnv-d-0082b",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = x² − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 5743) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Is version 2.0.0’s answer wrong?",
+     "format": "float64",
+     "prompt": "In float64, about how big is the relative difference between the two answers?",
      "choices": [
       {
-       "label": "No: each answer is within its own tolerance of the true root"
+       "label": "10⁻¹⁵"
       },
       {
-       "label": "Yes: version 2.0.0 has a bug"
+       "label": "10⁻¹²"
       },
       {
-       "label": "Yes: version 1.4.2 was wrong all along"
+       "label": "10⁻⁹"
+      },
+      {
+       "label": "10⁻⁶"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the true root is 1.414213562373095; 1.4.2 is off by 8.9 × 10⁻¹⁶ and 2.0.0 by 5.6 × 10⁻⁹, each inside its tolerance. Both are right for what they were asked; they were asked different things."
+     "explanation": "Computed: relative difference 9.3 × 10⁻¹⁶. Float64 shrinks the gap, but the runs still disagree in the last digits."
     },
     {
-     "id": "vnv-d-0079c",
+     "id": "vnv-d-0082c",
      "context": {
       "kind": "code",
-      "title": "An analysis finds the root of f(x) = x² − 2 on [1, 2] with rootkit, a small (invented) bisection library. The lockfile does not pin rootkit. Version 1.4.2 stopped when the bracket was narrower than 10⁻¹⁴; a fresh install pulled version 2.0.0, which changed that default to 10⁻⁷. The analysis code did not change.",
+      "title": "500,000 random numbers between 0 and 1 (seed 5743) are added up twice: once by a single thread, left to right, and once by 8 threads that each total an equal share, then combine their 8 totals in order. No line of code changed between the runs.",
       "lines": [
-       "from rootkit import find_root",
-       "x = find_root(f, 1, 2)   # tolerance: the library default"
+       "serial   = sum(x)                              # one running total",
+       "threaded = sum(sum(s) for s in shares(x, 8))   # 8 running totals"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Which one change would have kept a rerun identical to the original?",
+     "format": "float32",
+     "prompt": "In float32, which run is closer to the exact sum of the stored numbers?",
      "choices": [
       {
-       "label": "Set a random seed"
+       "label": "The serial run"
       },
       {
-       "label": "Switch to float32"
+       "label": "The 8-thread run"
       },
       {
-       "label": "Pin rootkit’s version in the lockfile"
-      },
-      {
-       "label": "Run on one thread"
+       "label": "They are equally close"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: with 1.4.2 pinned, a rerun gives 1.414213562373096 again, digit for digit. The library changed, not the code.",
-     "moral": "An unpinned dependency can change your answer without changing your code."
+     "answer": 1,
+     "explanation": "Computed relative errors: serial 1.2 × 10⁻⁵, threaded 9.0 × 10⁻⁷. Shorter running totals each lose less, so the run that changed is the better one.",
+     "moral": "Change the order of a floating-point sum and you change its last digits."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0080",
-   "serial": 80,
+   "id": "vnv-d-0083",
+   "serial": 83,
    "date": "2027-02-24",
    "level": 3,
    "capstone": false,
    "concepts": [
     "tests"
    ],
-   "difficulty": 3.38,
+   "difficulty": 3.4,
    "difficultyInputs": {
     "level": 3,
     "questions": 3,
-    "size": 4
+    "size": 5
    },
    "seed": "vnvfables-v1:w11:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0080a",
+     "id": "vnv-d-0083a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = eˣ at x = 1",
-       "D. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶"
+       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "B. Check the result is not negative for [0.5, 0.25]",
+       "C. [1, 1]: expect √2 within 10⁻¹²",
+       "D. [3, 4]: expect 5 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -10895,34 +11338,38 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "ahead = f(x + h)"
+       "code": "total = 0.0"
       },
       {
-       "code": "behind = f(x - h)"
+       "code": "for x in v:"
       },
       {
-       "code": "return (ahead - behind) / h"
+       "code": "total += x"
+      },
+      {
+       "code": "return math.sqrt(total)"
       }
      ],
      "answer": 2,
-     "explanation": "The two points are 2h apart, so the difference must be divided by 2h. Computed: with that line changed to “return (ahead - behind) / (2 * h)”, every test here passes."
+     "explanation": "The 2-norm adds up squares: total += x * x. Computed: with that line changed to “total += x * x”, every test here passes."
     },
     {
-     "id": "vnv-d-0080b",
+     "id": "vnv-d-0083b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = eˣ at x = 1",
-       "D. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶"
+       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "B. Check the result is not negative for [0.5, 0.25]",
+       "C. [1, 1]: expect √2 within 10⁻¹²",
+       "D. [3, 4]: expect 5 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -10931,37 +11378,38 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: f = 7"
+       "label": "A: [1, 0, 0]"
       },
       {
-       "label": "B: f = cos x at 0"
+       "label": "B: not negative"
       },
       {
-       "label": "C: finite result"
+       "label": "C: [1, 1]"
       },
       {
-       "label": "D: f = sin x at 0"
+       "label": "D: [3, 4]"
       }
      ],
      "answer": 3,
-     "explanation": "Computed: test D returns 2 instead of 1. Tests A, B and C pass."
+     "explanation": "Computed: test D returns 2.645751 instead of 5. Tests A, B and C pass."
     },
     {
-     "id": "vnv-d-0080c",
+     "id": "vnv-d-0083c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
       "lines": [
-       "def derivative(f, x, h=1e-5):",
-       "    ahead = f(x + h)",
-       "    behind = f(x - h)",
-       "    return (ahead - behind) / h"
+       "def norm2(v):",
+       "    total = 0.0",
+       "    for x in v:",
+       "        total += x",
+       "    return math.sqrt(total)"
       ],
       "tests": [
-       "A. f(x) = 7 at x = 1: expect 0 within 10⁻⁹",
-       "B. f(x) = cos(x) at x = 0: expect 0 within 10⁻⁶",
-       "C. Check the result is a finite number for f(x) = eˣ at x = 1",
-       "D. f(x) = sin(x) at x = 0: expect 1 within 10⁻⁶"
+       "A. [1, 0, 0]: expect 1 within 10⁻¹²",
+       "B. Check the result is not negative for [0.5, 0.25]",
+       "C. [1, 1]: expect √2 within 10⁻¹²",
+       "D. [3, 4]: expect 5 within 10⁻¹²"
       ]
      },
      "maxAttempts": 2,
@@ -10970,25 +11418,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "f(x) = x³ at x = 0: expect 0 within 10⁻⁶"
+       "label": "[0, 1, 0, 0]: expect 1 within 10⁻¹²"
       },
       {
-       "label": "f(x) = x² at x = 0: expect 0 within 10⁻⁹"
+       "label": "[0, 0, 0]: expect 0 within 10⁻¹²"
       },
       {
-       "label": "f(x) = x at x = 3: expect 1 within 10⁻⁶"
+       "label": "[−3, −4]: expect 5 within 10⁻¹²"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: it returns 2 instead of 1; the other new tests pass.",
+     "explanation": "Computed: it returns ValueError instead of 5; the other new tests pass.",
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0081",
-   "serial": 81,
+   "id": "vnv-d-0084",
+   "serial": 84,
    "date": "2027-02-25",
    "level": 4,
    "capstone": false,
@@ -11004,31 +11452,31 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w11:order#0",
    "parts": [
     {
-     "id": "vnv-d-0081a",
+     "id": "vnv-d-0084a",
      "context": {
       "kind": "table",
-      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x), so f = 2, and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "4",
-         "0.474"
+         "1/16",
+         "2.78 × 10⁻¹⁷"
         ],
         [
-         "8",
-         "0.235"
+         "1/32",
+         "7.49 × 10⁻¹⁶"
         ],
         [
-         "16",
-         "0.117"
+         "1/64",
+         "2.33 × 10⁻¹⁵"
         ],
         [
-         "32",
-         "0.0582"
+         "1/128",
+         "2.33 × 10⁻¹⁵"
         ]
        ]
       }
@@ -11036,101 +11484,98 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Order",
      "kind": "pick",
-     "prompt": "Each time h is halved, the error shrinks by about what factor?",
+     "prompt": "About how big is the largest absolute error in the table?",
      "choices": [
       {
-       "label": "1 (no change)"
+       "label": "10⁻¹⁵"
       },
       {
-       "label": "2"
+       "label": "10⁻¹²"
       },
       {
-       "label": "4"
+       "label": "10⁻⁹"
       },
       {
-       "label": "8"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Computed ratios: 2.02, 2.01, 2.00."
-    },
-    {
-     "id": "vnv-d-0081b",
-     "context": {
-      "kind": "table",
-      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
-      "table": {
-       "head": [
-        "n",
-        "abs error"
-       ],
-       "rows": [
-        [
-         "4",
-         "0.474"
-        ],
-        [
-         "8",
-         "0.235"
-        ],
-        [
-         "16",
-         "0.117"
-        ],
-        [
-         "32",
-         "0.0582"
-        ]
-       ]
-      }
-     },
-     "maxAttempts": 2,
-     "label": "Order",
-     "kind": "pick",
-     "prompt": "What is the observed order of accuracy?",
-     "choices": [
-      {
-       "label": "1"
-      },
-      {
-       "label": "2"
-      },
-      {
-       "label": "3"
-      },
-      {
-       "label": "4"
+       "label": "10⁻⁶"
       }
      ],
      "answer": 0,
-     "explanation": "Observed order = log₂(error ratio). Computed: 1.01, 1.01, 1.00."
+     "explanation": "Computed: the largest is 2.3 × 10⁻¹⁵, roundoff level."
     },
     {
-     "id": "vnv-d-0081c",
+     "id": "vnv-d-0084b",
      "context": {
       "kind": "table",
-      "title": "A code integrates eˣ on [0, 1] with the composite trapezoid rule, which claims order 2, on n panels of width h = (b − a)/n. The team compares with the exact integral and records the absolute error as n doubles (so h halves).",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x), so f = 2, and measured the maximum absolute error at the grid points as h is halved.",
       "table": {
        "head": [
-        "n",
-        "abs error"
+        "h",
+        "max abs error"
        ],
        "rows": [
         [
-         "4",
-         "0.474"
+         "1/16",
+         "2.78 × 10⁻¹⁷"
         ],
         [
-         "8",
-         "0.235"
+         "1/32",
+         "7.49 × 10⁻¹⁶"
         ],
         [
-         "16",
-         "0.117"
+         "1/64",
+         "2.33 × 10⁻¹⁵"
         ],
         [
-         "32",
-         "0.0582"
+         "1/128",
+         "2.33 × 10⁻¹⁵"
+        ]
+       ]
+      }
+     },
+     "maxAttempts": 2,
+     "label": "Order",
+     "kind": "pick",
+     "prompt": "Can this study measure the order of accuracy?",
+     "choices": [
+      {
+       "label": "Yes: halving h barely changes the error, so the order is about 0"
+      },
+      {
+       "label": "No: the errors are already at roundoff, so their ratios mean nothing"
+      },
+      {
+       "label": "Yes: the errors are tiny, so the order is high"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Computed: every error is below 1.0 × 10⁻¹⁰. The 3-point stencil is exact for polynomials up to degree 3, so a polynomial like this one is reproduced to roundoff."
+    },
+    {
+     "id": "vnv-d-0084c",
+     "context": {
+      "kind": "table",
+      "title": "A solver for −u″ = f on [0, 1], with u = 0 at both ends, uses the standard 3-point stencil on a grid of spacing h and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = x(1 − x), so f = 2, and measured the maximum absolute error at the grid points as h is halved.",
+      "table": {
+       "head": [
+        "h",
+        "max abs error"
+       ],
+       "rows": [
+        [
+         "1/16",
+         "2.78 × 10⁻¹⁷"
+        ],
+        [
+         "1/32",
+         "7.49 × 10⁻¹⁶"
+        ],
+        [
+         "1/64",
+         "2.33 × 10⁻¹⁵"
+        ],
+        [
+         "1/128",
+         "2.33 × 10⁻¹⁵"
         ]
        ]
       }
@@ -11147,19 +11592,19 @@ window.VNVFABLES_BANK = {
        "label": "No, something in the code is wrong"
       },
       {
-       "label": "No, the test problem was a bad choice"
+       "label": "No, the manufactured solution was a bad choice"
       }
      ],
-     "answer": 1,
-     "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the two end points got weight 1 instead of 1/2. With the fix, the computed orders are 2.00, 2.00, 2.00.",
+     "answer": 2,
+     "explanation": "Computed: the errors stay at roundoff whatever h is. The 3-point stencil is exact for polynomials up to degree 3, so a polynomial like this one is reproduced to roundoff. Pick a manufactured solution the method cannot solve exactly.",
      "moral": "Small errors are not enough. Watch how fast they shrink."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0082",
-   "serial": 82,
+   "id": "vnv-d-0085",
+   "serial": 85,
    "date": "2027-02-26",
    "level": 5,
    "capstone": false,
@@ -11172,19 +11617,19 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 0
    },
-   "seed": "vnvfables-v1:w11:validation#1",
+   "seed": "vnvfables-v1:w11:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0082a",
+     "id": "vnv-d-0085a",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 15 hours, does the model match the measured count to within 5%?",
+     "prompt": "Released from 46°, does the model match the measured period to within 1%?",
      "choices": [
       {
        "label": "Yes"
@@ -11194,19 +11639,19 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the model is off by 72.3%."
+     "explanation": "Computed: the model is off by 4.2%."
     },
     {
-     "id": "vnv-d-0082b",
+     "id": "vnv-d-0085b",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 24 hours, about how far off is the model, relative to the measured count?",
+     "prompt": "Released from 135°, about how far off is the model, relative to the measured period?",
      "choices": [
       {
        "label": "5%"
@@ -11221,44 +11666,44 @@ window.VNVFABLES_BANK = {
        "label": "5000%"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: the model is off by 6510%."
+     "answer": 1,
+     "explanation": "Computed: the model is off by 52.8%."
     },
     {
-     "id": "vnv-d-0082c",
+     "id": "vnv-d-0085c",
      "context": {
       "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 5%?",
+     "prompt": "Past about what release angle does the model miss by more than 1%?",
      "choices": [
       {
-       "label": "1.9 hours"
+       "label": "5°"
       },
       {
-       "label": "9.7 hours"
+       "label": "9°"
       },
       {
-       "label": "24 hours"
+       "label": "23°"
       },
       {
-       "label": "48 hours"
+       "label": "57°"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the error reaches 5% at 9.67 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "answer": 2,
+     "explanation": "Computed: the error reaches 1% at 22.8°. The code is right; the model’s range of validity ends there.",
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0083",
-   "serial": 83,
+   "id": "vnv-d-0086",
+   "serial": 86,
    "date": "2027-02-27",
    "level": 6,
    "capstone": false,
@@ -11274,7 +11719,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w11:provenance#1",
    "parts": [
     {
-     "id": "vnv-d-0083a",
+     "id": "vnv-d-0086a",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-09-18, numpy 2.1.3. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -11338,7 +11783,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed by the rule (made on or before the stamp’s date, with the same numpy): b7c96b2 has numpy 1.26.4; 41985de has numpy 1.26.4; 70a73e0 did not exist yet on 2026-09-18. Only 4eea1e8 fits both."
     },
     {
-     "id": "vnv-d-0083b",
+     "id": "vnv-d-0086b",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-09-18, numpy 2.1.3. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -11396,7 +11841,7 @@ window.VNVFABLES_BANK = {
      "explanation": "Computed: at 4eea1e8 the random seed was not logged, so the 10,000 samples cannot be redrawn. A rerun can be checked for consistency, but not for identity."
     },
     {
-     "id": "vnv-d-0083c",
+     "id": "vnv-d-0086c",
      "context": {
       "kind": "table",
       "title": "Table 2 in a preprint carries this stamp in its metadata: made 2026-09-18, numpy 2.1.3. It shows the average of 10,000 random samples. Here is the repository history (numpy in lockfile, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
@@ -11461,8 +11906,8 @@ window.VNVFABLES_BANK = {
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0084",
-   "serial": 84,
+   "id": "vnv-d-0087",
+   "serial": 87,
    "date": "2027-02-28",
    "level": "capstone",
    "capstone": true,
@@ -11478,32 +11923,32 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w11:capstone#0",
    "parts": [
     {
-     "id": "vnv-d-0084a",
+     "id": "vnv-d-0087a",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
-         "0.1",
-         "8.30 × 10⁻⁵"
+         "4",
+         "2.93"
         ],
         [
-         "0.05",
-         "5.41 × 10⁻⁶"
+         "2",
+         "1.46"
         ],
         [
-         "0.025",
-         "3.44 × 10⁻⁷"
+         "1",
+         "0.73"
         ],
         [
-         "0.0125",
-         "2.16 × 10⁻⁸"
+         "0.5",
+         "0.36"
         ]
        ]
       }
@@ -11526,36 +11971,36 @@ window.VNVFABLES_BANK = {
        "label": "4"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed orders: 3.94, 3.98, 3.99."
+     "answer": 0,
+     "explanation": "Computed orders: 1.01, 1.01, 1.00."
     },
     {
-     "id": "vnv-d-0084b",
+     "id": "vnv-d-0087b",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
-         "0.1",
-         "8.30 × 10⁻⁵"
+         "4",
+         "2.93"
         ],
         [
-         "0.05",
-         "5.41 × 10⁻⁶"
+         "2",
+         "1.46"
         ],
         [
-         "0.025",
-         "3.44 × 10⁻⁷"
+         "1",
+         "0.73"
         ],
         [
-         "0.0125",
-         "2.16 × 10⁻⁸"
+         "0.5",
+         "0.36"
         ]
        ]
       }
@@ -11563,7 +12008,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "RK4 is a fourth-order method. Does the code pass verification?",
+     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -11573,35 +12018,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: order 4, which is what the method promises. The code does what it claims."
+     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
     },
     {
-     "id": "vnv-d-0084c",
+     "id": "vnv-d-0087c",
      "context": {
       "kind": "table",
-      "title": "A code models a 2 m pendulum with the small-angle equation θ″ = −(g/L)θ, g = 9.81 m/s², solved with classical Runge–Kutta (RK4) in steps of size h. The team checks θ at t = 2 s against the exact solution of that equation (absolute error, in radians), then times a pendulum released from 60° in the lab.",
-      "note": "The lab timing here is synthetic: the exact period of an ideal pendulum swinging that wide, computed to 30 digits.",
+      "title": "A code models a hot steel block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 700 K, solved with forward Euler in steps of dt. The team checks it against the exact solution of that same equation at t = 120 s (absolute error, in kelvin), then against a lab measurement.",
+      "note": "The lab measurement here is synthetic: a fuller model in which the block also loses heat by radiation, solved to high accuracy.",
       "table": {
        "head": [
-        "h (s)",
-        "abs error at 2 s (rad)"
+        "dt (s)",
+        "abs error at 120 s (K)"
        ],
        "rows": [
         [
-         "0.1",
-         "8.30 × 10⁻⁵"
+         "4",
+         "2.93"
         ],
         [
-         "0.05",
-         "5.41 × 10⁻⁶"
+         "2",
+         "1.46"
         ],
         [
-         "0.025",
-         "3.44 × 10⁻⁷"
+         "1",
+         "0.73"
         ],
         [
-         "0.0125",
-         "2.16 × 10⁻⁸"
+         "0.5",
+         "0.36"
         ]
        ]
       }
@@ -11609,7 +12054,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "The code predicts a period of 2.837 s; the lab measures 3.045 s. What is the most likely cause?",
+     "prompt": "At 120 s the code (dt = 0.5 s) reads 420 K, but the lab measures 386 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -11625,15 +12070,15 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 7.3% short at 60°. The full equation has sin θ, not θ.",
+     "explanation": "Computed: verification ruled out the code, and even the exact solution of the model, 420 K, is 35 K too hot. At these temperatures a block also loses heat by radiation, which grows like T⁴: the model leaves it out.",
      "moral": "Verification can clear the code. Only validation can clear the model."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0085",
-   "serial": 85,
+   "id": "vnv-d-0088",
+   "serial": 88,
    "date": "2027-03-01",
    "level": 1,
    "capstone": false,
@@ -11649,34 +12094,7 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w12:vv#0",
    "parts": [
     {
-     "id": "vnv-d-0085a",
-     "context": {
-      "kind": "scenario",
-      "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
-     },
-     "maxAttempts": 2,
-     "label": "Classify",
-     "kind": "pick",
-     "prompt": "Which one of these checks is validation?",
-     "choices": [
-      {
-       "label": "Asked another group for gps fixes reported by a real satellite, data the team had never seen, and compared"
-      },
-      {
-       "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
-      },
-      {
-       "label": "Compared with a second code, written independently, that solves the same equations"
-      },
-      {
-       "label": "Halved the time step and checked that the answer changed by less than their error tolerance"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Comparing to data from the real system, held back from the team, is a blind test of the model. That one is validation. The other three are verification."
-    },
-    {
-     "id": "vnv-d-0085b",
+     "id": "vnv-d-0088a",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
@@ -11684,20 +12102,41 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "The code matches the exact solution of its equations to many digits, but misses positions from radar tracking of a real satellite by 15%. A bug in the code, or a limit of the model?",
+     "prompt": "They halved the grid spacing and checked that the error shrank as fast as the method promises. Verification or validation?",
      "choices": [
       {
-       "label": "A bug in the code"
+       "label": "Verification"
       },
       {
-       "label": "A limit of the model"
+       "label": "Validation"
+      }
+     ],
+     "answer": 0,
+     "explanation": "A convergence study checks the code against the mathematics of its own method, with no measurements involved. That is verification."
+    },
+    {
+     "id": "vnv-d-0088b",
+     "context": {
+      "kind": "scenario",
+      "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
+     },
+     "maxAttempts": 2,
+     "label": "Classify",
+     "kind": "pair",
+     "prompt": "They checked whether the predictions fall inside the error bars of positions from radar tracking of a real satellite. Verification or validation?",
+     "choices": [
+      {
+       "label": "Verification"
+      },
+      {
+       "label": "Validation"
       }
      ],
      "answer": 1,
-     "explanation": "The equations are solved right, so the gap is between the equations and reality: a limit of the model."
+     "explanation": "Measurements, with their uncertainty, are the test of whether the model describes reality. That is validation."
     },
     {
-     "id": "vnv-d-0085c",
+     "id": "vnv-d-0088c",
      "context": {
       "kind": "scenario",
       "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
@@ -11705,7 +12144,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Classify",
      "kind": "pair",
-     "prompt": "The code disagrees with the exact solution of its own equations. A bug in the code, or a limit of the model?",
+     "prompt": "A convergence study shows the error shrinking at first order, where the method promises second order. A bug in the code, or a limit of the model?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -11715,122 +12154,127 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "A correct code must reproduce the exact solution of its own equations, so the problem is in the code.",
+     "explanation": "The rate the error shrinks at is set by the mathematics, not the physics, so a wrong rate points to the code.",
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0086",
-   "serial": 86,
+   "id": "vnv-d-0089",
+   "serial": 89,
    "date": "2027-03-02",
    "level": 2,
    "capstone": false,
    "concepts": [
     "reproducibility"
    ],
-   "difficulty": 2.32,
+   "difficulty": 2.36,
    "difficultyInputs": {
     "level": 2,
     "questions": 3,
-    "size": 1
+    "size": 3
    },
    "seed": "vnvfables-v1:w12:reproducibility#0",
    "parts": [
     {
-     "id": "vnv-d-0086a",
+     "id": "vnv-d-0089a",
      "context": {
       "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.605 and b = 5.866856078045474, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.15360, the second 3.16800.",
       "lines": [
-       "disc = b*b - 4*a*c"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
      "format": "float64",
-     "prompt": "About how big is the difference between the two builds’ answers, relative to the exact discriminant?",
+     "prompt": "About how big is the absolute difference between the two estimates?",
      "choices": [
-      {
-       "label": "10⁻¹⁴"
-      },
-      {
-       "label": "10⁻¹¹"
-      },
-      {
-       "label": "10⁻⁸"
-      },
       {
        "label": "10⁻⁵"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Computed: plain 2.40499126392 × 10⁻⁷, fused 2.40499123622 × 10⁻⁷, exact 2.40499123622 × 10⁻⁷; relative difference 1.2 × 10⁻⁸. b² and 4ac nearly cancel, so one extra rounding of b² shows up hugely in what is left."
-    },
-    {
-     "id": "vnv-d-0086b",
-     "context": {
-      "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.605 and b = 5.866856078045474, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
-      "lines": [
-       "disc = b*b - 4*a*c"
-      ]
-     },
-     "maxAttempts": 2,
-     "label": "Reproducibility",
-     "kind": "pick",
-     "format": "float64",
-     "prompt": "Which build is closer to the exact discriminant?",
-     "choices": [
-      {
-       "label": "The plain build"
       },
       {
-       "label": "The FMA build"
+       "label": "10⁻²"
       },
       {
-       "label": "They are equally close"
+       "label": "10¹"
       }
      ],
      "answer": 1,
-     "explanation": "Computed relative errors: plain 1.2 × 10⁻⁸, fused 0. The fused build skips the rounding of b*b."
+     "explanation": "Computed: |3.15360 − 3.16800| = 0.014."
     },
     {
-     "id": "vnv-d-0086c",
+     "id": "vnv-d-0089b",
      "context": {
       "kind": "code",
-      "title": "A code computes the discriminant b² − 4ac of a quadratic with a = 1, c = 8.605 and b = 5.866856078045474, in float64. The same source is compiled twice: once plainly, and once with a flag that lets the compiler fuse b*b − 4*a*c into one fused multiply-add (FMA), which rounds once instead of twice.",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.15360, the second 3.16800.",
       "lines": [
-       "disc = b*b - 4*a*c"
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
       ]
      },
      "maxAttempts": 2,
      "label": "Reproducibility",
      "kind": "pick",
-     "prompt": "Is either build broken?",
+     "prompt": "Is the difference a sign of a bug?",
      "choices": [
       {
-       "label": "No: both follow the rules, and the formula amplifies one rounding"
+       "label": "No: it is the ordinary scatter of random sampling"
       },
       {
-       "label": "Yes: the plain build"
+       "label": "Yes: π is a fixed number"
       },
       {
-       "label": "Yes: the FMA build"
+       "label": "Yes: the arithmetic is unstable"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: each build’s answer is what IEEE arithmetic gives for its own sequence of roundings; the subtraction of nearly equal numbers turns a rounding of about 10⁻¹⁶ into a relative error of 1.2 × 10⁻⁸.",
-     "moral": "Compiler flags are part of the computation: record them with the result."
+     "explanation": "Computed: one estimate with 10,000 points scatters by about 0.016 (one standard deviation), so a gap of 0.014 is ordinary chance."
+    },
+    {
+     "id": "vnv-d-0089c",
+     "context": {
+      "kind": "code",
+      "title": "A script estimates π by throwing 10,000 random points at a square and counting how many land inside a quarter circle. It never sets a seed, so each run draws a new one from the clock. Two runs, same code, same machine, in float64: the first prints 3.15360, the second 3.16800.",
+      "lines": [
+       "pts = [(random(), random()) for _ in range(n)]",
+       "inside = sum(x*x + y*y <= 1 for x, y in pts)",
+       "print(4 * inside / n)"
+      ]
+     },
+     "maxAttempts": 2,
+     "label": "Reproducibility",
+     "kind": "pick",
+     "prompt": "Which one change makes two runs print exactly the same number?",
+     "choices": [
+      {
+       "label": "Fix the seed, and record it"
+      },
+      {
+       "label": "Use 10 times more samples"
+      },
+      {
+       "label": "Switch to float64"
+      },
+      {
+       "label": "Run on a faster machine"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Computed: two runs with the same fixed seed print the same digits. With 100,000 points and clock seeds, two runs printed 3.13764 and 3.14404: closer, but still different.",
+     "moral": "An unrecorded seed makes a result impossible to repeat exactly."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0087",
-   "serial": 87,
+   "id": "vnv-d-0090",
+   "serial": 90,
    "date": "2027-03-03",
    "level": 3,
    "capstone": false,
@@ -11846,23 +12290,23 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w12:tests#0",
    "parts": [
     {
-     "id": "vnv-d-0087a",
+     "id": "vnv-d-0090a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
       ],
       "tests": [
-       "A. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
-       "B. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
-       "C. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20",
+       "B. xs = [1, 2], ys = [7, 9], x = 1: expect 7",
+       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "D. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5"
       ]
      },
      "maxAttempts": 2,
@@ -11871,42 +12315,42 @@ window.VNVFABLES_BANK = {
      "prompt": "Tap the line with the bug.",
      "choices": [
       {
-       "code": "t, y = t0, y0"
+       "code": "for i in range(len(xs) - 1):"
       },
       {
-       "code": "for k in range(steps):"
+       "code": "if xs[i] <= x <= xs[i + 1]:"
       },
       {
-       "code": "y = y + h * f(t, y)"
+       "code": "t = (x - xs[i]) / (xs[i + 1] - xs[i])"
       },
       {
-       "code": "t = t0 + h"
+       "code": "return ys[i] + t * (ys[i + 1] - ys[i + 1])"
       },
       {
-       "code": "return y"
+       "code": "raise ValueError('x is outside the table')"
       }
      ],
      "answer": 3,
-     "explanation": "Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step. Computed: with that line changed to “t = t + h”, every test here passes."
+     "explanation": "The slope is ys[i + 1] − ys[i]; as written it is always 0. Computed: with that line changed to “return ys[i] + t * (ys[i + 1] - ys[i])”, every test here passes."
     },
     {
-     "id": "vnv-d-0087b",
+     "id": "vnv-d-0090b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
       ],
       "tests": [
-       "A. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
-       "B. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
-       "C. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20",
+       "B. xs = [1, 2], ys = [7, 9], x = 1: expect 7",
+       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "D. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5"
       ]
      },
      "maxAttempts": 2,
@@ -11915,39 +12359,39 @@ window.VNVFABLES_BANK = {
      "prompt": "Which test fails, and so catches the bug?",
      "choices": [
       {
-       "label": "A: y′ = cos t"
+       "label": "A: at the last point"
       },
       {
-       "label": "B: y′ = 2y"
+       "label": "B: at the first of two points"
       },
       {
-       "label": "C: y′ = t, one step"
+       "label": "C: flat, two points"
       },
       {
-       "label": "D: y′ = 0"
+       "label": "D: flat table"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: test A returns 1 instead of 0.841471. Tests B, C and D pass."
+     "explanation": "Computed: test A returns 10 instead of 20. Tests B, C and D pass."
     },
     {
-     "id": "vnv-d-0087c",
+     "id": "vnv-d-0090c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
       "lines": [
-       "def euler(f, t0, y0, h, steps):",
-       "    t, y = t0, y0",
-       "    for k in range(steps):",
-       "        y = y + h * f(t, y)",
-       "        t = t0 + h",
-       "    return y"
+       "def interp(xs, ys, x):",
+       "    for i in range(len(xs) - 1):",
+       "        if xs[i] <= x <= xs[i + 1]:",
+       "            t = (x - xs[i]) / (xs[i + 1] - xs[i])",
+       "            return ys[i] + t * (ys[i + 1] - ys[i + 1])",
+       "    raise ValueError('x is outside the table')"
       ],
       "tests": [
-       "A. y′ = cos(t), y(0) = 0, 1000 steps of 0.001: expect sin(1) within 10⁻²",
-       "B. y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within 10⁻¹",
-       "C. y′ = t, y(0) = 0, one step of 0.1: expect 0 within 10⁻¹²",
-       "D. y′ = 0, y(0) = 3, 100 steps of 0.01: expect 3 within 10⁻¹²"
+       "A. xs = [0, 1, 2], ys = [0, 10, 20], x = 2: expect 20",
+       "B. xs = [1, 2], ys = [7, 9], x = 1: expect 7",
+       "C. xs = [0, 2], ys = [4, 4], x = 1: expect 4",
+       "D. xs = [0, 1, 2], ys = [5, 5, 5], x = 1.5: expect 5"
       ]
      },
      "maxAttempts": 2,
@@ -11956,25 +12400,25 @@ window.VNVFABLES_BANK = {
      "prompt": "Which of these new tests would also catch the bug?",
      "choices": [
       {
-       "label": "y′ = t, y(0) = 0, 100 steps of 0.01: expect 0.5 within 10⁻²"
+       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 0.5: expect 5"
       },
       {
-       "label": "y′ = −y, y(0) = 1, 1000 steps of 0.001: expect e⁻¹ within 10⁻³"
+       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 0: expect 0"
       },
       {
-       "label": "y′ = 1, y(0) = 0, 100 steps of 0.01: expect 1 within 10⁻⁹"
+       "label": "xs = [0, 1, 2], ys = [0, 10, 20], x = 3: expect an error"
       }
      ],
      "answer": 0,
-     "explanation": "Computed: it returns 0.0099 instead of 0.5; the other new tests pass.",
+     "explanation": "Computed: it returns 0 instead of 5; the other new tests pass.",
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0088",
-   "serial": 88,
+   "id": "vnv-d-0091",
+   "serial": 91,
    "date": "2027-03-04",
    "level": 4,
    "capstone": false,
@@ -11987,34 +12431,34 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w12:order#0",
+   "seed": "vnvfables-v1:w12:order#2",
    "parts": [
     {
-     "id": "vnv-d-0088a",
+     "id": "vnv-d-0091a",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.2",
-         "3.59 × 10⁻³"
+         "1/8",
+         "1.80 × 10⁻³"
         ],
         [
-         "0.1",
-         "9.00 × 10⁻⁴"
+         "1/16",
+         "4.68 × 10⁻⁴"
         ],
         [
-         "0.05",
-         "2.25 × 10⁻⁴"
+         "1/32",
+         "1.19 × 10⁻⁴"
         ],
         [
-         "0.025",
-         "5.63 × 10⁻⁵"
+         "1/64",
+         "2.98 × 10⁻⁵"
         ]
        ]
       }
@@ -12038,34 +12482,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed ratios: 3.99, 4.00, 4.00."
+     "explanation": "Computed ratios: 3.86, 3.95, 3.98."
     },
     {
-     "id": "vnv-d-0088b",
+     "id": "vnv-d-0091b",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.2",
-         "3.59 × 10⁻³"
+         "1/8",
+         "1.80 × 10⁻³"
         ],
         [
-         "0.1",
-         "9.00 × 10⁻⁴"
+         "1/16",
+         "4.68 × 10⁻⁴"
         ],
         [
-         "0.05",
-         "2.25 × 10⁻⁴"
+         "1/32",
+         "1.19 × 10⁻⁴"
         ],
         [
-         "0.025",
-         "5.63 × 10⁻⁵"
+         "1/64",
+         "2.98 × 10⁻⁵"
         ]
        ]
       }
@@ -12089,34 +12533,34 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Observed order = log₂(error ratio). Computed: 2.00, 2.00, 2.00."
+     "explanation": "Observed order = log₂(error ratio). Computed: 1.95, 1.98, 1.99."
     },
     {
-     "id": "vnv-d-0088c",
+     "id": "vnv-d-0091c",
      "context": {
       "kind": "table",
-      "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+      "title": "A code solves y′ = −2ty, y(0) = 1 from t = 0 to t = 1 with Heun’s method, which claims order 2, in steps of size h. The team compares y(1) with the exact solution and records the absolute error as h is halved.",
       "table": {
        "head": [
         "h",
-        "abs error"
+        "abs error at t = 1"
        ],
        "rows": [
         [
-         "0.2",
-         "3.59 × 10⁻³"
+         "1/8",
+         "1.80 × 10⁻³"
         ],
         [
-         "0.1",
-         "9.00 × 10⁻⁴"
+         "1/16",
+         "4.68 × 10⁻⁴"
         ],
         [
-         "0.05",
-         "2.25 × 10⁻⁴"
+         "1/32",
+         "1.19 × 10⁻⁴"
         ],
         [
-         "0.025",
-         "5.63 × 10⁻⁵"
+         "1/64",
+         "2.98 × 10⁻⁵"
         ]
        ]
       }
@@ -12138,14 +12582,14 @@ window.VNVFABLES_BANK = {
      ],
      "answer": 0,
      "explanation": "Computed: observed order 2, as claimed, on a test problem the method does not solve exactly.",
-     "moral": "The order you observe is the order you have, whatever the method promises."
+     "moral": "A convergence study checks the code against its own mathematics."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0089",
-   "serial": 89,
+   "id": "vnv-d-0092",
+   "serial": 92,
    "date": "2027-03-05",
    "level": 5,
    "capstone": false,
@@ -12161,16 +12605,16 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w12:validation#0",
    "parts": [
     {
-     "id": "vnv-d-0089a",
+     "id": "vnv-d-0092a",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At a molar volume of 4.3 L/mol (about 5.8 bar), does the ideal gas law match the measured pressure to within 5%?",
+     "prompt": "At t = 0.4 s after release, does the model match the measured speed to within 5%?",
      "choices": [
       {
        "label": "Yes"
@@ -12180,71 +12624,71 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the ideal gas law is off by 2.5%."
+     "explanation": "Computed: the model is off by 1.3%."
     },
     {
-     "id": "vnv-d-0089b",
+     "id": "vnv-d-0092b",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At a molar volume of 0.3 L/mol (about 83 bar), about how far off is the ideal gas law, relative to the measured pressure?",
+     "prompt": "At t = 5 s after release, about how far off is the model, relative to the measured speed?",
      "choices": [
       {
-       "label": "5%"
+       "label": "2%"
       },
       {
-       "label": "50%"
+       "label": "20%"
       },
       {
-       "label": "500%"
+       "label": "200%"
       },
       {
-       "label": "5000%"
+       "label": "2000%"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the ideal gas law is off by 47.2%."
+     "answer": 2,
+     "explanation": "Computed: the model is off by 149%."
     },
     {
-     "id": "vnv-d-0089c",
+     "id": "vnv-d-0092c",
      "context": {
       "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%?",
+     "prompt": "After about what time does the model miss by more than 5%?",
      "choices": [
       {
-       "label": "0.43 L/mol"
+       "label": "0.16 s"
       },
       {
-       "label": "2.2 L/mol"
+       "label": "0.79 s"
       },
       {
-       "label": "5.4 L/mol"
+       "label": "2 s"
       },
       {
-       "label": "11 L/mol"
+       "label": "4 s"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 5% at 2.15 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "explanation": "Computed: the error reaches 5% at 0.794 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0090",
-   "serial": 90,
+   "id": "vnv-d-0093",
+   "serial": 93,
    "date": "2027-03-06",
    "level": 6,
    "capstone": false,
@@ -12260,10 +12704,10 @@ window.VNVFABLES_BANK = {
    "seed": "vnvfables-v1:w12:provenance#0",
    "parts": [
     {
-     "id": "vnv-d-0090a",
+     "id": "vnv-d-0093a",
      "context": {
       "kind": "table",
-      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v1.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v3.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -12296,7 +12740,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "Which commit could have produced Figure 3?",
+     "prompt": "Which commit could have produced Figure 2?",
      "choices": [
       {
        "label": "5fe3e71"
@@ -12311,14 +12755,14 @@ window.VNVFABLES_BANK = {
        "label": "None of these commits"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same data file): 13670d4 did not exist yet on 2026-07-07 and has data file survey_v2.csv; 9f5b96c did not exist yet on 2026-07-07 and has data file survey_v3.csv. Only 5fe3e71 fits both."
+     "answer": 3,
+     "explanation": "Computed by the rule (made on or before the stamp’s date, with the same data file): 5fe3e71 has data file survey_v1.csv; 13670d4 did not exist yet on 2026-07-07 and has data file survey_v2.csv; 9f5b96c did not exist yet on 2026-07-07. No commit fits: Figure 2 came from code or an environment that was never committed."
     },
     {
-     "id": "vnv-d-0090b",
+     "id": "vnv-d-0093b",
      "context": {
       "kind": "table",
-      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v1.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v3.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -12351,7 +12795,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "Can you regenerate Figure 3 exactly, bit for bit?",
+     "prompt": "Can you regenerate Figure 2 exactly, bit for bit?",
      "choices": [
       {
        "label": "Yes: the commit and its environment are known"
@@ -12363,14 +12807,14 @@ window.VNVFABLES_BANK = {
        "label": "No: no commit matches, so what made it is unknown"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: at 5fe3e71 the random seed was logged; with the commit, environment and random seed known, a rerun repeats it exactly."
+     "answer": 2,
+     "explanation": "Computed by the rule: no commit fits, so there is no code to rerun."
     },
     {
-     "id": "vnv-d-0090c",
+     "id": "vnv-d-0093c",
      "context": {
       "kind": "table",
-      "title": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v1.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
+      "title": "Figure 2 in a preprint carries this stamp in its metadata: made 2026-07-07, data file survey_v3.csv. It shows the average of 10,000 random samples. Here is the repository history (input data file, and whether the run script records its random seed). Assume the result came from a clean checkout of a commit, run on or after that commit’s date.",
       "table": {
        "head": [
         "commit",
@@ -12403,28 +12847,31 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Provenance",
      "kind": "pick",
-     "prompt": "What rules out commit 9f5b96c?",
+     "prompt": "Which one addition to the stamp would have answered which commit made Figure 2, on its own?",
      "choices": [
       {
-       "label": "Its date"
+       "label": "The plotting library"
       },
       {
-       "label": "Its data file"
+       "label": "The commit hash"
       },
       {
-       "label": "Both its date and its data file"
+       "label": "The figure’s size"
+      },
+      {
+       "label": "The author’s name"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed by the rule: 9f5b96c is dated 2026-07-15 (the stamp says 2026-07-07) and has data file survey_v3.csv (the stamp says survey_v1.csv).",
-     "moral": "If a result can’t say where it came from, you can’t check it."
+     "answer": 1,
+     "explanation": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result.",
+     "moral": "Provenance is cheap to record and expensive to reconstruct."
     }
    ],
    "puzzleVersion": 1
   },
   {
-   "id": "vnv-d-0091",
-   "serial": 91,
+   "id": "vnv-d-0094",
+   "serial": 94,
    "date": "2027-03-07",
    "level": "capstone",
    "capstone": true,
@@ -12437,35 +12884,35 @@ window.VNVFABLES_BANK = {
     "questions": 3,
     "size": 4
    },
-   "seed": "vnvfables-v1:w12:capstone#3",
+   "seed": "vnvfables-v1:w12:capstone#1",
    "parts": [
     {
-     "id": "vnv-d-0091a",
+     "id": "vnv-d-0094a",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.438"
+        ],
+        [
          "1",
-         "1.88 × 10⁻³"
+         "0.218"
         ],
         [
          "0.5",
-         "1.03 × 10⁻³"
+         "0.109"
         ],
         [
          "0.25",
-         "5.42 × 10⁻⁴"
-        ],
-        [
-         "0.125",
-         "2.77 × 10⁻⁴"
+         "0.0545"
         ]
        ]
       }
@@ -12489,35 +12936,35 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed orders: 0.86, 0.93, 0.97."
+     "explanation": "Computed orders: 1.00, 1.00, 1.00."
     },
     {
-     "id": "vnv-d-0091b",
+     "id": "vnv-d-0094b",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.438"
+        ],
+        [
          "1",
-         "1.88 × 10⁻³"
+         "0.218"
         ],
         [
          "0.5",
-         "1.03 × 10⁻³"
+         "0.109"
         ],
         [
          "0.25",
-         "5.42 × 10⁻⁴"
-        ],
-        [
-         "0.125",
-         "2.77 × 10⁻⁴"
+         "0.0545"
         ]
        ]
       }
@@ -12525,7 +12972,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "yesno",
-     "prompt": "Forward Euler is a first-order method. Does the code pass verification?",
+     "prompt": "Heun’s method is a second-order method. Does the code pass verification?",
      "choices": [
       {
        "label": "Yes"
@@ -12534,36 +12981,36 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 0,
-     "explanation": "Computed: order 1, which is what the method promises. The code does what it claims."
+     "answer": 1,
+     "explanation": "Computed: order 1, not 2. The fixed code shows 2.04, 2.02, 2.01."
     },
     {
-     "id": "vnv-d-0091c",
+     "id": "vnv-d-0094c",
      "context": {
       "kind": "table",
-      "title": "A code models a block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.1 per second, starting at 400 K, with forward Euler in steps of dt. The team’s convergence study compares with the exact solution at t = 100 s (absolute error, in kelvin). The production run then used a much larger step to save time.",
+      "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 350 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
       "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
       "table": {
        "head": [
         "dt (s)",
-        "abs error at 100 s (K)"
+        "abs error at 60 s (K)"
        ],
        "rows": [
         [
+         "2",
+         "0.438"
+        ],
+        [
          "1",
-         "1.88 × 10⁻³"
+         "0.218"
         ],
         [
          "0.5",
-         "1.03 × 10⁻³"
+         "0.109"
         ],
         [
          "0.25",
-         "5.42 × 10⁻⁴"
-        ],
-        [
-         "0.125",
-         "2.77 × 10⁻⁴"
+         "0.0545"
         ]
        ]
       }
@@ -12571,7 +13018,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Capstone",
      "kind": "pick",
-     "prompt": "At 100 s the production run (dt = 20 s) reads 200.0 K, but the lab measures 300.0 K. What is the most likely cause?",
+     "prompt": "At 60 s the production run (dt = 5 s) reads 303.44 K, but the lab measures 304.54 K. What is the most likely cause?",
      "choices": [
       {
        "label": "A bug in the code"
@@ -12586,9 +13033,9 @@ window.VNVFABLES_BANK = {
        "label": "Roundoff error"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the code passes verification, and the model’s exact solution matches the lab. With dt = 0.125 s the code reads 300.0 K; with dt = 20 s it is off by 100.0 K. The step is far outside the range the study checked.",
-     "moral": "A convergence study only vouches for the step sizes it tried."
+     "answer": 0,
+     "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 304.62 K, within 0.09 K of the lab.",
+     "moral": "When verification fails, fix the code before you blame the model."
     }
    ],
    "puzzleVersion": 1
@@ -14645,7 +15092,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 4,
    "context": {
     "kind": "table",
-    "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+    "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
     "table": {
      "head": [
       "h",
@@ -14653,20 +15100,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "0.0741"
+       "0.1",
+       "0.0429"
       ],
       [
-       "0.04",
-       "0.0385"
+       "0.05",
+       "0.0213"
       ],
       [
-       "0.02",
-       "0.0196"
+       "0.025",
+       "0.0106"
       ],
       [
-       "0.01",
-       "9.90 × 10⁻³"
+       "0.0125",
+       "5.27 × 10⁻³"
       ]
      ]
     }
@@ -14689,9 +15136,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed ratios: 1.93, 1.96, 1.98.",
-   "moral": "Small errors are not enough. Watch how fast they shrink.",
-   "seed": "vnvfables-v1:u2:order#0",
+   "explanation": "Computed ratios: 2.02, 2.01, 2.01.",
+   "moral": "A convergence study checks the code against its own mathematics.",
+   "seed": "vnvfables-v1:u2:order#1",
    "serial": 52,
    "puzzleVersion": 1
   },
@@ -14703,7 +15150,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 4,
    "context": {
     "kind": "table",
-    "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+    "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
     "table": {
      "head": [
       "h",
@@ -14711,20 +15158,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "0.0741"
+       "0.1",
+       "0.0429"
       ],
       [
-       "0.04",
-       "0.0385"
+       "0.05",
+       "0.0213"
       ],
       [
-       "0.02",
-       "0.0196"
+       "0.025",
+       "0.0106"
       ],
       [
-       "0.01",
-       "9.90 × 10⁻³"
+       "0.0125",
+       "5.27 × 10⁻³"
       ]
      ]
     }
@@ -14747,9 +15194,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Observed order = log₂(error ratio). Computed: 0.95, 0.97, 0.99.",
-   "moral": "Small errors are not enough. Watch how fast they shrink.",
-   "seed": "vnvfables-v1:u2:order#0",
+   "explanation": "Observed order = log₂(error ratio). Computed: 1.01, 1.01, 1.00.",
+   "moral": "A convergence study checks the code against its own mathematics.",
+   "seed": "vnvfables-v1:u2:order#1",
    "serial": 53,
    "puzzleVersion": 1
   },
@@ -14761,7 +15208,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 4,
    "context": {
     "kind": "table",
-    "title": "A code approximates the derivative of 1/x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
+    "title": "A code approximates the derivative of sin x at x = 1 with the central difference (f(x + h) − f(x − h))/(2h), which claims second-order accuracy. The team compares with the exact derivative and records the absolute error as h is halved.",
     "table": {
      "head": [
       "h",
@@ -14769,20 +15216,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "0.0741"
+       "0.1",
+       "0.0429"
       ],
       [
-       "0.04",
-       "0.0385"
+       "0.05",
+       "0.0213"
       ],
       [
-       "0.02",
-       "0.0196"
+       "0.025",
+       "0.0106"
       ],
       [
-       "0.01",
-       "9.90 × 10⁻³"
+       "0.0125",
+       "5.27 × 10⁻³"
       ]
      ]
     }
@@ -14802,9 +15249,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the code used the one-sided difference (f(x + h) − f(x))/h instead of the central one. With the fix, the computed orders are 2.01, 2.00, 2.00.",
-   "moral": "Small errors are not enough. Watch how fast they shrink.",
-   "seed": "vnvfables-v1:u2:order#0",
+   "explanation": "A smooth test problem should show order 2. Order 1 points to a bug: here the code used the one-sided difference (f(x + h) − f(x))/h instead of the central one. With the fix, the computed orders are 2.00, 2.00, 2.00.",
+   "moral": "A convergence study checks the code against its own mathematics.",
+   "seed": "vnvfables-v1:u2:order#1",
    "serial": 54,
    "puzzleVersion": 1
   },
@@ -16760,20 +17207,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "3.46 × 10⁻⁵"
+       "0.1",
+       "8.30 × 10⁻⁵"
       ],
       [
-       "0.04",
-       "2.23 × 10⁻⁶"
+       "0.05",
+       "5.41 × 10⁻⁶"
       ],
       [
-       "0.02",
-       "1.41 × 10⁻⁷"
+       "0.025",
+       "3.44 × 10⁻⁷"
       ],
       [
-       "0.01",
-       "8.88 × 10⁻⁹"
+       "0.0125",
+       "2.16 × 10⁻⁸"
       ]
      ]
     }
@@ -16796,9 +17243,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Computed orders: 3.96, 3.98, 3.99.",
+   "explanation": "Computed orders: 3.94, 3.98, 3.99.",
    "moral": "Verification can clear the code. Only validation can clear the model.",
-   "seed": "vnvfables-v1:u1:capstone#3",
+   "seed": "vnvfables-v1:u1:capstone#0",
    "serial": 94,
    "puzzleVersion": 1
   },
@@ -16819,20 +17266,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "3.46 × 10⁻⁵"
+       "0.1",
+       "8.30 × 10⁻⁵"
       ],
       [
-       "0.04",
-       "2.23 × 10⁻⁶"
+       "0.05",
+       "5.41 × 10⁻⁶"
       ],
       [
-       "0.02",
-       "1.41 × 10⁻⁷"
+       "0.025",
+       "3.44 × 10⁻⁷"
       ],
       [
-       "0.01",
-       "8.88 × 10⁻⁹"
+       "0.0125",
+       "2.16 × 10⁻⁸"
       ]
      ]
     }
@@ -16851,7 +17298,7 @@ window.VNVFABLES_BANK = {
    "answer": 0,
    "explanation": "Computed: order 4, which is what the method promises. The code does what it claims.",
    "moral": "Verification can clear the code. Only validation can clear the model.",
-   "seed": "vnvfables-v1:u1:capstone#3",
+   "seed": "vnvfables-v1:u1:capstone#0",
    "serial": 95,
    "puzzleVersion": 1
   },
@@ -16872,20 +17319,20 @@ window.VNVFABLES_BANK = {
      ],
      "rows": [
       [
-       "0.08",
-       "3.46 × 10⁻⁵"
+       "0.1",
+       "8.30 × 10⁻⁵"
       ],
       [
-       "0.04",
-       "2.23 × 10⁻⁶"
+       "0.05",
+       "5.41 × 10⁻⁶"
       ],
       [
-       "0.02",
-       "1.41 × 10⁻⁷"
+       "0.025",
+       "3.44 × 10⁻⁷"
       ],
       [
-       "0.01",
-       "8.88 × 10⁻⁹"
+       "0.0125",
+       "2.16 × 10⁻⁸"
       ]
      ]
     }
@@ -16910,7 +17357,7 @@ window.VNVFABLES_BANK = {
    "answer": 2,
    "explanation": "Computed: the code passes verification, so it solves its equation right; but that equation, the small-angle model, gives 2.837 s whatever the step, 7.3% short at 60°. The full equation has sin θ, not θ.",
    "moral": "Verification can clear the code. Only validation can clear the model.",
-   "seed": "vnvfables-v1:u1:capstone#3",
+   "seed": "vnvfables-v1:u1:capstone#0",
    "serial": 96,
    "puzzleVersion": 1
   },
@@ -17264,7 +17711,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 7,
    "context": {
     "kind": "table",
-    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
     "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
     "table": {
      "head": [
@@ -17274,19 +17721,19 @@ window.VNVFABLES_BANK = {
      "rows": [
       [
        "2",
-       "0.592"
+       "0.875"
       ],
       [
        "1",
-       "0.297"
+       "0.437"
       ],
       [
        "0.5",
-       "0.149"
+       "0.218"
       ],
       [
        "0.25",
-       "0.0746"
+       "0.109"
       ]
      ]
     }
@@ -17309,9 +17756,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Computed orders: 0.99, 1.00, 1.00.",
+   "explanation": "Computed orders: 1.00, 1.00, 1.00.",
    "moral": "When verification fails, fix the code before you blame the model.",
-   "seed": "vnvfables-v1:u4:capstone#0",
+   "seed": "vnvfables-v1:u4:capstone#2",
    "serial": 103,
    "puzzleVersion": 1
   },
@@ -17323,7 +17770,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 7,
    "context": {
     "kind": "table",
-    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
     "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
     "table": {
      "head": [
@@ -17333,19 +17780,19 @@ window.VNVFABLES_BANK = {
      "rows": [
       [
        "2",
-       "0.592"
+       "0.875"
       ],
       [
        "1",
-       "0.297"
+       "0.437"
       ],
       [
        "0.5",
-       "0.149"
+       "0.218"
       ],
       [
        "0.25",
-       "0.0746"
+       "0.109"
       ]
      ]
     }
@@ -17362,9 +17809,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed: order 1, not 2. The fixed code shows 2.06, 2.03, 2.01.",
+   "explanation": "Computed: order 1, not 2. The fixed code shows 2.04, 2.02, 2.01.",
    "moral": "When verification fails, fix the code before you blame the model.",
-   "seed": "vnvfables-v1:u4:capstone#0",
+   "seed": "vnvfables-v1:u4:capstone#2",
    "serial": 104,
    "puzzleVersion": 1
   },
@@ -17376,7 +17823,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 7,
    "context": {
     "kind": "table",
-    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.05 per second, starting at 380 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
+    "title": "A code models a warm block cooling in a room with Newton’s law of cooling, dT/dt = −k(T − 300 K), k = 0.04 per second, starting at 400 K, with Heun’s method in steps of dt. The team checks it against the exact solution of that equation at t = 60 s (absolute error, in kelvin), then against a lab measurement.",
     "note": "The lab measurement here is synthetic: the exact solution of the same equation, so the model is right.",
     "table": {
      "head": [
@@ -17386,26 +17833,26 @@ window.VNVFABLES_BANK = {
      "rows": [
       [
        "2",
-       "0.592"
+       "0.875"
       ],
       [
        "1",
-       "0.297"
+       "0.437"
       ],
       [
        "0.5",
-       "0.149"
+       "0.218"
       ],
       [
        "0.25",
-       "0.0746"
+       "0.109"
       ]
      ]
     }
    },
    "label": "Capstone",
    "kind": "pick",
-   "prompt": "At 60 s the production run (dt = 5 s) reads 302.53 K, but the lab measures 303.98 K. What is the most likely cause?",
+   "prompt": "At 60 s the production run (dt = 5 s) reads 306.87 K, but the lab measures 309.07 K. What is the most likely cause?",
    "choices": [
     {
      "label": "A bug in the code"
@@ -17421,9 +17868,9 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 304.14 K, within 0.15 K of the lab.",
+   "explanation": "Verification failed first, so suspect the code: here the corrector reused the starting slope. Computed: with the fix, the same dt = 5 s run reads 309.24 K, within 0.17 K of the lab.",
    "moral": "When verification fails, fix the code before you blame the model.",
-   "seed": "vnvfables-v1:u4:capstone#0",
+   "seed": "vnvfables-v1:u4:capstone#2",
    "serial": 105,
    "puzzleVersion": 1
   }

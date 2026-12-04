@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the VnVFables puzzle bank: node tools/build-bank.js
 //
-// Daily puzzles start on Monday 2026-12-07 and run 13 weeks. Every daily puzzle is one object
+// Daily puzzles start on Friday 2026-12-04 with a Friday-to-Sunday launch week, then run 13 full
+// weeks from Monday 2026-12-07. Every daily puzzle is one object
 // (a scenario, a short piece of code with its tests, a table of results, or a repo history) with
 // three questions about it, answered in turn. The week climbs:
 //   Monday     verification or validation?      Thursday  order of accuracy
@@ -23,7 +24,8 @@ const { join } = require('node:path');
 const Fables = require('../fables-core/fables.js');
 
 const SEED = 'vnvfables-v1';
-const FIRST_DAY = '2026-12-07'; // launch day, a Monday
+const FIRST_DAY = '2026-12-04'; // launch day, a Friday: the launch week is Friday to Sunday
+const FIRST_MONDAY = '2026-12-07'; // full weeks start here
 const WEEKS = 13;
 const UNLIMITED_OBJECTS = 5; // per theme, three questions each
 const ROOT = join(__dirname, '..');
@@ -89,18 +91,23 @@ function difficultyOf(p) {
 }
 
 function build() {
-  const days = [];
+  // The launch week: the seed week's Friday, Saturday and Sunday. The seed week's Monday to
+  // Thursday open the first full week, whose Friday to Sunday are new.
+  const LAUNCH = [4, 5, 6];
+  const days = LAUNCH.map((i) => ({ theme: THEMES[i], seed: `${SEED}:launch:${THEMES[i]}`, pick: WEEK1[i] }));
   for (let w = 0; w < WEEKS; w++) {
-    THEMES.forEach((theme, i) => days.push({ theme, seed: `${SEED}:w${w}:${theme}`, variant: Math.max(0, w - 1), ...(w === 0 && { pick: WEEK1[i] }) }));
+    THEMES.forEach((theme, i) => days.push({ theme, seed: `${SEED}:w${w}:${theme}`, variant: w + 1, ...(w === 0 && !LAUNCH.includes(i) && { pick: WEEK1[i] }) }));
   }
   const unlimited = [];
   for (let k = 0; k < UNLIMITED_OBJECTS; k++) for (const theme of THEMES) unlimited.push({ theme, seed: `${SEED}:u${k}:${theme}`, variant: WEEKS + k });
   const got = compute({ days, unlimited });
 
   const daily = [];
+  got.days.slice(0, LAUNCH.length).forEach((p, i) => daily.push({ ...p, ...difficultyOf(p), capstone: p.level === 7, date: Fables.addDays(FIRST_DAY, i) }));
+  const full = got.days.slice(LAUNCH.length);
   for (let w = 0; w < WEEKS; w++) {
-    const week = got.days.slice(w * 7, w * 7 + 7).map((p) => ({ ...p, ...difficultyOf(p), capstone: p.level === 7 }));
-    for (const day of Fables.planWeek(week, Fables.addDays(FIRST_DAY, 7 * w))) daily.push(day);
+    const week = full.slice(w * 7, w * 7 + 7).map((p) => ({ ...p, ...difficultyOf(p), capstone: p.level === 7 }));
+    for (const day of Fables.planWeek(week, Fables.addDays(FIRST_MONDAY, 7 * w))) daily.push(day);
   }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `vnv-d-${String(d.serial).padStart(4, '0')}`;
@@ -142,7 +149,7 @@ function committedBank() {
   }
 }
 
-module.exports = { build, compute, clarityProblems, committedBank, FIRST_DAY, THEMES, CONCEPT_LABELS, LEVEL_LABELS };
+module.exports = { build, compute, clarityProblems, committedBank, FIRST_DAY, FIRST_MONDAY, THEMES, CONCEPT_LABELS, LEVEL_LABELS };
 
 if (require.main === module) {
   const bank = build();

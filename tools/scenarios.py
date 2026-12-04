@@ -876,7 +876,7 @@ def order_parts(r, claimed, errs, case, fixed_orders=None, bug_text='', bad_word
     if case == 'ok':
         assert k == claimed, (k, claimed)
     else:
-        assert k < claimed, (k, claimed)
+        need(k < claimed, 'the bug cannot show on this problem')  # e.g. end-point weights when f is 0 at both ends
         assert fixed_orders and all(abs(p - claimed) <= 0.15 for p in fixed_orders), fixed_orders
     factors = ['1 (no change)', '2', '4', '8'] if k <= 3 else ['2', '4', '8', '16']
     orders_ = ['1', '2', '3', '4']
