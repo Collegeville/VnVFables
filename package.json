@@ -1,0 +1,17 @@
+{
+  "name": "vnvfables",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VnVFables: verification and validation, can you trust what the code produced?",
+  "license": "MIT",
+  "author": "Michael A. Heroux",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bank": "node tools/build-bank.js",
+    "site": "node tools/build-site.js",
+    "icon": "node ../FablesCore/tools/make-icon.js icon.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

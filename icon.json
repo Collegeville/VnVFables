@@ -1,0 +1,10 @@
+{
+ "color": "#a21caf",
+ "accent": "#fbbf24",
+ "out": "icons",
+ "alt": "VnVFables icon: two interlocking check marks, one in amber",
+ "symbol": [
+  { "poly": [[0.16, 0.50], [0.25, 0.41], [0.36, 0.52], [0.58, 0.28], [0.67, 0.37], [0.36, 0.70]], "fill": "paper" },
+  { "poly": [[0.36, 0.60], [0.45, 0.51], [0.56, 0.62], [0.75, 0.40], [0.84, 0.49], [0.56, 0.80]], "fill": "accent" }
+ ]
+}

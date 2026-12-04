@@ -1,0 +1,386 @@
+{
+  "game": "VnVFables",
+  "week": 1,
+  "puzzleVersion": 1,
+  "puzzles": [
+    {
+      "day": "Monday",
+      "theme": "Verification or validation?",
+      "object": {
+        "kind": "scenario",
+        "text": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "They ran the code on a problem with a known exact answer and compared. Verification or validation?",
+          "choices": [
+            "Verification",
+            "Validation"
+          ],
+          "answer": 0,
+          "explain": "Comparing to a known exact solution checks that the code solves its equations correctly. That is verification."
+        },
+        {
+          "label": "b",
+          "question": "They heated a real rod in the lab and compared thermocouple readings to the simulation. Verification or validation?",
+          "choices": [
+            "Verification",
+            "Validation"
+          ],
+          "answer": 1,
+          "explain": "Comparing to measurements of the real world checks whether the equations describe the rod. That is validation."
+        },
+        {
+          "label": "c",
+          "question": "They halved the grid spacing and checked that the error shrank as the method promises. Verification or validation?",
+          "choices": [
+            "Verification",
+            "Validation"
+          ],
+          "answer": 0,
+          "explain": "A convergence study checks the code against the mathematics of its own method, with no lab data involved. That is verification."
+        }
+      ],
+      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
+    },
+    {
+      "day": "Tuesday",
+      "theme": "Reproducibility",
+      "object": {
+        "kind": "code",
+        "text": "One million random numbers between 0 and 1 (seed 2026) are added up twice: once by a single thread, left to right, and once by 4 threads that each total a quarter, then combine their four totals. No line of code changed between the runs.",
+        "code": "serial   = sum(x)                      # one running total\nthreaded = sum(sum(q) for q in quarters(x))  # 4 running totals"
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "In float32, about how big is the relative difference between the two answers?",
+          "choices": [
+            "10⁻²",
+            "10⁻⁵",
+            "10⁻⁸",
+            "10⁻¹¹"
+          ],
+          "answer": 1,
+          "explain": "Computed: serial 499667.25, threaded 499677.72, relative difference 2.1e-05. Floating-point addition is not associative, so a different order gives a different rounding."
+        },
+        {
+          "label": "b",
+          "question": "Same data, same two orders, in float64. About how big is the relative difference now?",
+          "choices": [
+            "10⁻⁸",
+            "10⁻¹¹",
+            "10⁻¹⁴",
+            "10⁻¹⁷"
+          ],
+          "answer": 2,
+          "explain": "Computed: relative difference 9.2e-15. Float64 shrinks the gap a lot, but the runs still disagree in the last digits."
+        },
+        {
+          "label": "c",
+          "question": "In float32, which run is closer to the exact sum?",
+          "choices": [
+            "The serial run",
+            "The 4-thread run",
+            "They are equally close"
+          ],
+          "answer": 1,
+          "explain": "Computed relative errors: serial 1.9e-05, threaded 1.9e-06. Four shorter running totals each lose less, so the run that 'changed' is actually the better one."
+        }
+      ],
+      "moral": "Two runs that disagree are not proof of a bug, and the old answer is not automatically the right one."
+    },
+    {
+      "day": "Wednesday",
+      "theme": "Which test catches it?",
+      "object": {
+        "kind": "code",
+        "text": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+        "code": "def trapezoid(f, a, b, n):\n    x = np.linspace(a, b, n)\n    h = (b - a) / n\n    y = f(x)\n    return h * (y.sum() - 0.5 * (y[0] + y[-1]))",
+        "tests": [
+          "Integrate f(x) = 0 on [0, 1] with n = 1001; expect 0 within 10⁻⁶",
+          "Integrate f(x) = x on [0, 1] with n = 101; expect 0.5 within 10⁻⁶",
+          "Check the result is a finite number for f(x) = sin(x) on [0, π]",
+          "Integrate f(x) = 1 on [0, 1] with n = 1001; expect 1 within 10⁻²"
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "Tap the line with the bug.",
+          "choices": [
+            "x = np.linspace(a, b, n)",
+            "h = (b - a) / n",
+            "y = f(x)",
+            "return h * (...)"
+          ],
+          "answer": 1,
+          "explain": "n points make n − 1 intervals, so h should be (b − a) / (n − 1)."
+        },
+        {
+          "label": "b",
+          "question": "Which test fails, and so catches the bug?",
+          "choices": [
+            "A: f = 0",
+            "B: f = x",
+            "C: finite result",
+            "D: f = 1, loose tolerance"
+          ],
+          "answer": 1,
+          "explain": "Computed: test B returns 0.495050 instead of 0.5. Test A passes because any step size times zero is zero; test C only checks the answer is a number."
+        },
+        {
+          "label": "c",
+          "question": "Test D also exercises the bug. About how big is its error?",
+          "choices": [
+            "10⁻³",
+            "10⁻⁶",
+            "10⁻⁹",
+            "10⁻¹²"
+          ],
+          "answer": 0,
+          "explain": "Computed: 0.999001, an error of 1.0e-03. That is under the 10⁻² tolerance, so the test passes and hides the bug."
+        }
+      ],
+      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
+    },
+    {
+      "day": "Thursday",
+      "theme": "Order of accuracy",
+      "object": {
+        "kind": "table",
+        "text": "A solver for −u″ = f on [0, 1] uses the standard 3-point stencil and claims second-order accuracy. To verify it, the team manufactured a solution: they chose u = sin(πx), so f = π² sin(πx), and measured the maximum error as the grid spacing h is halved.",
+        "table": [
+          {
+            "h": "1/10",
+            "max_error": "3.54e-02"
+          },
+          {
+            "h": "1/20",
+            "max_error": "1.70e-02"
+          },
+          {
+            "h": "1/40",
+            "max_error": "8.43e-03"
+          },
+          {
+            "h": "1/80",
+            "max_error": "4.17e-03"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "Each time h is halved, the error shrinks by about what factor?",
+          "choices": [
+            "1 (no change)",
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": 1,
+          "explain": "Computed ratios: 2.08, 2.02, 2.02."
+        },
+        {
+          "label": "b",
+          "question": "So the observed order of accuracy is about:",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "Observed order = log₂(error ratio). Computed: 1.06, 1.01, 1.01."
+        },
+        {
+          "label": "c",
+          "question": "Does the code pass verification of its second-order claim?",
+          "choices": [
+            "Yes",
+            "No, something in the code is wrong",
+            "No, the manufactured solution was a bad choice"
+          ],
+          "answer": 1,
+          "explain": "A smooth manufactured solution should show order 2. Order 1 points to a bug: here the source term was evaluated half a cell off. With the fix, the computed orders are 2.01, 2.00, 2.00."
+        }
+      ],
+      "moral": "Small errors are not enough. Watch how fast they shrink."
+    },
+    {
+      "day": "Friday",
+      "theme": "Validation",
+      "object": {
+        "kind": "scenario",
+        "text": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles. (In this puzzle the 'measurements' are the exact period of an ideal swinging pendulum, computed to 30 digits.)"
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "Released from 10°, does the model match the measured period to within 1%?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Computed: the model is short by 0.19%."
+        },
+        {
+          "label": "b",
+          "question": "Released from 90°, about how far off is the model?",
+          "choices": [
+            "0.2%",
+            "2%",
+            "20%",
+            "200%"
+          ],
+          "answer": 2,
+          "explain": "Computed: the model is short by 18.0%."
+        },
+        {
+          "label": "c",
+          "question": "Past about what release angle does the model miss by more than 1%?",
+          "choices": [
+            "5°",
+            "23°",
+            "60°",
+            "120°"
+          ],
+          "answer": 1,
+          "explain": "Computed: the error reaches 1% at 22.8°. The code is right; the model's range of validity ends there."
+        }
+      ],
+      "moral": "A verified code is only valid inside the range where its model was checked against reality."
+    },
+    {
+      "day": "Saturday",
+      "theme": "Provenance",
+      "object": {
+        "kind": "table",
+        "text": "Figure 3 in a preprint carries this stamp in its metadata: made 2026-03-12, numpy 2.0.1. It shows the average of 10,000 random samples. Here is the repository history (lockfile numpy version, and whether the run script records its random seed). Assume the figure came from a clean checkout of one of these commits.",
+        "table": [
+          {
+            "commit": "4e1a9c2",
+            "date": "2026-03-02",
+            "numpy": "1.26.4",
+            "seed_logged": false
+          },
+          {
+            "commit": "b7d03f5",
+            "date": "2026-03-09",
+            "numpy": "2.0.1",
+            "seed_logged": false
+          },
+          {
+            "commit": "c91e6a8",
+            "date": "2026-03-16",
+            "numpy": "2.0.1",
+            "seed_logged": true
+          }
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "Which commit could have produced Figure 3?",
+          "choices": [
+            "4e1a9c2",
+            "b7d03f5",
+            "c91e6a8"
+          ],
+          "answer": 1,
+          "explain": "4e1a9c2 pins numpy 1.26.4, and c91e6a8 did not exist yet on 2026-03-12. Only b7d03f5 fits both the date and the version."
+        },
+        {
+          "label": "b",
+          "question": "Can you regenerate Figure 3 exactly, bit for bit?",
+          "choices": [
+            "Yes, the commit and versions are known",
+            "No, the random seed was not recorded",
+            "Only on the original machine"
+          ],
+          "answer": 1,
+          "explain": "At b7d03f5 the script did not log its seed, so the 10,000 samples cannot be redrawn. You can rerun it and check the result is statistically consistent, but not identical."
+        },
+        {
+          "label": "c",
+          "question": "Which one addition to the figure stamp would have answered part a on its own?",
+          "choices": [
+            "The author's name",
+            "The commit hash",
+            "The plotting library",
+            "The figure size"
+          ],
+          "answer": 1,
+          "explain": "With the commit hash in the stamp, no detective work is needed. Record the commit, the environment and the seed with every result."
+        }
+      ],
+      "moral": "If a result can't say where it came from, you can't check it."
+    },
+    {
+      "day": "Sunday",
+      "theme": "Capstone: verified, but valid?",
+      "object": {
+        "kind": "table",
+        "text": "A code models a hot steel block cooling in a room with Newton's law of cooling, dT/dt = −k(T − 300 K), k = 0.01 per second, starting at 900 K, solved with forward Euler. The team checks it against the exact solution of that same equation at t = 60 s, then against a lab measurement.",
+        "table": [
+          {
+            "dt (s)": "4",
+            "error at 60 s (K)": "4.04"
+          },
+          {
+            "dt (s)": "2",
+            "error at 60 s (K)": "2.00"
+          },
+          {
+            "dt (s)": "1",
+            "error at 60 s (K)": "0.99"
+          },
+          {
+            "dt (s)": "0.5",
+            "error at 60 s (K)": "0.50"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "question": "What is the observed order of accuracy?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "Computed orders: 1.02, 1.01, 1.00."
+        },
+        {
+          "label": "b",
+          "question": "Forward Euler is a first-order method. Does the code pass verification?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Order 1 is exactly what forward Euler promises. Unlike Thursday's solver, this code does what it claims."
+        },
+        {
+          "label": "c",
+          "question": "At 60 s the model reads 629 K but the lab measures 535 K. What is the most likely cause?",
+          "choices": [
+            "A bug in the Euler code",
+            "The time step is too large",
+            "The model is missing physics",
+            "Roundoff error"
+          ],
+          "answer": 2,
+          "explain": "Verification ruled out the code, and even the exact solution of the model is 94 K too hot. At 900 K a block also loses heat by radiation, which grows like T⁴. (Here the 'lab' is that fuller model, solved to high accuracy.)"
+        }
+      ],
+      "moral": "Verification can clear the code. Only validation can clear the model."
+    }
+  ]
+}
