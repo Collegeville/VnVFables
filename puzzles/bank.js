@@ -14,20 +14,49 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.38,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 4
    },
    "seed": "vnvfables-v1:launch:validation#0",
    "parts": [
     {
      "id": "vnv-d-0001a",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal swinging pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "10°",
+         "2.006",
+         "2.010"
+        ],
+        [
+         "30°",
+         "2.006",
+         "2.041"
+        ],
+        [
+         "60°",
+         "2.006",
+         "2.153"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -42,14 +71,43 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is short by 0.19%."
+     "explanation": "Computed: 2.006 s against 2.010 s, so the model is short by 0.19%."
     },
     {
      "id": "vnv-d-0001b",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal swinging pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "10°",
+         "2.006",
+         "2.010"
+        ],
+        [
+         "30°",
+         "2.006",
+         "2.041"
+        ],
+        [
+         "60°",
+         "2.006",
+         "2.153"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -70,14 +128,43 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the model is short by 18.0%."
+     "explanation": "Computed: 2.006 s against 2.368 s, so the model is short by 15.3% of the measurement."
     },
     {
      "id": "vnv-d-0001c",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal swinging pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "10°",
+         "2.006",
+         "2.010"
+        ],
+        [
+         "30°",
+         "2.006",
+         "2.041"
+        ],
+        [
+         "60°",
+         "2.006",
+         "2.153"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -98,11 +185,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 1% at 22.8°. The code is right; the model’s range of validity ends there.",
+     "explanation": "Computed: the error is 0.19% at 10° and 1.7% at 30°, and it reaches 1% at 22.9°. The code is right; the model’s range of validity ends there.",
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0002",
@@ -974,20 +1061,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w0:validation#0",
    "parts": [
     {
      "id": "vnv-d-0008a",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.38 s",
+         "3.728",
+         "3.709"
+        ],
+        [
+         "0.56 s",
+         "5.494",
+         "5.433"
+        ],
+        [
+         "0.9 s",
+         "8.829",
+         "8.583"
+        ],
+        [
+         "4.2 s",
+         "41.20",
+         "26.38"
+        ],
+        [
+         "20 s",
+         "196.2",
+         "30.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -1002,14 +1123,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.51%."
+     "explanation": "Computed: 3.728 m/s against 3.709 m/s, so the model is over by 0.51%."
     },
     {
      "id": "vnv-d-0008b",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.38 s",
+         "3.728",
+         "3.709"
+        ],
+        [
+         "0.56 s",
+         "5.494",
+         "5.433"
+        ],
+        [
+         "0.9 s",
+         "8.829",
+         "8.583"
+        ],
+        [
+         "4.2 s",
+         "41.20",
+         "26.38"
+        ],
+        [
+         "20 s",
+         "196.2",
+         "30.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -1030,14 +1185,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the model is off by 554%."
+     "explanation": "Computed: 196.2 m/s against 30.00 m/s, so the model is over by 554% of the measurement."
     },
     {
      "id": "vnv-d-0008c",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.38 s",
+         "3.728",
+         "3.709"
+        ],
+        [
+         "0.56 s",
+         "5.494",
+         "5.433"
+        ],
+        [
+         "0.9 s",
+         "8.829",
+         "8.583"
+        ],
+        [
+         "4.2 s",
+         "41.20",
+         "26.38"
+        ],
+        [
+         "20 s",
+         "196.2",
+         "30.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -1058,11 +1247,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 0.751 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-     "moral": "Verification says the code is right; validation says where the model is."
+     "explanation": "Computed: the error is 1.1% at 0.56 s and 2.9% at 0.9 s, and it reaches 2% at 0.751 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0009",
@@ -1950,20 +2139,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w1:validation#0",
    "parts": [
     {
      "id": "vnv-d-0015a",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.8 hours",
+         "22,860",
+         "22,780"
+        ],
+        [
+         "5.7 hours",
+         "48,880",
+         "48,460"
+        ],
+        [
+         "9.1 hours",
+         "190,500",
+         "183,600"
+        ],
+        [
+         "14 hours",
+         "1,352,000",
+         "1,065,000"
+        ],
+        [
+         "20 hours",
+         "14,900,000",
+         "3,745,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -1978,14 +2201,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.36%."
+     "explanation": "Computed: 22,860 cells per mL against 22,780 cells per mL, so the model is over by 0.36%."
     },
     {
      "id": "vnv-d-0015b",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.8 hours",
+         "22,860",
+         "22,780"
+        ],
+        [
+         "5.7 hours",
+         "48,880",
+         "48,460"
+        ],
+        [
+         "9.1 hours",
+         "190,500",
+         "183,600"
+        ],
+        [
+         "14 hours",
+         "1,352,000",
+         "1,065,000"
+        ],
+        [
+         "20 hours",
+         "14,900,000",
+         "3,745,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -2006,14 +2263,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 298%."
+     "explanation": "Computed: 14,900,000 cells per mL against 3,745,000 cells per mL, so the model is over by 298% of the measurement."
     },
     {
      "id": "vnv-d-0015c",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.8 hours",
+         "22,860",
+         "22,780"
+        ],
+        [
+         "5.7 hours",
+         "48,880",
+         "48,460"
+        ],
+        [
+         "9.1 hours",
+         "190,500",
+         "183,600"
+        ],
+        [
+         "14 hours",
+         "1,352,000",
+         "1,065,000"
+        ],
+        [
+         "20 hours",
+         "14,900,000",
+         "3,745,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -2034,11 +2325,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 7.61 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "explanation": "Computed: the error is 0.88% at 5.7 hours and 3.7% at 9.1 hours, and it reaches 2% at 7.61 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0016",
@@ -2894,20 +3185,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w2:validation#2",
    "parts": [
     {
      "id": "vnv-d-0022a",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "8.4 L/mol",
+         "2.969",
+         "2.933"
+        ],
+        [
+         "7.5 L/mol",
+         "3.326",
+         "3.280"
+        ],
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "1.9 L/mol",
+         "13.13",
+         "12.42"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -2922,14 +3247,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the ideal gas law is off by 1.2%."
+     "explanation": "Computed: 2.969 bar against 2.933 bar, so the ideal gas law is over by 1.2%."
     },
     {
      "id": "vnv-d-0022b",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "8.4 L/mol",
+         "2.969",
+         "2.933"
+        ],
+        [
+         "7.5 L/mol",
+         "3.326",
+         "3.280"
+        ],
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "1.9 L/mol",
+         "13.13",
+         "12.42"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -2950,14 +3309,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the ideal gas law is off by 24.8%."
+     "explanation": "Computed: 49.89 bar against 39.98 bar, so the ideal gas law is over by 24.8% of the measurement."
     },
     {
      "id": "vnv-d-0022c",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "8.4 L/mol",
+         "2.969",
+         "2.933"
+        ],
+        [
+         "7.5 L/mol",
+         "3.326",
+         "3.280"
+        ],
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "1.9 L/mol",
+         "13.13",
+         "12.42"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -2978,11 +3371,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "explanation": "Computed: the error is 1.4% at 7.5 L/mol and 3.1% at 3.4 L/mol, and it reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0023",
@@ -3884,25 +4277,59 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
-   "seed": "vnvfables-v1:w3:validation#0",
+   "seed": "vnvfables-v1:w3:validation#1",
    "parts": [
     {
      "id": "vnv-d-0029a",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "26°",
+         "2.006",
+         "2.032"
+        ],
+        [
+         "33°",
+         "2.006",
+         "2.048"
+        ],
+        [
+         "73°",
+         "2.006",
+         "2.231"
+        ],
+        [
+         "100°",
+         "2.006",
+         "2.472"
+        ],
+        [
+         "135°",
+         "2.006",
+         "3.065"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "Released from 64°, does the model match the measured period to within 2%?",
+     "prompt": "Released from 26°, does the model match the measured period to within 5%?",
      "choices": [
       {
        "label": "Yes"
@@ -3911,68 +4338,136 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 8.4%."
+     "answer": 0,
+     "explanation": "Computed: 2.006 s against 2.032 s, so the model is short by 1.3%."
     },
     {
      "id": "vnv-d-0029b",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "26°",
+         "2.006",
+         "2.032"
+        ],
+        [
+         "33°",
+         "2.006",
+         "2.048"
+        ],
+        [
+         "73°",
+         "2.006",
+         "2.231"
+        ],
+        [
+         "100°",
+         "2.006",
+         "2.472"
+        ],
+        [
+         "135°",
+         "2.006",
+         "3.065"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Released from 90°, about how far off is the model, relative to the measured period?",
+     "prompt": "Released from 135°, about how far off is the model, relative to the measured period?",
      "choices": [
       {
-       "label": "0.2%"
+       "label": "0.5%"
       },
       {
-       "label": "2%"
+       "label": "5%"
       },
       {
-       "label": "20%"
+       "label": "50%"
       },
       {
-       "label": "200%"
+       "label": "500%"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the model is off by 18.0%."
+     "explanation": "Computed: 2.006 s against 3.065 s, so the model is short by 34.6% of the measurement."
     },
     {
      "id": "vnv-d-0029c",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "26°",
+         "2.006",
+         "2.032"
+        ],
+        [
+         "33°",
+         "2.006",
+         "2.048"
+        ],
+        [
+         "73°",
+         "2.006",
+         "2.231"
+        ],
+        [
+         "100°",
+         "2.006",
+         "2.472"
+        ],
+        [
+         "135°",
+         "2.006",
+         "3.065"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 5%?",
      "choices": [
       {
-       "label": "6°"
+       "label": "10°"
       },
       {
-       "label": "13°"
+       "label": "21°"
       },
       {
-       "label": "32°"
+       "label": "51°"
       },
       {
-       "label": "80°"
+       "label": "128°"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
-     "moral": "A verified code is only valid inside the range where its model was checked against reality."
+     "explanation": "Computed: the error is 2.1% at 33° and 10.1% at 73°, and it reaches 5% at 51.3°. The code is right; the model’s range of validity ends there.",
+     "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0030",
@@ -4869,20 +5364,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w4:validation#0",
    "parts": [
     {
      "id": "vnv-d-0036a",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.56 s",
+         "5.494",
+         "5.466"
+        ],
+        [
+         "0.73 s",
+         "7.161",
+         "7.101"
+        ],
+        [
+         "1.6 s",
+         "15.70",
+         "15.09"
+        ],
+        [
+         "4 s",
+         "39.24",
+         "31.61"
+        ],
+        [
+         "10 s",
+         "98.10",
+         "43.86"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -4897,14 +5426,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.50%."
+     "explanation": "Computed: 5.494 m/s against 5.466 m/s, so the model is over by 0.50%."
     },
     {
      "id": "vnv-d-0036b",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.56 s",
+         "5.494",
+         "5.466"
+        ],
+        [
+         "0.73 s",
+         "7.161",
+         "7.101"
+        ],
+        [
+         "1.6 s",
+         "15.70",
+         "15.09"
+        ],
+        [
+         "4 s",
+         "39.24",
+         "31.61"
+        ],
+        [
+         "10 s",
+         "98.10",
+         "43.86"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -4925,14 +5488,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the model is off by 124%."
+     "explanation": "Computed: 98.10 m/s against 43.86 m/s, so the model is over by 124% of the measurement."
     },
     {
      "id": "vnv-d-0036c",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 45 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.56 s",
+         "5.494",
+         "5.466"
+        ],
+        [
+         "0.73 s",
+         "7.161",
+         "7.101"
+        ],
+        [
+         "1.6 s",
+         "15.70",
+         "15.09"
+        ],
+        [
+         "4 s",
+         "39.24",
+         "31.61"
+        ],
+        [
+         "10 s",
+         "98.10",
+         "43.86"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -4953,11 +5550,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 1.13 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "explanation": "Computed: the error is 0.84% at 0.73 s and 4.0% at 1.6 s, and it reaches 2% at 1.13 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0037",
@@ -5830,25 +6427,59 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
-   "seed": "vnvfables-v1:w5:validation#0",
+   "seed": "vnvfables-v1:w5:validation#2",
    "parts": [
     {
      "id": "vnv-d-0043a",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.3 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.7 hours",
+         "15,170",
+         "15,100"
+        ],
+        [
+         "5.5 hours",
+         "26,030",
+         "25,760"
+        ],
+        [
+         "8.8 hours",
+         "70,070",
+         "67,860"
+        ],
+        [
+         "10 hours",
+         "100,400",
+         "95,850"
+        ],
+        [
+         "12 hours",
+         "183,000",
+         "168,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At t = 12 hours, does the model match the measured count to within 5%?",
+     "prompt": "At t = 3.7 hours, does the model match the measured count to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -5857,68 +6488,136 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 101%."
+     "answer": 0,
+     "explanation": "Computed: 15,170 cells per mL against 15,100 cells per mL, so the model is over by 0.51%."
     },
     {
      "id": "vnv-d-0043b",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.3 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.7 hours",
+         "15,170",
+         "15,100"
+        ],
+        [
+         "5.5 hours",
+         "26,030",
+         "25,760"
+        ],
+        [
+         "8.8 hours",
+         "70,070",
+         "67,860"
+        ],
+        [
+         "10 hours",
+         "100,400",
+         "95,850"
+        ],
+        [
+         "12 hours",
+         "183,000",
+         "168,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At t = 20 hours, about how far off is the model, relative to the measured count?",
+     "prompt": "At t = 12 hours, about how far off is the model, relative to the measured count?",
      "choices": [
       {
-       "label": "5%"
+       "label": "0.1%"
       },
       {
-       "label": "50%"
+       "label": "1%"
       },
       {
-       "label": "500%"
+       "label": "10%"
       },
       {
-       "label": "5000%"
+       "label": "100%"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: the model is off by 5506%."
+     "answer": 2,
+     "explanation": "Computed: 183,000 cells per mL against 168,000 cells per mL, so the model is over by 8.9% of the measurement."
     },
     {
      "id": "vnv-d-0043c",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.3 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 2,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "3.7 hours",
+         "15,170",
+         "15,100"
+        ],
+        [
+         "5.5 hours",
+         "26,030",
+         "25,760"
+        ],
+        [
+         "8.8 hours",
+         "70,070",
+         "67,860"
+        ],
+        [
+         "10 hours",
+         "100,400",
+         "95,850"
+        ],
+        [
+         "12 hours",
+         "183,000",
+         "168,000"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 5%?",
+     "prompt": "After about how many hours does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "2.4 hours"
+       "label": "1.5 hours"
       },
       {
-       "label": "6.1 hours"
+       "label": "7.3 hours"
       },
       {
-       "label": "15 hours"
+       "label": "18 hours"
       },
       {
-       "label": "30 hours"
+       "label": "37 hours"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 5% at 6.09 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "explanation": "Computed: the error is 1.1% at 5.5 hours and 3.3% at 8.8 hours, and it reaches 2% at 7.32 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0044",
@@ -6783,25 +7482,59 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
-   "seed": "vnvfables-v1:w6:validation#0",
+   "seed": "vnvfables-v1:w6:validation#1",
    "parts": [
     {
      "id": "vnv-d-0050a",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "3.1 L/mol",
+         "8.046",
+         "7.780"
+        ],
+        [
+         "1.6 L/mol",
+         "15.59",
+         "14.59"
+        ],
+        [
+         "1.2 L/mol",
+         "20.79",
+         "19.02"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At a molar volume of 3.9 L/mol (about 6.4 bar), does the ideal gas law match the measured pressure to within 2%?",
+     "prompt": "At a molar volume of 3.4 L/mol (about 7.3 bar), does the ideal gas law match the measured pressure to within 5%?",
      "choices": [
       {
        "label": "Yes"
@@ -6811,19 +7544,53 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the ideal gas law is off by 1.3%."
+     "explanation": "Computed: 7.336 bar against 7.115 bar, so the ideal gas law is over by 3.1%."
     },
     {
      "id": "vnv-d-0050b",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "3.1 L/mol",
+         "8.046",
+         "7.780"
+        ],
+        [
+         "1.6 L/mol",
+         "15.59",
+         "14.59"
+        ],
+        [
+         "1.2 L/mol",
+         "20.79",
+         "19.02"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At a molar volume of 0.3 L/mol (about 83 bar), about how far off is the ideal gas law, relative to the measured pressure?",
+     "prompt": "At a molar volume of 0.5 L/mol (about 50 bar), about how far off is the ideal gas law, relative to the measured pressure?",
      "choices": [
       {
        "label": "0.02%"
@@ -6839,39 +7606,73 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the ideal gas law is off by 16.1%."
+     "explanation": "Computed: 49.89 bar against 39.98 bar, so the ideal gas law is over by 24.8% of the measurement."
     },
     {
      "id": "vnv-d-0050c",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for methane at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for methane, with textbook constants a = 2.283 bar·L²/mol² and b = 0.04278 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "3.4 L/mol",
+         "7.336",
+         "7.115"
+        ],
+        [
+         "3.1 L/mol",
+         "8.046",
+         "7.780"
+        ],
+        [
+         "1.6 L/mol",
+         "15.59",
+         "14.59"
+        ],
+        [
+         "1.2 L/mol",
+         "20.79",
+         "19.02"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%?",
      "choices": [
       {
-       "label": "0.49 L/mol"
+       "label": "0.86 L/mol"
       },
       {
-       "label": "2.4 L/mol"
+       "label": "2.2 L/mol"
       },
       {
-       "label": "6.1 L/mol"
+       "label": "5.4 L/mol"
       },
       {
-       "label": "12 L/mol"
+       "label": "11 L/mol"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 2.45 L/mol. The ideal gas law is valid only while the molecules are far apart.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "explanation": "Computed: the error is 3.4% at 3.1 L/mol and 6.8% at 1.6 L/mol, and it reaches 5% at 2.15 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0051",
@@ -7752,25 +8553,59 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w7:validation#1",
    "parts": [
     {
      "id": "vnv-d-0057a",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "46°",
+         "2.006",
+         "2.090"
+        ],
+        [
+         "52°",
+         "2.006",
+         "2.114"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "Released from 51°, does the model match the measured period to within 2%?",
+     "prompt": "Released from 52°, does the model match the measured period to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -7780,14 +8615,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the model is off by 5.2%."
+     "explanation": "Computed: 2.006 s against 2.114 s, so the model is short by 5.1%."
     },
     {
      "id": "vnv-d-0057b",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "46°",
+         "2.006",
+         "2.090"
+        ],
+        [
+         "52°",
+         "2.006",
+         "2.114"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -7808,14 +8677,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 18.0%."
+     "explanation": "Computed: 2.006 s against 2.368 s, so the model is short by 15.3% of the measurement."
     },
     {
      "id": "vnv-d-0057c",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "46°",
+         "2.006",
+         "2.090"
+        ],
+        [
+         "52°",
+         "2.006",
+         "2.114"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "90°",
+         "2.006",
+         "2.368"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -7829,18 +8732,18 @@ window.VNVFABLES_BANK = {
        "label": "32°"
       },
       {
-       "label": "80°"
+       "label": "81°"
       },
       {
-       "label": "161°"
+       "label": "162°"
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 32.1°. The code is right; the model’s range of validity ends there.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "explanation": "Computed: the error is 0.84% at 21° and 4.0% at 46°, and it reaches 2% at 32.4°. The code is right; the model’s range of validity ends there.",
+     "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0058",
@@ -8722,20 +9625,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w8:validation#0",
    "parts": [
     {
      "id": "vnv-d-0064a",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.15 s",
+         "1.472",
+         "1.469"
+        ],
+        [
+         "0.38 s",
+         "3.728",
+         "3.685"
+        ],
+        [
+         "0.71 s",
+         "6.965",
+         "6.697"
+        ],
+        [
+         "3.3 s",
+         "32.37",
+         "18.49"
+        ],
+        [
+         "15 s",
+         "147.2",
+         "20.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -8750,14 +9687,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.18%."
+     "explanation": "Computed: 1.472 m/s against 1.469 m/s, so the model is over by 0.18%."
     },
     {
      "id": "vnv-d-0064b",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.15 s",
+         "1.472",
+         "1.469"
+        ],
+        [
+         "0.38 s",
+         "3.728",
+         "3.685"
+        ],
+        [
+         "0.71 s",
+         "6.965",
+         "6.697"
+        ],
+        [
+         "3.3 s",
+         "32.37",
+         "18.49"
+        ],
+        [
+         "15 s",
+         "147.2",
+         "20.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -8778,14 +9749,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 636%."
+     "explanation": "Computed: 147.2 m/s against 20.00 m/s, so the model is over by 636% of the measurement."
     },
     {
      "id": "vnv-d-0064c",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.15 s",
+         "1.472",
+         "1.469"
+        ],
+        [
+         "0.38 s",
+         "3.728",
+         "3.685"
+        ],
+        [
+         "0.71 s",
+         "6.965",
+         "6.697"
+        ],
+        [
+         "3.3 s",
+         "32.37",
+         "18.49"
+        ],
+        [
+         "15 s",
+         "147.2",
+         "20.00"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -8806,11 +9811,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 2% at 0.5 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-     "moral": "Verification says the code is right; validation says where the model is."
+     "explanation": "Computed: the error is 1.2% at 0.38 s and 4.0% at 0.71 s, and it reaches 2% at 0.5 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0065",
@@ -9671,20 +10676,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w9:validation#2",
    "parts": [
     {
      "id": "vnv-d-0071a",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "2.4 hours",
+         "6,640",
+         "6,610"
+        ],
+        [
+         "3.1 hours",
+         "9,423",
+         "9,354"
+        ],
+        [
+         "6.9 hours",
+         "63,000",
+         "59,380"
+        ],
+        [
+         "12 hours",
+         "806,900",
+         "447,000"
+        ],
+        [
+         "20 hours",
+         "44,050,000",
+         "977,800"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -9699,14 +10738,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 0.46%."
+     "explanation": "Computed: 6,640 cells per mL against 6,610 cells per mL, so the model is over by 0.46%."
     },
     {
      "id": "vnv-d-0071b",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "2.4 hours",
+         "6,640",
+         "6,610"
+        ],
+        [
+         "3.1 hours",
+         "9,423",
+         "9,354"
+        ],
+        [
+         "6.9 hours",
+         "63,000",
+         "59,380"
+        ],
+        [
+         "12 hours",
+         "806,900",
+         "447,000"
+        ],
+        [
+         "20 hours",
+         "44,050,000",
+         "977,800"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -9727,14 +10800,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Computed: the model is off by 4405%."
+     "explanation": "Computed: 44,050,000 cells per mL against 977,800 cells per mL, so the model is over by 4405% of the measurement."
     },
     {
      "id": "vnv-d-0071c",
      "context": {
-      "kind": "scenario",
-      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL."
+      "kind": "table",
+      "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 2,000 cells per mL and r = 0.5 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+      "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 1,000,000 cells per mL.",
+      "table": {
+       "head": [
+        "Time (hours)",
+        "Model (cells per mL)",
+        "Measured (cells per mL)"
+       ],
+       "rows": [
+        [
+         "2.4 hours",
+         "6,640",
+         "6,610"
+        ],
+        [
+         "3.1 hours",
+         "9,423",
+         "9,354"
+        ],
+        [
+         "6.9 hours",
+         "63,000",
+         "59,380"
+        ],
+        [
+         "12 hours",
+         "806,900",
+         "447,000"
+        ],
+        [
+         "20 hours",
+         "44,050,000",
+         "977,800"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -9755,11 +10862,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 2% at 4.8 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+     "explanation": "Computed: the error is 0.74% at 3.1 hours and 6.1% at 6.9 hours, and it reaches 2% at 4.8 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0072",
@@ -10657,25 +11764,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.38,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 4
    },
-   "seed": "vnvfables-v1:w10:validation#0",
+   "seed": "vnvfables-v1:w10:validation#4",
    "parts": [
     {
      "id": "vnv-d-0078a",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "21 L/mol",
+         "1.188",
+         "1.182"
+        ],
+        [
+         "17 L/mol",
+         "1.467",
+         "1.458"
+        ],
+        [
+         "7.8 L/mol",
+         "3.198",
+         "3.156"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "At a molar volume of 6.7 L/mol (about 3.7 bar), does the ideal gas law match the measured pressure to within 1%?",
+     "prompt": "At a molar volume of 21 L/mol (about 1.2 bar), does the ideal gas law match the measured pressure to within 1%?",
      "choices": [
       {
        "label": "Yes"
@@ -10684,43 +11820,101 @@ window.VNVFABLES_BANK = {
        "label": "No"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the ideal gas law is off by 2.0%."
+     "answer": 0,
+     "explanation": "Computed: 1.188 bar against 1.182 bar, so the ideal gas law is over by 0.49%."
     },
     {
      "id": "vnv-d-0078b",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "21 L/mol",
+         "1.188",
+         "1.182"
+        ],
+        [
+         "17 L/mol",
+         "1.467",
+         "1.458"
+        ],
+        [
+         "7.8 L/mol",
+         "3.198",
+         "3.156"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "At a molar volume of 1 L/mol (about 25 bar), about how far off is the ideal gas law, relative to the measured pressure?",
+     "prompt": "At a molar volume of 0.5 L/mol (about 50 bar), about how far off is the ideal gas law, relative to the measured pressure?",
      "choices": [
-      {
-       "label": "0.02%"
-      },
-      {
-       "label": "0.2%"
-      },
       {
        "label": "2%"
       },
       {
        "label": "20%"
+      },
+      {
+       "label": "200%"
+      },
+      {
+       "label": "2000%"
       }
      ],
-     "answer": 3,
-     "explanation": "Computed: the ideal gas law is off by 15.1%."
+     "answer": 1,
+     "explanation": "Computed: 49.89 bar against 39.98 bar, so the ideal gas law is over by 24.8% of the measurement."
     },
     {
      "id": "vnv-d-0078c",
      "context": {
-      "kind": "scenario",
-      "title": "A code uses the ideal gas law, P = RT/V, for ammonia at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-      "note": "The “measurements” here are synthetic: the van der Waals equation for ammonia, with textbook constants a = 4.225 bar·L²/mol² and b = 0.0371 L/mol."
+      "kind": "table",
+      "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+      "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+      "table": {
+       "head": [
+        "Molar volume (L/mol)",
+        "Ideal gas law (bar)",
+        "Measured (bar)"
+       ],
+       "rows": [
+        [
+         "21 L/mol",
+         "1.188",
+         "1.182"
+        ],
+        [
+         "17 L/mol",
+         "1.467",
+         "1.458"
+        ],
+        [
+         "7.8 L/mol",
+         "3.198",
+         "3.156"
+        ],
+        [
+         "0.5 L/mol",
+         "49.89",
+         "39.98"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -10728,24 +11922,24 @@ window.VNVFABLES_BANK = {
      "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%?",
      "choices": [
       {
-       "label": "2.7 L/mol"
+       "label": "2.1 L/mol"
       },
       {
-       "label": "5.3 L/mol"
+       "label": "4.2 L/mol"
       },
       {
-       "label": "13 L/mol"
+       "label": "10 L/mol"
       },
       {
-       "label": "33 L/mol"
+       "label": "26 L/mol"
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the error reaches 1% at 13.4 L/mol. The ideal gas law is valid only while the molecules are far apart.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "explanation": "Computed: the error is 0.61% at 17 L/mol and 1.3% at 7.8 L/mol, and it reaches 1% at 10.4 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+     "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0079",
@@ -11611,25 +12805,59 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
-   "seed": "vnvfables-v1:w11:validation#0",
+   "seed": "vnvfables-v1:w11:validation#1",
    "parts": [
     {
      "id": "vnv-d-0085a",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "40°",
+         "2.006",
+         "2.069"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "78°",
+         "2.006",
+         "2.267"
+        ],
+        [
+         "150°",
+         "2.006",
+         "3.535"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "yesno",
-     "prompt": "Released from 46°, does the model match the measured period to within 1%?",
+     "prompt": "Released from 65°, does the model match the measured period to within 2%?",
      "choices": [
       {
        "label": "Yes"
@@ -11639,67 +12867,135 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the model is off by 4.2%."
+     "explanation": "Computed: 2.006 s against 2.180 s, so the model is short by 8.0%."
     },
     {
      "id": "vnv-d-0085b",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "40°",
+         "2.006",
+         "2.069"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "78°",
+         "2.006",
+         "2.267"
+        ],
+        [
+         "150°",
+         "2.006",
+         "3.535"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Released from 135°, about how far off is the model, relative to the measured period?",
+     "prompt": "Released from 150°, about how far off is the model, relative to the measured period?",
      "choices": [
+      {
+       "label": "0.05%"
+      },
+      {
+       "label": "0.5%"
+      },
       {
        "label": "5%"
       },
       {
        "label": "50%"
-      },
-      {
-       "label": "500%"
-      },
-      {
-       "label": "5000%"
       }
      ],
-     "answer": 1,
-     "explanation": "Computed: the model is off by 52.8%."
+     "answer": 3,
+     "explanation": "Computed: 2.006 s against 3.535 s, so the model is short by 43.3% of the measurement."
     },
     {
      "id": "vnv-d-0085c",
      "context": {
-      "kind": "scenario",
-      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+      "kind": "table",
+      "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+      "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+      "table": {
+       "head": [
+        "Release angle",
+        "Model period (s)",
+        "Measured period (s)"
+       ],
+       "rows": [
+        [
+         "21°",
+         "2.006",
+         "2.023"
+        ],
+        [
+         "40°",
+         "2.006",
+         "2.069"
+        ],
+        [
+         "65°",
+         "2.006",
+         "2.180"
+        ],
+        [
+         "78°",
+         "2.006",
+         "2.267"
+        ],
+        [
+         "150°",
+         "2.006",
+         "3.535"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 1%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%?",
      "choices": [
       {
-       "label": "5°"
+       "label": "6°"
       },
       {
-       "label": "9°"
+       "label": "32°"
       },
       {
-       "label": "23°"
+       "label": "81°"
       },
       {
-       "label": "57°"
+       "label": "162°"
       }
      ],
-     "answer": 2,
-     "explanation": "Computed: the error reaches 1% at 22.8°. The code is right; the model’s range of validity ends there.",
-     "moral": "Every model has a range of validity. Find its edge before you trust it."
+     "answer": 1,
+     "explanation": "Computed: the error is 0.84% at 21° and 3.0% at 40°, and it reaches 2% at 32.4°. The code is right; the model’s range of validity ends there.",
+     "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0086",
@@ -12596,20 +13892,54 @@ window.VNVFABLES_BANK = {
    "concepts": [
     "validation"
    ],
-   "difficulty": 5.3,
+   "difficulty": 5.4,
    "difficultyInputs": {
     "level": 5,
     "questions": 3,
-    "size": 0
+    "size": 5
    },
    "seed": "vnvfables-v1:w12:validation#0",
    "parts": [
     {
      "id": "vnv-d-0092a",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.4 s",
+         "3.924",
+         "3.874"
+        ],
+        [
+         "0.6 s",
+         "5.886",
+         "5.722"
+        ],
+        [
+         "1.3 s",
+         "12.75",
+         "11.27"
+        ],
+        [
+         "2.6 s",
+         "25.51",
+         "17.10"
+        ],
+        [
+         "5 s",
+         "49.05",
+         "19.71"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -12624,14 +13954,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 0,
-     "explanation": "Computed: the model is off by 1.3%."
+     "explanation": "Computed: 3.924 m/s against 3.874 m/s, so the model is over by 1.3%."
     },
     {
      "id": "vnv-d-0092b",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.4 s",
+         "3.924",
+         "3.874"
+        ],
+        [
+         "0.6 s",
+         "5.886",
+         "5.722"
+        ],
+        [
+         "1.3 s",
+         "12.75",
+         "11.27"
+        ],
+        [
+         "2.6 s",
+         "25.51",
+         "17.10"
+        ],
+        [
+         "5 s",
+         "49.05",
+         "19.71"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -12652,14 +14016,48 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Computed: the model is off by 149%."
+     "explanation": "Computed: 49.05 m/s against 19.71 m/s, so the model is over by 149% of the measurement."
     },
     {
      "id": "vnv-d-0092c",
      "context": {
-      "kind": "scenario",
-      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
-      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+      "kind": "table",
+      "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 20 m/s.",
+      "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+      "table": {
+       "head": [
+        "Time (s)",
+        "Model speed (m/s)",
+        "Measured speed (m/s)"
+       ],
+       "rows": [
+        [
+         "0.4 s",
+         "3.924",
+         "3.874"
+        ],
+        [
+         "0.6 s",
+         "5.886",
+         "5.722"
+        ],
+        [
+         "1.3 s",
+         "12.75",
+         "11.27"
+        ],
+        [
+         "2.6 s",
+         "25.51",
+         "17.10"
+        ],
+        [
+         "5 s",
+         "49.05",
+         "19.71"
+        ]
+       ]
+      }
      },
      "maxAttempts": 2,
      "label": "Validation",
@@ -12680,11 +14078,11 @@ window.VNVFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Computed: the error reaches 5% at 0.794 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+     "explanation": "Computed: the error is 2.9% at 0.6 s and 13.2% at 1.3 s, and it reaches 5% at 0.794 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0093",
@@ -15601,13 +16999,47 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.36 s",
+       "3.532",
+       "3.515"
+      ],
+      [
+       "0.89 s",
+       "8.731",
+       "8.492"
+      ],
+      [
+       "2 s",
+       "19.62",
+       "17.23"
+      ],
+      [
+       "4.4 s",
+       "43.16",
+       "26.80"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "29.91"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "yesno",
-   "prompt": "At t = 0.71 s after release, does the model match the measured speed to within 5%?",
+   "prompt": "At t = 0.36 s after release, does the model match the measured speed to within 5%?",
    "choices": [
     {
      "label": "Yes"
@@ -15616,12 +17048,12 @@ window.VNVFABLES_BANK = {
      "label": "No"
     }
    ],
-   "answer": 1,
-   "explanation": "Computed: the model is off by 19.2%.",
+   "answer": 0,
+   "explanation": "Computed: 3.532 m/s against 3.515 m/s, so the model is over by 0.46%.",
    "moral": "A verified code is only valid inside the range where its model was checked against reality.",
-   "seed": "vnvfables-v1:u0:validation#0",
+   "seed": "vnvfables-v1:u0:validation#1",
    "serial": 61,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0062",
@@ -15630,33 +17062,67 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.36 s",
+       "3.532",
+       "3.515"
+      ],
+      [
+       "0.89 s",
+       "8.731",
+       "8.492"
+      ],
+      [
+       "2 s",
+       "19.62",
+       "17.23"
+      ],
+      [
+       "4.4 s",
+       "43.16",
+       "26.80"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "29.91"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "At t = 5 s after release, about how far off is the model, relative to the measured speed?",
+   "prompt": "At t = 10 s after release, about how far off is the model, relative to the measured speed?",
    "choices": [
     {
-     "label": "5%"
+     "label": "0.2%"
     },
     {
-     "label": "50%"
+     "label": "2%"
     },
     {
-     "label": "500%"
+     "label": "20%"
     },
     {
-     "label": "5000%"
+     "label": "200%"
     }
    ],
-   "answer": 2,
-   "explanation": "Computed: the model is off by 445%.",
+   "answer": 3,
+   "explanation": "Computed: 98.10 m/s against 29.91 m/s, so the model is over by 228% of the measurement.",
    "moral": "A verified code is only valid inside the range where its model was checked against reality.",
-   "seed": "vnvfables-v1:u0:validation#0",
+   "seed": "vnvfables-v1:u0:validation#1",
    "serial": 62,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0063",
@@ -15665,33 +17131,67 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 30 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.36 s",
+       "3.532",
+       "3.515"
+      ],
+      [
+       "0.89 s",
+       "8.731",
+       "8.492"
+      ],
+      [
+       "2 s",
+       "19.62",
+       "17.23"
+      ],
+      [
+       "4.4 s",
+       "43.16",
+       "26.80"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "29.91"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
    "prompt": "After about what time does the model miss by more than 5%?",
    "choices": [
     {
-     "label": "0.071 s"
+     "label": "0.24 s"
     },
     {
-     "label": "0.14 s"
+     "label": "1.2 s"
     },
     {
-     "label": "0.36 s"
+     "label": "3 s"
     },
     {
-     "label": "0.89 s"
+     "label": "6 s"
     }
    ],
-   "answer": 2,
-   "explanation": "Computed: the error reaches 5% at 0.357 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+   "answer": 1,
+   "explanation": "Computed: the error is 2.8% at 0.89 s and 13.9% at 2 s, and it reaches 5% at 1.19 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
    "moral": "A verified code is only valid inside the range where its model was checked against reality.",
-   "seed": "vnvfables-v1:u0:validation#0",
+   "seed": "vnvfables-v1:u0:validation#1",
    "serial": 63,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0064",
@@ -15700,9 +17200,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+    "kind": "table",
+    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+    "table": {
+     "head": [
+      "Time (hours)",
+      "Model (cells per mL)",
+      "Measured (cells per mL)"
+     ],
+     "rows": [
+      [
+       "3 hours",
+       "16,600",
+       "16,560"
+      ],
+      [
+       "3.9 hours",
+       "23,790",
+       "23,710"
+      ],
+      [
+       "8.6 hours",
+       "155,900",
+       "151,400"
+      ],
+      [
+       "13 hours",
+       "906,400",
+       "767,900"
+      ],
+      [
+       "20 hours",
+       "14,900,000",
+       "3,745,000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "yesno",
@@ -15716,11 +17250,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Computed: the model is off by 0.23%.",
-   "moral": "Every model has a range of validity. Find its edge before you trust it.",
+   "explanation": "Computed: 16,600 cells per mL against 16,560 cells per mL, so the model is over by 0.23%.",
+   "moral": "Verification says the code is right; validation says where the model is.",
    "seed": "vnvfables-v1:u1:validation#1",
    "serial": 64,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0065",
@@ -15729,9 +17263,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+    "kind": "table",
+    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+    "table": {
+     "head": [
+      "Time (hours)",
+      "Model (cells per mL)",
+      "Measured (cells per mL)"
+     ],
+     "rows": [
+      [
+       "3 hours",
+       "16,600",
+       "16,560"
+      ],
+      [
+       "3.9 hours",
+       "23,790",
+       "23,710"
+      ],
+      [
+       "8.6 hours",
+       "155,900",
+       "151,400"
+      ],
+      [
+       "13 hours",
+       "906,400",
+       "767,900"
+      ],
+      [
+       "20 hours",
+       "14,900,000",
+       "3,745,000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15751,11 +17319,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Computed: the model is off by 298%.",
-   "moral": "Every model has a range of validity. Find its edge before you trust it.",
+   "explanation": "Computed: 14,900,000 cells per mL against 3,745,000 cells per mL, so the model is over by 298% of the measurement.",
+   "moral": "Verification says the code is right; validation says where the model is.",
    "seed": "vnvfables-v1:u1:validation#1",
    "serial": 65,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0066",
@@ -15764,9 +17332,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. It is compared with cell counts measured every hour.",
-    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL."
+    "kind": "table",
+    "title": "A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = 5,000 cells per mL and r = 0.4 per hour. The code passes every verification test. The table compares it with measured cell counts.",
+    "note": "The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at 5,000,000 cells per mL.",
+    "table": {
+     "head": [
+      "Time (hours)",
+      "Model (cells per mL)",
+      "Measured (cells per mL)"
+     ],
+     "rows": [
+      [
+       "3 hours",
+       "16,600",
+       "16,560"
+      ],
+      [
+       "3.9 hours",
+       "23,790",
+       "23,710"
+      ],
+      [
+       "8.6 hours",
+       "155,900",
+       "151,400"
+      ],
+      [
+       "13 hours",
+       "906,400",
+       "767,900"
+      ],
+      [
+       "20 hours",
+       "14,900,000",
+       "3,745,000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15786,11 +17388,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed: the error reaches 1% at 5.99 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
-   "moral": "Every model has a range of validity. Find its edge before you trust it.",
+   "explanation": "Computed: the error is 0.38% at 3.9 hours and 3.0% at 8.6 hours, and it reaches 1% at 5.99 hours. Exponential growth is valid only while the culture is far below the level where it runs out of room and food.",
+   "moral": "Verification says the code is right; validation says where the model is.",
    "seed": "vnvfables-v1:u1:validation#1",
    "serial": 66,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0067",
@@ -15799,9 +17401,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+    "kind": "table",
+    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+    "table": {
+     "head": [
+      "Molar volume (L/mol)",
+      "Ideal gas law (bar)",
+      "Measured (bar)"
+     ],
+     "rows": [
+      [
+       "7.5 L/mol",
+       "3.326",
+       "3.280"
+      ],
+      [
+       "3.4 L/mol",
+       "7.336",
+       "7.115"
+      ],
+      [
+       "1.6 L/mol",
+       "15.59",
+       "14.59"
+      ],
+      [
+       "0.5 L/mol",
+       "49.89",
+       "39.98"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "yesno",
@@ -15815,11 +17446,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed: the ideal gas law is off by 6.8%.",
+   "explanation": "Computed: 15.59 bar against 14.59 bar, so the ideal gas law is over by 6.8%.",
    "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u2:validation#2",
    "serial": 67,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0068",
@@ -15828,9 +17459,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+    "kind": "table",
+    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+    "table": {
+     "head": [
+      "Molar volume (L/mol)",
+      "Ideal gas law (bar)",
+      "Measured (bar)"
+     ],
+     "rows": [
+      [
+       "7.5 L/mol",
+       "3.326",
+       "3.280"
+      ],
+      [
+       "3.4 L/mol",
+       "7.336",
+       "7.115"
+      ],
+      [
+       "1.6 L/mol",
+       "15.59",
+       "14.59"
+      ],
+      [
+       "0.5 L/mol",
+       "49.89",
+       "39.98"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15850,11 +17510,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed: the ideal gas law is off by 24.8%.",
+   "explanation": "Computed: 49.89 bar against 39.98 bar, so the ideal gas law is over by 24.8% of the measurement.",
    "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u2:validation#2",
    "serial": 68,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0069",
@@ -15863,9 +17523,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. It is compared with measured pressures at different molar volumes.",
-    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol."
+    "kind": "table",
+    "title": "A code uses the ideal gas law, P = RT/V, for carbon dioxide at 300 K, where V is the molar volume (liters per mole). The code passes every verification test. The table compares it with measured pressures at different molar volumes.",
+    "note": "The “measurements” here are synthetic: the van der Waals equation for carbon dioxide, with textbook constants a = 3.64 bar·L²/mol² and b = 0.04267 L/mol.",
+    "table": {
+     "head": [
+      "Molar volume (L/mol)",
+      "Ideal gas law (bar)",
+      "Measured (bar)"
+     ],
+     "rows": [
+      [
+       "7.5 L/mol",
+       "3.326",
+       "3.280"
+      ],
+      [
+       "3.4 L/mol",
+       "7.336",
+       "7.115"
+      ],
+      [
+       "1.6 L/mol",
+       "15.59",
+       "14.59"
+      ],
+      [
+       "0.5 L/mol",
+       "49.89",
+       "39.98"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15885,11 +17574,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Computed: the error reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
+   "explanation": "Computed: the error is 1.4% at 7.5 L/mol and 3.1% at 3.4 L/mol, and it reaches 2% at 5.25 L/mol. The ideal gas law is valid only while the molecules are far apart.",
    "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u2:validation#2",
    "serial": 69,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0070",
@@ -15898,9 +17587,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+    "kind": "table",
+    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+    "table": {
+     "head": [
+      "Release angle",
+      "Model period (s)",
+      "Measured period (s)"
+     ],
+     "rows": [
+      [
+       "15°",
+       "2.006",
+       "2.015"
+      ],
+      [
+       "39°",
+       "2.006",
+       "2.066"
+      ],
+      [
+       "62°",
+       "2.006",
+       "2.164"
+      ],
+      [
+       "91°",
+       "2.006",
+       "2.377"
+      ],
+      [
+       "135°",
+       "2.006",
+       "3.065"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "yesno",
@@ -15914,11 +17637,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Computed: the model is off by 0.43%.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: 2.006 s against 2.015 s, so the model is short by 0.43%.",
+   "moral": "A verified code is only valid inside the range where its model was checked against reality.",
    "seed": "vnvfables-v1:u3:validation#1",
    "serial": 70,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0071",
@@ -15927,9 +17650,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+    "kind": "table",
+    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+    "table": {
+     "head": [
+      "Release angle",
+      "Model period (s)",
+      "Measured period (s)"
+     ],
+     "rows": [
+      [
+       "15°",
+       "2.006",
+       "2.015"
+      ],
+      [
+       "39°",
+       "2.006",
+       "2.066"
+      ],
+      [
+       "62°",
+       "2.006",
+       "2.164"
+      ],
+      [
+       "91°",
+       "2.006",
+       "2.377"
+      ],
+      [
+       "135°",
+       "2.006",
+       "3.065"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15949,11 +17706,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Computed: the model is off by 52.8%.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: 2.006 s against 3.065 s, so the model is short by 34.6% of the measurement.",
+   "moral": "A verified code is only valid inside the range where its model was checked against reality.",
    "seed": "vnvfables-v1:u3:validation#1",
    "serial": 71,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0072",
@@ -15962,9 +17719,43 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with careful measurements of a nearly frictionless pendulum released from different angles.",
-    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits."
+    "kind": "table",
+    "title": "A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.",
+    "note": "The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.",
+    "table": {
+     "head": [
+      "Release angle",
+      "Model period (s)",
+      "Measured period (s)"
+     ],
+     "rows": [
+      [
+       "15°",
+       "2.006",
+       "2.015"
+      ],
+      [
+       "39°",
+       "2.006",
+       "2.066"
+      ],
+      [
+       "62°",
+       "2.006",
+       "2.164"
+      ],
+      [
+       "91°",
+       "2.006",
+       "2.377"
+      ],
+      [
+       "135°",
+       "2.006",
+       "3.065"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -15974,21 +17765,21 @@ window.VNVFABLES_BANK = {
      "label": "10°"
     },
     {
-     "label": "20°"
+     "label": "21°"
     },
     {
-     "label": "50°"
+     "label": "51°"
     },
     {
-     "label": "125°"
+     "label": "128°"
     }
    ],
    "answer": 2,
-   "explanation": "Computed: the error reaches 5% at 50.1°. The code is right; the model’s range of validity ends there.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: the error is 2.9% at 39° and 7.3% at 62°, and it reaches 5% at 51.3°. The code is right; the model’s range of validity ends there.",
+   "moral": "A verified code is only valid inside the range where its model was checked against reality.",
    "seed": "vnvfables-v1:u3:validation#1",
    "serial": 72,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0073",
@@ -15997,9 +17788,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.068 s",
+       "0.6671",
+       "0.6659"
+      ],
+      [
+       "0.17 s",
+       "1.668",
+       "1.649"
+      ],
+      [
+       "0.37 s",
+       "3.630",
+       "3.445"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "9.000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "yesno",
@@ -16013,11 +17833,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 0,
-   "explanation": "Computed: the model is off by 0.18%.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: 0.6671 m/s against 0.6659 m/s, so the model is over by 0.18%.",
+   "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u4:validation#0",
    "serial": 73,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0074",
@@ -16026,9 +17846,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.068 s",
+       "0.6671",
+       "0.6659"
+      ],
+      [
+       "0.17 s",
+       "1.668",
+       "1.649"
+      ],
+      [
+       "0.37 s",
+       "3.630",
+       "3.445"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "9.000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -16048,11 +17897,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Computed: the model is off by 990%.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: 98.10 m/s against 9.000 m/s, so the model is over by 990% of the measurement.",
+   "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u4:validation#0",
    "serial": 74,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0075",
@@ -16061,9 +17910,38 @@ window.VNVFABLES_BANK = {
    "level": 5,
    "difficulty": 5,
    "context": {
-    "kind": "scenario",
-    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
-    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ)."
+    "kind": "table",
+    "title": "A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is 9 m/s.",
+    "note": "The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).",
+    "table": {
+     "head": [
+      "Time (s)",
+      "Model speed (m/s)",
+      "Measured speed (m/s)"
+     ],
+     "rows": [
+      [
+       "0.068 s",
+       "0.6671",
+       "0.6659"
+      ],
+      [
+       "0.17 s",
+       "1.668",
+       "1.649"
+      ],
+      [
+       "0.37 s",
+       "3.630",
+       "3.445"
+      ],
+      [
+       "10 s",
+       "98.10",
+       "9.000"
+      ]
+     ]
+    }
    },
    "label": "Validation",
    "kind": "pick",
@@ -16083,11 +17961,11 @@ window.VNVFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Computed: the error reaches 2% at 0.225 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
-   "moral": "Verification says the code is right; validation says where the model is.",
+   "explanation": "Computed: the error is 1.1% at 0.17 s and 5.4% at 0.37 s, and it reaches 2% at 0.225 s. The no-drag model is valid only while the ball is slow compared with its terminal speed.",
+   "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u4:validation#0",
    "serial": 75,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0076",

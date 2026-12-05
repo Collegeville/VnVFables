@@ -78,6 +78,11 @@ test('the clarity rules catch what they should', () => {
   assert.match(problems('Which commit?', { label: 'Provenance' }, { title: 'A history.' }).join(), /clean-checkout/);
   assert.match(problems('Does it match the measured period?', { label: 'Validation' }, { title: 'A pendulum code.' }).join(), /not labeled synthetic/);
   assert.match(problems('What changed?', {}, { title: 'claims', table: { head: ['h', 'max abs error'] } }).join(), /max-norm/);
+  const pendulum = { title: 'A pendulum code.', note: 'synthetic' };
+  assert.match(problems('Does it match the measured period to within 1%?', { label: 'Validation' }, pendulum).join(), /shows no measurements/);
+  assert.deepEqual(problems('Does it match the measured period to within 1%?', { label: 'Validation' }, { ...pendulum, table: { head: ['Angle', 'Model (s)', 'Measured (s)'], rows: [] } }), []);
+  assert.deepEqual(problems('The model reads 629 K but the lab measures 535 K. Why?', { label: 'Capstone' }, { title: 'A block cools toward 300 K.', note: 'synthetic' }), []);
+  assert.match(problems('Why does the model miss the lab measurement?', { label: 'Capstone' }, { title: 'A block cools toward 300 K.', note: 'synthetic' }).join(), /shows no measurements/);
   assert.deepEqual(problems('Each time h is halved, does the absolute error shrink?'), []);
   assert.deepEqual(problems('What rules out commit 4e1a9c2?', { label: 'Provenance' }, { title: 'clean checkout' }), [], 'a commit hash is not e-notation');
 });
@@ -141,9 +146,11 @@ test('week 1 gives the prototype’s answers, and its numbers wherever the compu
   const rows = week[3].parts[0].context.table.rows.map((r) => Number(r[1].replace(' × 10', 'e').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/, (s) => s.replace(/./g, (c) => '-0123456789'[SUP.indexOf(c)]))));
   assert.deepEqual(rows, proto[3].object.table.map((r) => Number(r.max_error)));
   assert.match(text(3), /1\.06, 1\.01, 1\.01/);
+  // Friday measures from the measured period, as its question says (issue #1); the prototype measured
+  // from the model's period, so it said 18.0% and 22.8°. The answers are the same.
   assert.match(text(4), /short by 0\.19%/);
-  assert.match(text(4), /short by 18\.0%/);
-  assert.match(text(4), /1% at 22\.8°/);
+  assert.match(text(4), /short by 15\.3%/);
+  assert.match(text(4), /1% at 22\.9°/);
   assert.match(text(6), /94 K too hot/);
   // Tuesday draws its million numbers with Python's random module, not NumPy's, so the digits differ; the sizes do not.
   assert.match(text(1), /relative difference 1\.\d × 10⁻⁵/);

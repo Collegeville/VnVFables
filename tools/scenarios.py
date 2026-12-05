@@ -1030,13 +1030,34 @@ def w1_thursday(r, variant):
 
 # ================================================================ Friday: validation
 # A verified model against "measurements". The measurements are always synthetic: a fuller model,
-# computed to high accuracy, and the object text says so. err(x) is the model's percent error.
+# computed to high accuracy, and the object text says so. The object shows a short table of the
+# model and the measurement at a few points (issue #1: the questions need data to compare), and
+# err(x) is the model's percent error relative to the measurement, |model/measured − 1| × 100.
+def sig4(v):
+    """Four significant figures, with thousands separators and never e-notation."""
+    if v == 0:
+        return '0'
+    digits = 3 - math.floor(math.log10(abs(v)))
+    if digits > 0:
+        return f'{v:,.{digits}f}'
+    return f'{round(v, digits):,.0f}'
+
+
+def unsig(text):
+    return float(text.replace(',', ''))
+
+
 def pendulum_case(r):
+    L, g = 1.0, 9.81
+    T0 = 2 * math.pi * math.sqrt(L / g)
     return dict(
-        title='A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. It is now compared with '
-              'careful measurements of a nearly frictionless pendulum released from different angles.',
+        title='A pendulum code uses the small-angle model, period T = 2π√(L/g), for a 1 m pendulum with g = 9.81 m/s². The code passes every verification test. '
+              'The table compares it with careful measurements of a nearly frictionless pendulum released from different angles.',
         note='The “measurements” here are synthetic: the exact period of an ideal pendulum, computed to 30 digits.',
-        err=lambda d: (N.pendulum_ratio(d) - 1) * 100, lo=0.5, hi=170, unit=lambda x: f'{x:g}°',
+        model=lambda d: T0, measured=lambda d: T0 * N.pendulum_ratio(d),
+        qunit=' s',
+        head=['Release angle', 'Model period (s)', 'Measured period (s)'],
+        lo=0.5, hi=170, unit=lambda x: f'{x:g}°',
         fmt=lambda x: f'{round(x):d}',
         at=lambda x: f'Released from {x:g}°',
         quantity='the measured period', direction='up',
@@ -1051,9 +1072,12 @@ def fall_case(r):
     g = 9.81
     return dict(
         title=f'A code predicts the speed of a dropped ball with no air resistance: v = gt, where t is the time since release and g = 9.81 m/s². The code passes every verification test. '
-              f'It is compared with measured speeds of a ball whose terminal speed (the top speed air drag allows) is {vt} m/s.',
+              f'The table compares it with measured speeds of a ball whose terminal speed (the top speed air drag allows) is {vt} m/s.',
         note='The “measurements” here are synthetic: the exact solution of the fall with quadratic air drag, v = vₜ tanh(gt/vₜ).',
-        err=lambda t: (g * t / (vt * math.tanh(g * t / vt)) - 1) * 100, lo=0.01, hi=60, unit=lambda x: f'{x:g} s',
+        model=lambda t: g * t, measured=lambda t: vt * math.tanh(g * t / vt),
+        qunit=' m/s',
+        head=['Time (s)', 'Model speed (m/s)', 'Measured speed (m/s)'],
+        lo=0.01, hi=60, unit=lambda x: f'{x:g} s',
         fmt=lambda x: f'{x:.2g}',
         at=lambda x: f'At t = {x:g} s after release',
         quantity='the measured speed', direction='up',
@@ -1069,9 +1093,12 @@ def growth_case(r):
     rate = r.choice([0.3, 0.4, 0.5, 0.7])
     return dict(
         title=f'A code models a yeast culture growing exponentially, N = N₀e^(rt), with t in hours, N₀ = {N0:,} cells per mL and r = {rate:g} per hour. '
-              'The code passes every verification test. It is compared with cell counts measured every hour.',
+              'The code passes every verification test. The table compares it with measured cell counts.',
         note=f'The “measurements” here are synthetic: logistic growth with the same N₀ and r, levelling off at {K:,} cells per mL.',
-        err=lambda t: N0 * (math.exp(rate * t) - 1) / K * 100, lo=0.01, hi=60, unit=lambda x: f'{x:g} hours',
+        model=lambda t: N0 * math.exp(rate * t), measured=lambda t: K * N0 * math.exp(rate * t) / (K + N0 * (math.exp(rate * t) - 1)),
+        qunit=' cells per mL',
+        head=['Time (hours)', 'Model (cells per mL)', 'Measured (cells per mL)'],
+        lo=0.01, hi=60, unit=lambda x: f'{x:g} hours',
         fmt=lambda x: f'{x:.2g}',
         at=lambda x: f'At t = {x:g} hours',
         quantity='the measured count', direction='up',
@@ -1087,15 +1114,14 @@ GASES = [('carbon dioxide', 3.640, 0.04267), ('methane', 2.283, 0.04278), ('ammo
 def gas_case(r):
     name, a, b = r.choice(GASES)
     R, T = 0.083145, 300.0
-
-    def err(V):
-        p_vdw = R * T / (V - b) - a / V ** 2
-        return (R * T / V / p_vdw - 1) * 100
     return dict(
         title=f'A code uses the ideal gas law, P = RT/V, for {name} at 300 K, where V is the molar volume (liters per mole). The code passes every '
-              'verification test. It is compared with measured pressures at different molar volumes.',
+              'verification test. The table compares it with measured pressures at different molar volumes.',
         note=f'The “measurements” here are synthetic: the van der Waals equation for {name}, with textbook constants a = {a} bar·L²/mol² and b = {b} L/mol.',
-        err=err, lo=0.3, hi=50, unit=lambda x: f'{x:g} L/mol',
+        model=lambda V: R * T / V, measured=lambda V: R * T / (V - b) - a / V ** 2,
+        qunit=' bar',
+        head=['Molar volume (L/mol)', 'Ideal gas law (bar)', 'Measured (bar)'],
+        lo=0.3, hi=50, unit=lambda x: f'{x:g} L/mol',
         fmt=lambda x: f'{x:.2g}',
         at=lambda x: f'At a molar volume of {x:g} L/mol (about {R * T / x:.2g} bar)',
         quantity='the measured pressure', direction='down',
@@ -1103,6 +1129,34 @@ def gas_case(r):
         lows=[25, 10, 5], highs=[0.3, 0.5, 1],
         why='The ideal gas law is valid only while the molecules are far apart.',
         model_word='the ideal gas law')
+
+
+def with_err(case):
+    case['err'] = lambda x: abs(case['model'](x) / case['measured'](x) - 1) * 100
+    return case
+
+
+def direction_word(case, x):
+    return 'short by' if case['model'](x) < case['measured'](x) else 'over by'
+
+
+def validation_table(r, case, low, high, th, cvals):
+    """The rows: part a's point, part b's point, and two points that bracket the crossing so that
+    exactly one of part c's choices lies between them, plus sometimes one more point. Rows run from
+    the safe end (where the model holds) to the far end. Every check is redone on the rounded
+    numbers the player sees."""
+    up = case['direction'] == 'up'
+    below = th * r.choice([0.55, 0.65, 0.75])
+    above = below * r.choice([1.6, 1.9, 2.2])
+    need(above > th * 1.15 and below < th / 1.15, 'the bracket is too tight around the crossing')
+    xs = {low, high, float(case['fmt'](below)), float(case['fmt'](above))}
+    if r.random() < 0.5:
+        xs.add(float(case['fmt'](math.sqrt(above * high))))
+    xs = sorted((x for x in xs if case['lo'] < x < case['hi']), reverse=not up)
+    need(len(xs) >= 4 and len(xs) == len(set(case['fmt'](x) for x in xs)), 'rows collide after rounding')
+    rows = [[case['unit'](x), sig4(case['model'](x)), sig4(case['measured'](x))] for x in xs]
+    shown_err = [abs(unsig(m) / unsig(meas) - 1) * 100 for _, m, meas in rows]
+    return xs, rows, shown_err
 
 
 def validation_puzzle(r, case, low, high, L):
@@ -1119,21 +1173,35 @@ def validation_puzzle(r, case, low, high, L):
     g = (lambda x: err(x) - L) if up else (lambda x: L - err(x))
     th = N.threshold(g, case['lo'], case['hi'])
     vals, ac = threshold_choices(r, th, case['fmt'], lo=case['lo'], hi=case['hi'])
+    rx, rows, shown = validation_table(r, case, low, high, th, vals)
+    # The rounded table gives the same answers as the exact computation.
+    sa, sb = shown[rx.index(low)], shown[rx.index(high)]
+    assert (sa <= L) == within and max(sa, L) / min(sa, L) >= 1.3, 'rounding changes part a'
+    assert abs(math.log10(sb / e_hi)) < 0.01, 'rounding changes part b'
+    cross = [i for i in range(len(rx) - 1) if (shown[i] <= L) != (shown[i + 1] <= L)]
+    assert len(cross) == 1, 'the table must cross the line exactly once'
+    i = cross[0]
+    lo_x, hi_x = sorted([rx[i], rx[i + 1]])
+    inside = [k for k, v in enumerate(vals) if lo_x < v < hi_x]
+    need(inside == [ac], 'exactly one of part c’s choices must lie between the bracketing rows')
+    ctx_model = lambda x: sig4(case['model'](x)) + case['qunit']  # noqa: E731
+    ctx_meas = lambda x: sig4(case['measured'](x)) + case['qunit']  # noqa: E731
     yn = labels(['Yes', 'No'])
-    return [
+    parts = [
         {'label': 'Validation', 'kind': 'yesno', 'prompt': f'{case["at"](low)}, does {case["model_word"]} match {case["quantity"]} to within {L:g}%?',
          'choices': yn, 'answer': 0 if within else 1,
-         'explanation': f'Computed: {case["model_word"]} is off by {pct(e_lo)}.'},
+         'explanation': f'Computed: {ctx_model(low)} against {ctx_meas(low)}, so {case["model_word"]} is {direction_word(case, low)} {pct(e_lo)}.'},
         {'label': 'Validation', 'kind': 'pick', 'prompt': f'{case["at"](high)}, about how far off is {case["model_word"]}, relative to {case["quantity"]}?',
          'choices': cb, 'answer': ab,
-         'explanation': f'Computed: {case["model_word"]} is off by {pct(e_hi)}.'},
+         'explanation': f'Computed: {ctx_model(high)} against {ctx_meas(high)}, so {case["model_word"]} is {direction_word(case, high)} {pct(e_hi)} of the measurement.'},
         {'label': 'Validation', 'kind': 'pick', 'prompt': case['cross'](L), 'choices': labels([case['unit'](v) for v in vals]), 'answer': ac,
-         'explanation': f'Computed: the error reaches {L:g}% at {case["unit"](float(f"{th:.3g}"))}. {case["why"]}'},
+         'explanation': f'Computed: the error is {pct(err(rx[i]))} at {rows[i][0]} and {pct(err(rx[i + 1]))} at {rows[i + 1][0]}, and it reaches {L:g}% at {case["unit"](float(f"{th:.3g}"))}. {case["why"]}'},
     ]
+    return parts, {'head': case['head'], 'rows': rows}
 
 
 def validation(r, variant):
-    case = [pendulum_case, fall_case, growth_case, gas_case][variant % 4](r)
+    case = with_err([pendulum_case, fall_case, growth_case, gas_case][variant % 4](r))
     L = r.choice([1, 2, 5])
     high = r.choice(case['highs'])
     # Part a: a point on one side of the line or the other, about half the time each.
@@ -1145,19 +1213,23 @@ def validation(r, variant):
     low = float(case['fmt'](th * m))
     need(case['lo'] < low < case['hi'], 'part a is out of range')
     need((low < high / 1.4) if up else (low > high * 1.4), 'part a must sit nearer the safe end than part b')
-    parts = validation_puzzle(r, case, low, high, L)
-    return {'concept': 'validation', 'context': {'kind': 'scenario', 'title': case['title'], 'note': case['note']}, 'parts': parts,
+    parts, tbl = validation_puzzle(r, case, low, high, L)
+    return {'concept': 'validation', 'context': {'kind': 'table', 'title': case['title'], 'note': case['note'], 'table': tbl}, 'parts': parts,
             'moral': r.choice(['A verified code is only valid inside the range where its model was checked against reality.',
                                'Every model has a range of validity. Find its edge before you trust it.',
                                'Verification says the code is right; validation says where the model is.'])}
 
 
 def w1_friday(r, variant):
-    def period_ratio(deg):
-        return N.pendulum_ratio(deg)  # true period / small-angle period
-    err10 = (period_ratio(10) - 1) * 100
-    err90 = (period_ratio(90) - 1) * 100
-    thresh = N.threshold(lambda d: period_ratio(d) - 1.01, 1, 90)
+    # The handoff's seed puzzle, with the measurements shown (issue #1) and every percentage taken
+    # relative to the measured period, as the questions say. The prototype measured from the model's
+    # period, so it said 18.0% and 22.8°; relative to the measurement they are 15.3% and 22.9°.
+    case = pendulum_case(r)
+    T0 = case['model'](0)
+    def err(deg):
+        return (1 - T0 / case['measured'](deg)) * 100
+    err10, err90 = err(10), err(90)
+    thresh = N.threshold(lambda d: err(d) - 1, 1, 90)
     pct_choices_ = [0.2, 2, 20, 200]
     a_idx = min(range(4), key=lambda i: abs(math.log10(err90) - math.log10(pct_choices_[i])))
     assert a_idx == 2 and 10 < err90 < 40
@@ -1165,20 +1237,26 @@ def w1_friday(r, variant):
     c_idx = min(range(4), key=lambda i: abs(thresh - ang_choices[i]))
     assert c_idx == 1 and abs(thresh - 23) < 1
     assert err10 < 1
+    angles = [10, 30, 60, 90]
+    rows = [[f'{d}°', sig4(T0), sig4(case['measured'](d))] for d in angles]
+    shown = [(1 - unsig(m) / unsig(meas)) * 100 for _, m, meas in rows]
+    assert shown[0] < 1 < shown[1], 'the 1% line falls between 10° and 30°'
+    assert [a for a in ang_choices if 10 < a < 30] == [23], 'only one angle choice lies between 10° and 30°'
+    assert abs(shown[3] - err90) < 0.1
     return {
         'concept': 'validation',
-        'context': {'kind': 'scenario',
-                    'title': 'A pendulum code uses the small-angle model, period T = 2π√(L/g). The code passes every verification test. '
-                             'It is now compared with careful measurements of a real, nearly frictionless pendulum released from different angles.',
-                    'note': 'The “measurements” here are synthetic: the exact period of an ideal swinging pendulum, computed to 30 digits.'},
+        'context': {'kind': 'table', 'title': case['title'], 'note': case['note'], 'table': {'head': case['head'], 'rows': rows}},
         'parts': [
             {'label': 'Validation', 'kind': 'yesno', 'prompt': 'Released from 10°, does the model match the measured period to within 1%?',
-             'choices': labels(['Yes', 'No']), 'answer': 0, 'explanation': f'Computed: the model is short by {pct(err10)}.'},
+             'choices': labels(['Yes', 'No']), 'answer': 0,
+             'explanation': f'Computed: {rows[0][1]} s against {rows[0][2]} s, so the model is short by {pct(err10)}.'},
             {'label': 'Validation', 'kind': 'pick', 'prompt': 'Released from 90°, about how far off is the model, relative to the measured period?',
-             'choices': labels([pct_label(v) for v in pct_choices_]), 'answer': a_idx, 'explanation': f'Computed: the model is short by {pct(err90)}.'},
+             'choices': labels([pct_label(v) for v in pct_choices_]), 'answer': a_idx,
+             'explanation': f'Computed: {rows[3][1]} s against {rows[3][2]} s, so the model is short by {pct(err90)} of the measurement.'},
             {'label': 'Validation', 'kind': 'pick', 'prompt': 'Past about what release angle does the model miss by more than 1%?',
              'choices': labels([f'{a}°' for a in ang_choices]), 'answer': c_idx,
-             'explanation': f'Computed: the error reaches 1% at {thresh:.1f}°. The code is right; the model’s range of validity ends there.'},
+             'explanation': f'Computed: the error is {pct(err10)} at 10° and {pct(err(30))} at 30°, and it reaches 1% at {thresh:.1f}°. '
+                            'The code is right; the model’s range of validity ends there.'},
         ],
         'moral': 'A verified code is only valid inside the range where its model was checked against reality.',
     }

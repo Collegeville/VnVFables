@@ -67,6 +67,11 @@ function clarityProblems(q, ctx) {
   if (q.label === 'Provenance' && !/clean checkout/.test(ctx.title)) problems.push('provenance without the clean-checkout assumption');
   if (q.label === 'Order' && !/claims/.test(ctx.title)) problems.push('an order question without the claimed order');
   if (['Validation', 'Capstone'].includes(q.label) && /measure|lab/.test(all) && !/synthetic/.test(ctx.note ?? '')) problems.push('measurements not labeled synthetic');
+  // Enough information on screen (issue #1): a question that compares a model with measurements
+  // shows the measurements, as a table column or as a number in the question itself.
+  const comparesToData = ['Validation', 'Capstone'].includes(q.label) && /\bmeasure(d|ment|ments|s)?\b|\blab\b/.test(prompt);
+  const showsData = (ctx.table?.head ?? []).some((h) => /measured/i.test(h)) || /\bmeasure[sd]?\s+(about\s+)?[−-]?\d/.test(prompt);
+  if (comparesToData && !showsData) problems.push('a comparison with measurements that shows no measurements');
   // No symbol in a question without being defined in the object.
   const tokens = new Set((context.match(SYMBOL) ?? []));
   for (const sym of prompt.match(SYMBOL) ?? []) if (!tokens.has(sym)) problems.push(`the symbol ${sym} is not defined`);
