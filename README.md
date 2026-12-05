@@ -38,7 +38,7 @@ As in EpsilonFables: one object per day (a scenario, a short piece of code with 
 | Tuesday | Reproducibility | Two runs that differ: summation order across threads, an unrecorded random seed, an unpinned library, a compiler's fused multiply-add. How big is the difference, and is it a bug? |
 | Wednesday | Which test catches it? | An AI-written function (trapezoid and midpoint rules, sample variance, a derivative, forward Euler, a vector norm, interpolation) with one bug and four tests. |
 | Thursday | Order of accuracy | A convergence study (a Poisson solver with a manufactured solution, an ODE method, a quadrature rule, a finite difference). Verified, buggy, or a test problem the method solves exactly? |
-| Friday | Validation | A verified model against "measurements": the small-angle pendulum, a fall without drag, exponential growth, the ideal gas law. Where does its range of validity end? |
+| Friday | Validation | A verified model and a short table of its predictions next to synthetic "measurements": the small-angle pendulum, a fall without drag, exponential growth, the ideal gas law. Where does its range of validity end? |
 | Saturday | Provenance | A figure's metadata stamp and a repository history. Which commit made it, and can it be regenerated bit for bit? |
 | Sunday capstone | Verified, but valid? | A convergence study and a lab disagreement: is it the code, the step size, or the physics? |
 
@@ -64,14 +64,15 @@ Enforced by `clarityProblems` in `tools/build-bank.js`, with tests:
 - Assumptions are stated in the object text: the clean checkout for provenance, the claimed order for a convergence study, synthetic measurements for validation and the capstones.
 - No symbol appears in a question without being defined in the object.
 - Exponents are superscripts (10⁻⁵), never `1e-5`, except inside code.
+- Enough information on screen: a question that compares a model with measurements shows the measurements, as a table column or a number in the question (issue #1). A validation table's rows bracket the crossing so that exactly one answer choice lies between them, and every check is redone on the rounded numbers the player sees.
 
 ## The bank
 
 `node tools/build-bank.js` (about 5 seconds; it needs only Python 3's standard library) writes `puzzles/bank.js`: daily puzzles from launch day through 13 full weeks, and 105 Unlimited questions, three from each of five more objects per theme. The handoff asked for four weeks and about 60; the extra matches the family standards (13 weeks of runway and at least 100 Unlimited puzzles) and costs nothing, since every puzzle is generated and checked. No object appears twice. The game launched on Friday 2026-12-04, so its first week is that Friday, Saturday and the Sunday capstone; full weeks follow from Monday 2026-12-07.
 
-**The seed week** is the handoff's week 1, ported from its prototype (`build_week1.py`, which used NumPy, SciPy and mpmath) with every assert kept. `test/fixtures/prototype-week1.json` holds the prototype's output, and a test checks that the ported puzzles give the same answers, and the same numbers wherever the computation is the same: Wednesday's 0.495050, Thursday's table, Friday's 0.19%, 18.0% and 22.8°, Sunday's 94 K. Tuesday draws its million numbers with Python's `random` module rather than NumPy's, so its digits differ (relative differences 1.4 × 10⁻⁵ and 2.9 × 10⁻¹⁴ rather than 2.1 × 10⁻⁵ and 9.2 × 10⁻¹⁵); the answers are the same.
+**The seed week** is the handoff's week 1, ported from its prototype (`build_week1.py`, which used NumPy, SciPy and mpmath) with every assert kept. `test/fixtures/prototype-week1.json` holds the prototype's output, and a test checks that the ported puzzles give the same answers, and the same numbers wherever the computation is the same: Wednesday's 0.495050, Thursday's table, Friday's 0.19%, Sunday's 94 K. Friday's other two numbers differ on purpose: the questions ask for the error relative to the measured period, which gives 15.3% and 22.9°, where the prototype measured from the model's period (18.0% and 22.8°). The answers are the same (issue #1). Tuesday draws its million numbers with Python's `random` module rather than NumPy's, so its digits differ (relative differences 1.4 × 10⁻⁵ and 2.9 × 10⁻¹⁴ rather than 2.1 × 10⁻⁵ and 9.2 × 10⁻¹⁵); the answers are the same.
 
-Puzzle versions go up only when a puzzle's content changes, and `test/fixtures/bank-v1.json` pins the first edition, so later additions can never change a published puzzle. Its Friday to Sunday launched the game (2026-12-04 to 06), and its Monday to Thursday open the first full week (2026-12-07 to 10).
+Puzzle versions go up only when a puzzle's content changes, and `test/fixtures/bank-v1.json` pins the first edition, so later additions can never change a published puzzle. Its Friday to Sunday launched the game (2026-12-04 to 06), and its Monday to Thursday open the first full week (2026-12-07 to 10). It was re-pinned once, for issue #1, when every Validation puzzle gained its table of measurements; launch-day puzzle #1 and the 15 Unlimited Validation questions are at version 2, and no other daily Validation puzzle had been published yet.
 
 Unlimited has a level picker from Monday to the Sunday capstone, and Skills in Stats tracks each theme.
 
