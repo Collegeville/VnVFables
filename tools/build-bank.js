@@ -116,9 +116,11 @@ function build() {
   }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `vnv-d-${String(d.serial).padStart(4, '0')}`;
+    // A day's shared context may say which part holds what (partsNote, VnVFables issue #4).
+    const context = d.partsNote ? { ...d.context, title: `${d.context.title} ${d.partsNote}` } : d.context;
     const parts = d.parts.map((q, k) => {
-      const { solo, ...rest } = q;
-      return { id: `${id}${'abc'[k]}`, context: d.context, maxAttempts: 2, ...rest, ...(k === d.parts.length - 1 && { moral: d.moral }) };
+      const { solo, lead, ...rest } = q;
+      return { id: `${id}${'abc'[k]}`, context, maxAttempts: 2, ...rest, ...(k === d.parts.length - 1 && { moral: d.moral }) };
     });
     return { id, serial: d.serial, date: d.date, level: d.level === 7 ? 'capstone' : d.level, capstone: d.capstone, concepts: [d.concept], difficulty: d.difficulty, difficultyInputs: d.difficultyInputs, seed: d.seed, parts };
   });
@@ -127,8 +129,10 @@ function build() {
   for (const p of got.unlimited) {
     for (const q of p.parts) {
       if (q.solo === false) continue;
-      const { solo, ...rest } = q;
-      singles.push({ concept: p.concept, level: p.level, difficulty: p.level, context: p.context, ...rest, moral: p.moral, seed: p.seed });
+      // Shown alone, a part says what it holds (its lead) instead of the day's partsNote.
+      const { solo, lead, ...rest } = q;
+      const context = lead ? { ...p.context, title: `${p.context.title} ${lead}` } : p.context;
+      singles.push({ concept: p.concept, level: p.level, difficulty: p.level, context, ...rest, moral: p.moral, seed: p.seed });
     }
   }
   singles.sort((a, b) => THEMES.indexOf(a.concept) - THEMES.indexOf(b.concept));

@@ -189,30 +189,33 @@ def classify_part(check, d, verif):
     text, why = check
     c, a = pair(0 if verif else 1)
     return {'label': 'Classify', 'kind': 'pair', 'prompt': f'{fill(text, d)} Verification or validation?', 'choices': c, 'answer': a,
-            'explanation': why}
+            'explanation': why, 'lead': 'Here is one check they ran.'}
 
 
 def bug_part(item, d):
     text, ans, why = item
     c, a = pair(ans, 'A bug in the code', 'A limit of the model')
     return {'label': 'Classify', 'kind': 'pair', 'prompt': f'{fill(text, d)} A bug in the code, or a limit of the model?', 'choices': c, 'answer': a,
-            'explanation': why}
+            'explanation': why, 'lead': 'Here is something they found.'}
 
 
 def vv(r, variant):
     d = r.choice(DOMAINS)
     kind = variant % 3
-    title = f'A team has a code that {d["what"]}. Here are the checks they ran, and what they found.'
+    # The title says which part holds what (VnVFables issue #4); each part's 'lead' replaces that
+    # sentence when the part is shown alone in Unlimited.
+    title = f'A team has a code that {d["what"]}.'
     if kind == 0:  # three checks, with both kinds present
         n_verif = r.choice([1, 2])
         checks = [(c, True) for c in r.sample(VERIF, n_verif)] + [(c, False) for c in r.sample(VALID, 3 - n_verif)]
         r.shuffle(checks)
         parts = [classify_part(c, d, v) for c, v in checks]
-        title = f'A team has a code that {d["what"]}. Here are three checks they ran.'
+        parts_note = 'They ran three checks, and each part of today\'s puzzle (a, b and c) describes one.'
     elif kind == 1:  # two checks and one discrepancy
         checks = [(r.choice(VERIF), True), (r.choice(VALID), False)]
         r.shuffle(checks)
         parts = [classify_part(c, d, v) for c, v in checks] + [bug_part(r.choice(BUG_OR_MODEL), d)]
+        parts_note = 'Parts a and b each describe a check they ran, and part c something they found.'
     else:  # pick the odd one out, then two discrepancies
         want_valid = r.random() < 0.5
         odd = r.choice(VALID if want_valid else VERIF)
@@ -221,12 +224,13 @@ def vv(r, variant):
         word = 'validation' if want_valid else 'verification'
         parts = [{'label': 'Classify', 'kind': 'pick', 'prompt': f'Which one of these checks is {word}?',
                   'choices': labels([fill(t, d).removeprefix('They ').rstrip('.').capitalize() for t, _ in opts]), 'answer': ans,
-                  'explanation': fill(odd[1], d).replace('That is', 'That one is') + f' The other three are {"verification" if want_valid else "validation"}.'}]
+                  'explanation': fill(odd[1], d).replace('That is', 'That one is') + f' The other three are {"verification" if want_valid else "validation"}.', 'lead': 'Here are four checks they ran.'}]
+        parts_note = 'Part a lists four checks they ran, and parts b and c each describe something they found.'
         b1, b2 = r.sample([x for x in BUG_OR_MODEL if x[1] == 0], 1) + r.sample([x for x in BUG_OR_MODEL if x[1] == 1], 1)
         two = [b1, b2]
         r.shuffle(two)
         parts += [bug_part(x, d) for x in two]
-    return {'concept': 'vv', 'context': {'kind': 'scenario', 'title': title}, 'parts': parts,
+    return {'concept': 'vv', 'context': {'kind': 'scenario', 'title': title}, 'partsNote': parts_note, 'parts': parts,
             'moral': r.choice([
                 'Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?',
                 'Checking the code against mathematics is verification; checking the model against reality is validation.',
@@ -237,7 +241,8 @@ def vv(r, variant):
 def w1_monday(r, variant):
     return {
         'concept': 'vv',
-        'context': {'kind': 'scenario', 'title': 'A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran.'},
+        'context': {'kind': 'scenario', 'title': 'A team has a code that simulates heat flowing through a metal rod.'},
+        'partsNote': 'They ran three checks, and each part of today\'s puzzle (a, b and c) describes one.',
         'parts': [
             {'label': 'Classify', 'kind': 'pair', 'prompt': 'They ran the code on a problem with a known exact answer and compared. Verification or validation?',
              'choices': labels(['Verification', 'Validation']), 'answer': 0,

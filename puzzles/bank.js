@@ -563,7 +563,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0004a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+      "title": "A team has a code that simulates heat flowing through a metal rod. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -584,7 +584,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0004b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+      "title": "A team has a code that simulates heat flowing through a metal rod. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -605,7 +605,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0004c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+      "title": "A team has a code that simulates heat flowing through a metal rod. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -624,7 +624,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0005",
@@ -1625,7 +1625,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0011a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -1652,7 +1652,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0011b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -1673,7 +1673,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0011c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how hot a battery pack gets while charging. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how hot a battery pack gets while charging. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -1692,7 +1692,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0012",
@@ -2706,7 +2706,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0018a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+      "title": "A team has a code that models how a flu spreads through a town. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -2727,7 +2727,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0018b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+      "title": "A team has a code that models how a flu spreads through a town. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -2748,7 +2748,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0018c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are three checks they ran."
+      "title": "A team has a code that models how a flu spreads through a town. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -2767,7 +2767,7 @@ window.VNVFABLES_BANK = {
      "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0019",
@@ -3773,7 +3773,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0025a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+      "title": "A team has a code that tracks smoke spreading from a chimney. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -3794,7 +3794,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0025b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+      "title": "A team has a code that tracks smoke spreading from a chimney. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -3815,7 +3815,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0025c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+      "title": "A team has a code that tracks smoke spreading from a chimney. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -3834,7 +3834,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0026",
@@ -4865,7 +4865,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0032a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -4892,7 +4892,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0032b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -4913,7 +4913,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0032c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -4932,7 +4932,7 @@ window.VNVFABLES_BANK = {
      "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0033",
@@ -5928,7 +5928,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0039a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+      "title": "A team has a code that models groundwater flowing through soil. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -5949,7 +5949,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0039b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+      "title": "A team has a code that models groundwater flowing through soil. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -5970,7 +5970,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0039c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models groundwater flowing through soil. Here are three checks they ran."
+      "title": "A team has a code that models groundwater flowing through soil. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -5989,7 +5989,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0040",
@@ -6994,7 +6994,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0046a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -7015,7 +7015,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0046b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -7036,7 +7036,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0046c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -7055,7 +7055,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0047",
@@ -8046,7 +8046,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0053a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes how a loaded steel beam bends. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -8073,7 +8073,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0053b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes how a loaded steel beam bends. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -8094,7 +8094,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0053c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes how a loaded steel beam bends. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes how a loaded steel beam bends. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -8113,7 +8113,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0054",
@@ -9120,7 +9120,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0060a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
+      "title": "A team has a code that predicts how a river floods its banks. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -9141,7 +9141,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0060b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
+      "title": "A team has a code that predicts how a river floods its banks. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -9162,7 +9162,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0060c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are three checks they ran."
+      "title": "A team has a code that predicts how a river floods its banks. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -9181,7 +9181,7 @@ window.VNVFABLES_BANK = {
      "moral": "Checking the code against mathematics is verification; checking the model against reality is validation."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0061",
@@ -10189,7 +10189,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0067a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how a river floods its banks. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -10210,7 +10210,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0067b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how a river floods its banks. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -10231,7 +10231,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0067c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+      "title": "A team has a code that predicts how a river floods its banks. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -10250,7 +10250,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0068",
@@ -11264,7 +11264,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0074a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -11291,7 +11291,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0074b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -11312,7 +11312,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0074c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that models how a flu spreads through a town. Here are the checks they ran, and what they found."
+      "title": "A team has a code that models how a flu spreads through a town. Part a lists four checks they ran, and parts b and c each describe something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -11331,7 +11331,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0075",
@@ -12313,7 +12313,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0081a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
+      "title": "A team has a code that predicts the tides in a bay. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -12334,7 +12334,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0081b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
+      "title": "A team has a code that predicts the tides in a bay. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -12355,7 +12355,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0081c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that predicts the tides in a bay. Here are three checks they ran."
+      "title": "A team has a code that predicts the tides in a bay. They ran three checks, and each part of today's puzzle (a, b and c) describes one."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -12374,7 +12374,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0082",
@@ -13393,7 +13393,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0088a",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes a satellite’s orbit. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -13414,7 +13414,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0088b",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes a satellite’s orbit. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -13435,7 +13435,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0088c",
      "context": {
       "kind": "scenario",
-      "title": "A team has a code that computes a satellite’s orbit. Here are the checks they ran, and what they found."
+      "title": "A team has a code that computes a satellite’s orbit. Parts a and b each describe a check they ran, and part c something they found."
      },
      "maxAttempts": 2,
      "label": "Classify",
@@ -13454,7 +13454,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0089",
@@ -14448,7 +14448,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14466,7 +14466,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u0:vv#0",
    "serial": 1,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0002",
@@ -14476,7 +14476,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14494,7 +14494,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u0:vv#0",
    "serial": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0003",
@@ -14504,7 +14504,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14522,7 +14522,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u0:vv#0",
    "serial": 3,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0004",
@@ -14532,7 +14532,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here are four checks they ran."
    },
    "label": "Classify",
    "kind": "pick",
@@ -14556,7 +14556,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u1:vv#0",
    "serial": 4,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0005",
@@ -14566,7 +14566,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14584,7 +14584,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u1:vv#0",
    "serial": 5,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0006",
@@ -14594,7 +14594,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that tracks smoke spreading from a chimney. Here are the checks they ran, and what they found."
+    "title": "A team has a code that tracks smoke spreading from a chimney. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14612,7 +14612,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u1:vv#0",
    "serial": 6,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0007",
@@ -14622,7 +14622,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+    "title": "A team has a code that simulates heat flowing through a metal rod. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14640,7 +14640,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u2:vv#0",
    "serial": 7,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0008",
@@ -14650,7 +14650,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+    "title": "A team has a code that simulates heat flowing through a metal rod. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14668,7 +14668,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u2:vv#0",
    "serial": 8,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0009",
@@ -14678,7 +14678,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that simulates heat flowing through a metal rod. Here are three checks they ran."
+    "title": "A team has a code that simulates heat flowing through a metal rod. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14696,7 +14696,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification asks: did we solve the equations right? Validation asks: did we solve the right equations?",
    "seed": "vnvfables-v1:u2:vv#0",
    "serial": 9,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0010",
@@ -14706,7 +14706,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that models blood flowing through an artery. Here are the checks they ran, and what they found."
+    "title": "A team has a code that models blood flowing through an artery. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14724,7 +14724,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u3:vv#0",
    "serial": 10,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0011",
@@ -14734,7 +14734,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that models blood flowing through an artery. Here are the checks they ran, and what they found."
+    "title": "A team has a code that models blood flowing through an artery. Here is one check they ran."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14752,7 +14752,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u3:vv#0",
    "serial": 11,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0012",
@@ -14762,7 +14762,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that models blood flowing through an artery. Here are the checks they ran, and what they found."
+    "title": "A team has a code that models blood flowing through an artery. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14780,7 +14780,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u3:vv#0",
    "serial": 12,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0013",
@@ -14790,7 +14790,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+    "title": "A team has a code that predicts how a river floods its banks. Here are four checks they ran."
    },
    "label": "Classify",
    "kind": "pick",
@@ -14814,7 +14814,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u4:vv#0",
    "serial": 13,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0014",
@@ -14824,7 +14824,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+    "title": "A team has a code that predicts how a river floods its banks. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14842,7 +14842,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u4:vv#0",
    "serial": 14,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0015",
@@ -14852,7 +14852,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 1,
    "context": {
     "kind": "scenario",
-    "title": "A team has a code that predicts how a river floods its banks. Here are the checks they ran, and what they found."
+    "title": "A team has a code that predicts how a river floods its banks. Here is something they found."
    },
    "label": "Classify",
    "kind": "pair",
@@ -14870,7 +14870,7 @@ window.VNVFABLES_BANK = {
    "moral": "A code can be right and the model wrong, or the other way round: check both.",
    "seed": "vnvfables-v1:u4:vv#0",
    "serial": 15,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0016",
