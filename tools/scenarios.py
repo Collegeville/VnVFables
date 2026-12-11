@@ -1145,6 +1145,9 @@ def direction_word(case, x):
     return 'short by' if case['model'](x) < case['measured'](x) else 'over by'
 
 
+BETWEEN_ROWS = 'It happens between two rows of the table, so pick the choice that falls between them.'
+
+
 def validation_table(r, case, low, high, th, cvals):
     """The rows: part a's point, part b's point, and two points that bracket the crossing so that
     exactly one of part c's choices lies between them, plus sometimes one more point. Rows run from
@@ -1199,7 +1202,9 @@ def validation_puzzle(r, case, low, high, L):
         {'label': 'Validation', 'kind': 'pick', 'prompt': f'{case["at"](high)}, about how far off is {case["model_word"]}, relative to {case["quantity"]}?',
          'choices': cb, 'answer': ab,
          'explanation': f'Computed: {ctx_model(high)} against {ctx_meas(high)}, so {case["model_word"]} is {direction_word(case, high)} {pct(e_hi)} of the measurement.'},
-        {'label': 'Validation', 'kind': 'pick', 'prompt': case['cross'](L), 'choices': labels([case['unit'](v) for v in vals]), 'answer': ac,
+        # The choices need not be the table's own rows: the crossing lies between two rows, and only
+        # one choice falls between them. The question says so (VnVFables issue #15).
+        {'label': 'Validation', 'kind': 'pick', 'prompt': f'{case["cross"](L)} {BETWEEN_ROWS}', 'choices': labels([case['unit'](v) for v in vals]), 'answer': ac,
          'explanation': f'Computed: the error is {pct(err(rx[i]))} at {rows[i][0]} and {pct(err(rx[i + 1]))} at {rows[i + 1][0]}, and it reaches {L:g}% at {case["unit"](float(f"{th:.3g}"))}. {case["why"]}'},
     ]
     return parts, {'head': case['head'], 'rows': rows}
@@ -1258,7 +1263,7 @@ def w1_friday(r, variant):
             {'label': 'Validation', 'kind': 'pick', 'prompt': 'Released from 90°, about how far off is the model, relative to the measured period?',
              'choices': labels([pct_label(v) for v in pct_choices_]), 'answer': a_idx,
              'explanation': f'Computed: {rows[3][1]} s against {rows[3][2]} s, so the model is short by {pct(err90)} of the measurement.'},
-            {'label': 'Validation', 'kind': 'pick', 'prompt': 'Past about what release angle does the model miss by more than 1%?',
+            {'label': 'Validation', 'kind': 'pick', 'prompt': f'Past about what release angle does the model miss by more than 1%? {BETWEEN_ROWS}',
              'choices': labels([f'{a}°' for a in ang_choices]), 'answer': c_idx,
              'explanation': f'Computed: the error is {pct(err10)} at 10° and {pct(err(30))} at 30°, and it reaches 1% at {thresh:.1f}°. '
                             'The code is right; the model’s range of validity ends there.'},
