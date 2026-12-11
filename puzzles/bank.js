@@ -761,7 +761,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0006a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -801,7 +801,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0006b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -841,7 +841,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0006c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -879,7 +879,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0007",
@@ -1827,7 +1827,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0013a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -1875,7 +1875,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0013b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -1917,7 +1917,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0013c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -1957,7 +1957,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0014",
@@ -2897,7 +2897,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0020a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -2933,7 +2933,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0020b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -2972,7 +2972,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0020c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -3006,7 +3006,7 @@ window.VNVFABLES_BANK = {
      "moral": "A passing test proves only what it checked."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0021",
@@ -3971,7 +3971,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4015,7 +4015,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4056,7 +4056,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4095,7 +4095,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0028",
@@ -5067,7 +5067,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0034a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -5107,7 +5107,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0034b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -5147,7 +5147,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0034c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -5182,7 +5182,7 @@ window.VNVFABLES_BANK = {
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0035",
@@ -6124,7 +6124,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0041a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -6168,7 +6168,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0041b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -6209,7 +6209,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0041c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -6245,7 +6245,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0042",
@@ -7185,7 +7185,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0048a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -7225,7 +7225,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0048b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -7265,7 +7265,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0048c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
       "lines": [
        "def trapezoid(f, a, b, n):",
        "    x = np.linspace(a, b, n)",
@@ -7300,7 +7300,7 @@ window.VNVFABLES_BANK = {
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0049",
@@ -8250,7 +8250,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0055a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
       "lines": [
        "def midpoint(f, a, b, n):",
        "    h = (b - a) / n",
@@ -8294,7 +8294,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0055b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
       "lines": [
        "def midpoint(f, a, b, n):",
        "    h = (b - a) / n",
@@ -8335,7 +8335,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0055c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
       "lines": [
        "def midpoint(f, a, b, n):",
        "    h = (b - a) / n",
@@ -8371,7 +8371,7 @@ window.VNVFABLES_BANK = {
      "moral": "A passing test proves only what it checked."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0056",
@@ -9316,7 +9316,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0062a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -9364,7 +9364,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0062b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -9406,7 +9406,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0062c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
       "lines": [
        "def sample_variance(xs):",
        "    n = len(xs)",
@@ -9443,7 +9443,7 @@ window.VNVFABLES_BANK = {
      "moral": "A passing test proves only what it checked."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0063",
@@ -10385,7 +10385,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0069a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -10421,7 +10421,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0069b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -10460,7 +10460,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0069c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
       "lines": [
        "def derivative(f, x, h=1e-5):",
        "    ahead = f(x + h)",
@@ -10494,7 +10494,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0070",
@@ -11461,7 +11461,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11505,7 +11505,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11546,7 +11546,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11582,7 +11582,7 @@ window.VNVFABLES_BANK = {
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0077",
@@ -12511,7 +12511,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0083a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -12551,7 +12551,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0083b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -12591,7 +12591,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0083c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.",
       "lines": [
        "def norm2(v):",
        "    total = 0.0",
@@ -12626,7 +12626,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0084",
@@ -13589,7 +13589,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0090a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -13633,7 +13633,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0090b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -13674,7 +13674,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0090c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
       "lines": [
        "def interp(xs, ys, x):",
        "    for i in range(len(xs) - 1):",
@@ -13710,7 +13710,7 @@ window.VNVFABLES_BANK = {
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-d-0091",
@@ -15437,7 +15437,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
     "lines": [
      "def interp(xs, ys, x):",
      "    for i in range(len(xs) - 1):",
@@ -15478,7 +15478,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u0:tests#0",
    "serial": 31,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0032",
@@ -15488,7 +15488,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
     "lines": [
      "def interp(xs, ys, x):",
      "    for i in range(len(xs) - 1):",
@@ -15526,7 +15526,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u0:tests#0",
    "serial": 32,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0033",
@@ -15536,7 +15536,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.",
     "lines": [
      "def interp(xs, ys, x):",
      "    for i in range(len(xs) - 1):",
@@ -15571,7 +15571,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u0:tests#0",
    "serial": 33,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0034",
@@ -15581,7 +15581,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
     "lines": [
      "def trapezoid(f, a, b, n):",
      "    x = np.linspace(a, b, n)",
@@ -15618,7 +15618,7 @@ window.VNVFABLES_BANK = {
    "moral": "Pick test inputs where the bug cannot hide.",
    "seed": "vnvfables-v1:u1:tests#0",
    "serial": 34,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0035",
@@ -15628,7 +15628,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
     "lines": [
      "def trapezoid(f, a, b, n):",
      "    x = np.linspace(a, b, n)",
@@ -15665,7 +15665,7 @@ window.VNVFABLES_BANK = {
    "moral": "Pick test inputs where the bug cannot hide.",
    "seed": "vnvfables-v1:u1:tests#0",
    "serial": 35,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0036",
@@ -15675,7 +15675,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.",
     "lines": [
      "def trapezoid(f, a, b, n):",
      "    x = np.linspace(a, b, n)",
@@ -15712,7 +15712,7 @@ window.VNVFABLES_BANK = {
    "moral": "Pick test inputs where the bug cannot hide.",
    "seed": "vnvfables-v1:u1:tests#0",
    "serial": 36,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0037",
@@ -15722,7 +15722,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
     "lines": [
      "def midpoint(f, a, b, n):",
      "    h = (b - a) / n",
@@ -15763,7 +15763,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u2:tests#0",
    "serial": 37,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0038",
@@ -15773,7 +15773,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
     "lines": [
      "def midpoint(f, a, b, n):",
      "    h = (b - a) / n",
@@ -15811,7 +15811,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u2:tests#0",
    "serial": 38,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0039",
@@ -15821,7 +15821,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.",
     "lines": [
      "def midpoint(f, a, b, n):",
      "    h = (b - a) / n",
@@ -15856,7 +15856,7 @@ window.VNVFABLES_BANK = {
    "moral": "A passing test proves only what it checked.",
    "seed": "vnvfables-v1:u2:tests#0",
    "serial": 39,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0040",
@@ -15866,7 +15866,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
     "lines": [
      "def sample_variance(xs):",
      "    n = len(xs)",
@@ -15911,7 +15911,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u3:tests#0",
    "serial": 40,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0041",
@@ -15921,7 +15921,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
     "lines": [
      "def sample_variance(xs):",
      "    n = len(xs)",
@@ -15960,7 +15960,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u3:tests#0",
    "serial": 41,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0042",
@@ -15970,7 +15970,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.",
     "lines": [
      "def sample_variance(xs):",
      "    n = len(xs)",
@@ -16006,7 +16006,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u3:tests#0",
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0043",
@@ -16016,7 +16016,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
     "lines": [
      "def derivative(f, x, h=1e-5):",
      "    ahead = f(x + h)",
@@ -16049,7 +16049,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u4:tests#0",
    "serial": 43,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0044",
@@ -16059,7 +16059,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
     "lines": [
      "def derivative(f, x, h=1e-5):",
      "    ahead = f(x + h)",
@@ -16095,7 +16095,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u4:tests#0",
    "serial": 44,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0045",
@@ -16105,7 +16105,7 @@ window.VNVFABLES_BANK = {
    "difficulty": 3,
    "context": {
     "kind": "code",
-    "title": "An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.",
+    "title": "An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.",
     "lines": [
      "def derivative(f, x, h=1e-5):",
      "    ahead = f(x + h)",
@@ -16138,7 +16138,7 @@ window.VNVFABLES_BANK = {
    "moral": "A test only catches what its inputs can reveal and its tolerance can see.",
    "seed": "vnvfables-v1:u4:tests#0",
    "serial": 45,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "vnv-u-0046",

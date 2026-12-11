@@ -544,7 +544,7 @@ def tol_text(e):
 
 FUNCS = {
     'trapezoid': dict(
-        intro='An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote trapezoid(f, a, b, n), which should integrate f from a to b with the trapezoid rule, using n equally spaced points (the first at a, the last at b). It has one bug. Four tests were written for it.',
         code=['def trapezoid(f, a, b, n):', '    x = np.linspace(a, b, n)', '    h = (b - a) / n', '    y = f(x)', '    return h * (y.sum() - 0.5 * (y[0] + y[-1]))'],
         bug=2, fix='    h = (b - a) / (n - 1)', why='n points make n − 1 intervals, so h should be (b − a) / (n − 1).',
         pool=lambda r: [
@@ -557,7 +557,7 @@ FUNCS = {
             T('Integrate f(x) = x on [0, 1] with n = 2001; expect 0.5 within ' + tol_text(-2), 'f = x, loose tolerance', 'trapezoid(lambda x: x, 0, 1, 2001)', 0.5, 1e-2),
         ]),
     'midpoint': dict(
-        intro='An AI assistant wrote this midpoint rule. It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote midpoint(f, a, b, n), which should integrate f from a to b with the midpoint rule, using n panels of equal width. It has one bug. Four tests were written for it.',
         code=['def midpoint(f, a, b, n):', '    h = (b - a) / n', '    total = 0.0', '    for i in range(n):', '        total += f(a + i * h)', '    return h * total'],
         bug=4, fix='        total += f(a + (i + 0.5) * h)', why='The midpoint rule samples the middle of each panel, a + (i + 0.5)h; this samples the left end.',
         pool=lambda r: [
@@ -570,7 +570,7 @@ FUNCS = {
             T('Integrate f(x) = 0 on [0, 5] with n = 10; expect 0 within ' + tol_text(-12), 'f = 0', 'midpoint(lambda x: 0.0, 0, 5, 10)', 0.0, 1e-12),
         ]),
     'variance': dict(
-        intro='An AI assistant wrote this sample variance (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote sample_variance(xs), which should return the sample variance of the numbers in the list xs (the docstring says: divide by n − 1). It has one bug. Four tests were written for it.',
         code=['def sample_variance(xs):', '    n = len(xs)', '    mean = sum(xs) / n', '    ss = 0.0', '    for x in xs:', '        ss += (x - mean) ** 2', '    return ss / n'],
         bug=6, fix='    return ss / (n - 1)', why='The sample variance divides by n − 1, not n.',
         pool=lambda r: [
@@ -584,7 +584,7 @@ FUNCS = {
             T('[7, 7]: expect 0 within ' + tol_text(-12), '[7, 7]', 'sample_variance([7, 7])', 0.0, 1e-12),
         ]),
     'derivative': dict(
-        intro='An AI assistant wrote this central-difference derivative. It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote derivative(f, x, h=1e-5), which should estimate f′(x) by a central difference, from the values of f at x − h and x + h. It has one bug. Four tests were written for it.',
         code=['def derivative(f, x, h=1e-5):', '    ahead = f(x + h)', '    behind = f(x - h)', '    return (ahead - behind) / h'],
         bug=3, fix='    return (ahead - behind) / (2 * h)', why='The two points are 2h apart, so the difference must be divided by 2h.',
         pool=lambda r: [
@@ -597,7 +597,7 @@ FUNCS = {
             T('f(x) = x³ at x = 0: expect 0 within ' + tol_text(-6), 'f = x³ at 0', 'derivative(lambda x: x ** 3, 0.0)', 0.0, 1e-6),
         ]),
     'euler': dict(
-        intro='An AI assistant wrote this forward Euler solver for y′ = f(t, y). It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.',
         code=['def euler(f, t0, y0, h, steps):', '    t, y = t0, y0', '    for k in range(steps):', '        y = y + h * f(t, y)', '        t = t0 + h', '    return y'],
         bug=4, fix='        t = t + h', why='Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step.',
         pool=lambda r: [
@@ -610,7 +610,7 @@ FUNCS = {
             T('y′ = 2y, y(0) = 1, 1000 steps of 0.001: expect e² within ' + tol_text(-1), 'y′ = 2y', 'euler(lambda t, y: 2 * y, 0.0, 1.0, 0.001, 1000)', math.exp(2), 1e-1),
         ]),
     'norm': dict(
-        intro='An AI assistant wrote this vector length (the 2-norm). It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote norm2(v), which should return the length (the 2-norm) of the vector v, given as a list of numbers. It has one bug. Four tests were written for it.',
         code=['def norm2(v):', '    total = 0.0', '    for x in v:', '        total += x', '    return math.sqrt(total)'],
         bug=3, fix='        total += x * x', why='The 2-norm adds up squares: total += x * x.',
         pool=lambda r: [
@@ -624,7 +624,7 @@ FUNCS = {
             T('[0, 1, 0, 0]: expect 1 within ' + tol_text(-12), '[0, 1, 0, 0]', 'norm2([0.0, 1.0, 0.0, 0.0])', 1.0, 1e-12),
         ]),
     'interp': dict(
-        intro='An AI assistant wrote this linear interpolation in a table of points (xs ascending). It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote interp(xs, ys, x), which should interpolate linearly in the table of points (xs[i], ys[i]), with xs ascending, and return the value at x. It has one bug. Four tests were written for it.',
         code=['def interp(xs, ys, x):', '    for i in range(len(xs) - 1):', '        if xs[i] <= x <= xs[i + 1]:', '            t = (x - xs[i]) / (xs[i + 1] - xs[i])',
               '            return ys[i] + t * (ys[i + 1] - ys[i + 1])', "    raise ValueError('x is outside the table')"],
         bug=4, fix='            return ys[i] + t * (ys[i + 1] - ys[i])', why='The slope is ys[i + 1] − ys[i]; as written it is always 0.',
@@ -783,7 +783,7 @@ def w1_wednesday(r, variant):
     d_idx = pick_power(err_d, exps_d)
     return {
         'concept': 'tests',
-        'context': {'kind': 'code', 'title': 'An AI assistant wrote this trapezoid rule. It has one bug. Four tests were written for it.',
+        'context': {'kind': 'code', 'title': FUNCS['trapezoid']['intro'],  # the same wording as the trapezoid scenario
                     'lines': code, 'tests': [f'{"ABCD"[i]}. {name}' for i, (name, _) in enumerate(tests_)]},
         'parts': [
             {'label': 'Tests', 'kind': 'line', 'prompt': 'Tap the line with the bug.',
