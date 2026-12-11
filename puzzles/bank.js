@@ -169,7 +169,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 1%?",
+     "prompt": "Past about what release angle does the model miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "5°"
@@ -189,7 +189,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0002",
@@ -1231,7 +1231,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.3 s"
@@ -1251,7 +1251,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0009",
@@ -2309,7 +2309,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "1.5 hours"
@@ -2329,7 +2329,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0016",
@@ -3355,7 +3355,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "2.1 L/mol"
@@ -3375,7 +3375,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0023",
@@ -4447,7 +4447,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 5%?",
+     "prompt": "Past about what release angle does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "10°"
@@ -4467,7 +4467,7 @@ window.VNVFABLES_BANK = {
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0030",
@@ -5534,7 +5534,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.23 s"
@@ -5554,7 +5554,7 @@ window.VNVFABLES_BANK = {
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0037",
@@ -6597,7 +6597,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "1.5 hours"
@@ -6617,7 +6617,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0044",
@@ -7652,7 +7652,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.86 L/mol"
@@ -7672,7 +7672,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0051",
@@ -8723,7 +8723,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "13°"
@@ -8743,7 +8743,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0058",
@@ -9795,7 +9795,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.2 s"
@@ -9815,7 +9815,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0065",
@@ -10846,7 +10846,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.96 hours"
@@ -10866,7 +10866,7 @@ window.VNVFABLES_BANK = {
      "moral": "Every model has a range of validity. Find its edge before you trust it."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0072",
@@ -11919,7 +11919,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "2.1 L/mol"
@@ -11939,7 +11939,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0079",
@@ -12975,7 +12975,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "6°"
@@ -12995,7 +12995,7 @@ window.VNVFABLES_BANK = {
      "moral": "A verified code is only valid inside the range where its model was checked against reality."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0086",
@@ -14062,7 +14062,7 @@ window.VNVFABLES_BANK = {
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 5%?",
+     "prompt": "After about what time does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.16 s"
@@ -14082,7 +14082,7 @@ window.VNVFABLES_BANK = {
      "moral": "Verification says the code is right; validation says where the model is."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0093",
@@ -17171,7 +17171,7 @@ window.VNVFABLES_BANK = {
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about what time does the model miss by more than 5%?",
+   "prompt": "After about what time does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "0.24 s"
@@ -17191,7 +17191,7 @@ window.VNVFABLES_BANK = {
    "moral": "A verified code is only valid inside the range where its model was checked against reality.",
    "seed": "vnvfables-v1:u0:validation#1",
    "serial": 63,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-u-0064",
@@ -17372,7 +17372,7 @@ window.VNVFABLES_BANK = {
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about how many hours does the model miss by more than 1%?",
+   "prompt": "After about how many hours does the model miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "2.4 hours"
@@ -17392,7 +17392,7 @@ window.VNVFABLES_BANK = {
    "moral": "Verification says the code is right; validation says where the model is.",
    "seed": "vnvfables-v1:u1:validation#1",
    "serial": 66,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-u-0067",
@@ -17558,7 +17558,7 @@ window.VNVFABLES_BANK = {
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+   "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "1 L/mol"
@@ -17578,7 +17578,7 @@ window.VNVFABLES_BANK = {
    "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u2:validation#2",
    "serial": 69,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-u-0070",
@@ -17759,7 +17759,7 @@ window.VNVFABLES_BANK = {
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "Past about what release angle does the model miss by more than 5%?",
+   "prompt": "Past about what release angle does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "10°"
@@ -17779,7 +17779,7 @@ window.VNVFABLES_BANK = {
    "moral": "A verified code is only valid inside the range where its model was checked against reality.",
    "seed": "vnvfables-v1:u3:validation#1",
    "serial": 72,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-u-0073",
@@ -17945,7 +17945,7 @@ window.VNVFABLES_BANK = {
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about what time does the model miss by more than 2%?",
+   "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "0.045 s"
@@ -17965,7 +17965,7 @@ window.VNVFABLES_BANK = {
    "moral": "Every model has a range of validity. Find its edge before you trust it.",
    "seed": "vnvfables-v1:u4:validation#0",
    "serial": 75,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-u-0076",

@@ -164,7 +164,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 1%?",
+     "prompt": "Past about what release angle does the model miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "5°"
@@ -1219,7 +1219,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.3 s"
@@ -2290,7 +2290,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "1.5 hours"
@@ -3329,7 +3329,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "2.1 L/mol"
@@ -4414,7 +4414,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 5%?",
+     "prompt": "Past about what release angle does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "10°"
@@ -5494,7 +5494,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.23 s"
@@ -6550,7 +6550,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "1.5 hours"
@@ -7598,7 +7598,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.86 L/mol"
@@ -8662,7 +8662,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "13°"
@@ -9727,7 +9727,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 2%?",
+     "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.2 s"
@@ -10771,7 +10771,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about how many hours does the model miss by more than 2%?",
+     "prompt": "After about how many hours does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.96 hours"
@@ -11837,7 +11837,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%?",
+     "prompt": "Below about what molar volume does the ideal gas law miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "2.1 L/mol"
@@ -12886,7 +12886,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "Past about what release angle does the model miss by more than 2%?",
+     "prompt": "Past about what release angle does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "6°"
@@ -13966,7 +13966,7 @@
      "maxAttempts": 2,
      "label": "Validation",
      "kind": "pick",
-     "prompt": "After about what time does the model miss by more than 5%?",
+     "prompt": "After about what time does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
      "choices": [
       {
        "label": "0.16 s"
@@ -17010,7 +17010,7 @@
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about what time does the model miss by more than 5%?",
+   "prompt": "After about what time does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "0.24 s"
@@ -17208,7 +17208,7 @@
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about how many hours does the model miss by more than 1%?",
+   "prompt": "After about how many hours does the model miss by more than 1%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "2.4 hours"
@@ -17391,7 +17391,7 @@
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%?",
+   "prompt": "Below about what molar volume does the ideal gas law miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "1 L/mol"
@@ -17589,7 +17589,7 @@
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "Past about what release angle does the model miss by more than 5%?",
+   "prompt": "Past about what release angle does the model miss by more than 5%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "10°"
@@ -17772,7 +17772,7 @@
    },
    "label": "Validation",
    "kind": "pick",
-   "prompt": "After about what time does the model miss by more than 2%?",
+   "prompt": "After about what time does the model miss by more than 2%? It happens between two rows of the table, so pick the choice that falls between them.",
    "choices": [
     {
      "label": "0.045 s"
