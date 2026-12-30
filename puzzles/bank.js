@@ -3971,7 +3971,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4015,7 +4015,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4056,7 +4056,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0027c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -4095,7 +4095,7 @@ window.VNVFABLES_BANK = {
      "moral": "A test only catches what its inputs can reveal and its tolerance can see."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0028",
@@ -8060,7 +8060,7 @@ window.VNVFABLES_BANK = {
        "label": "Halved the time step and checked that the answer changed by less than their error tolerance"
       },
       {
-       "label": "Checked that the total total energy (the beam is undamped), which the equations conserve, stays constant to roundoff"
+       "label": "Checked that the total energy (the beam is undamped), which the equations conserve, stays constant to roundoff"
       },
       {
        "label": "Halved the grid spacing and checked that the error shrank as fast as the method promises"
@@ -8113,7 +8113,7 @@ window.VNVFABLES_BANK = {
      "moral": "A code can be right and the model wrong, or the other way round: check both."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0054",
@@ -11461,7 +11461,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076a",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11505,7 +11505,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076b",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11546,7 +11546,7 @@ window.VNVFABLES_BANK = {
      "id": "vnv-d-0076c",
      "context": {
       "kind": "code",
-      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.",
+      "title": "An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.",
       "lines": [
        "def euler(f, t0, y0, h, steps):",
        "    t, y = t0, y0",
@@ -11582,7 +11582,7 @@ window.VNVFABLES_BANK = {
      "moral": "Pick test inputs where the bug cannot hide."
     }
    ],
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "vnv-d-0077",

@@ -127,7 +127,7 @@ DOMAINS = [
          lab='depths measured in a scale model of the river channel', field='gauge readings from a real flood five years ago'),
     dict(what='tracks smoke spreading from a chimney', conserved='mass of pollutant',
          lab='concentrations measured in a wind tunnel', field='sensor readings downwind of a real chimney'),
-    dict(what='computes how a loaded steel beam bends', conserved='total energy (the beam is undamped)',
+    dict(what='computes how a loaded steel beam bends', conserved='energy (the beam is undamped)',
          lab='strain gauges on a real beam loaded in the lab', field='sensors on a real footbridge as people crossed it'),
     dict(what='models how a flu spreads through a town', conserved='number of people',
          lab='case counts from a controlled study in a boarding school', field='case counts from a real past outbreak'),
@@ -597,7 +597,7 @@ FUNCS = {
             T('f(x) = x³ at x = 0: expect 0 within ' + tol_text(-6), 'f = x³ at 0', 'derivative(lambda x: x ** 3, 0.0)', 0.0, 1e-6),
         ]),
     'euler': dict(
-        intro='An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take steps steps of size h and return the final y. It has one bug. Four tests were written for it.',
+        intro='An AI assistant wrote euler(f, t0, y0, h, steps), a forward Euler solver for y′ = f(t, y): starting from y = y0 at time t0, it should take a number of steps (the argument steps), each of size h, and return the final y. It has one bug. Four tests were written for it.',
         code=['def euler(f, t0, y0, h, steps):', '    t, y = t0, y0', '    for k in range(steps):', '        y = y + h * f(t, y)', '        t = t0 + h', '    return y'],
         bug=4, fix='        t = t + h', why='Time must advance every step; this sets t to t0 + h every time, so t is stuck after the first step.',
         pool=lambda r: [

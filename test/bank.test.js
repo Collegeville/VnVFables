@@ -84,6 +84,8 @@ test('the clarity rules catch what they should', () => {
   assert.deepEqual(problems('The model reads 629 K but the lab measures 535 K. Why?', { label: 'Capstone' }, { title: 'A block cools toward 300 K.', note: 'synthetic' }), []);
   assert.match(problems('Why does the model miss the lab measurement?', { label: 'Capstone' }, { title: 'A block cools toward 300 K.', note: 'synthetic' }).join(), /shows no measurements/);
   assert.deepEqual(problems('Each time h is halved, does the absolute error shrink?'), []);
+  assert.match(problems('Is it right?', {}, { title: 'It claims to take steps steps of size h.' }).join(), /repeated word "steps steps"/);
+  assert.match(problems('Is the the order right?').join(), /repeated word "the the"/);
   assert.deepEqual(problems('What rules out commit 4e1a9c2?', { label: 'Provenance' }, { title: 'clean checkout' }), [], 'a commit hash is not e-notation');
 });
 
