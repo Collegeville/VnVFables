@@ -52,6 +52,7 @@ function compute(request) {
 // Each returns a list of problems. `ctx` is the puzzle's object as the player sees it.
 const contextText = (ctx) => [ctx.title, ctx.note, ...(ctx.lines ?? []), ...(ctx.tests ?? []), ...(ctx.table?.head ?? [])].filter(Boolean).join('\n');
 const SYMBOL = /(?<![\p{L}\p{N}_'’.])(dt|N₀|[b-zB-HJ-Zθ])(?![\p{L}\p{N}_'’(])/gu;
+const REPEATED_WORD = /(?<![\p{L}\p{N}_'’])(\p{L}{2,})\s+\1(?![\p{L}\p{N}_'’])/giu;
 function clarityProblems(q, ctx) {
   const problems = [];
   const prompt = q.prompt;
@@ -78,6 +79,10 @@ function clarityProblems(q, ctx) {
   // Exponents are superscripts outside code.
   const words = [prompt, q.explanation, ...q.choices.map((c) => c.label ?? '')].join('\n').replace(/\b[0-9a-f]{7}\b/g, ''); // commit hashes are not numbers
   if (/\d(\.\d+)?e[+-]?\d/.test(words)) problems.push('an exponent written as e-notation outside code');
+  // No word twice in a row, in the object, the question, the choices or the explanation (issue #21).
+  // Code is left out: only the words a player reads as a sentence count.
+  const prose = [ctx.title, ctx.note, ...(ctx.tests ?? []), prompt, q.explanation, q.moral, ...q.choices.map((c) => c.label)].filter(Boolean);
+  for (const text of prose) for (const m of text.matchAll(REPEATED_WORD)) problems.push(`the repeated word "${m[0]}"`);
   if (!LABELS.includes(q.label)) problems.push(`unknown label ${q.label}`);
   return problems;
 }
